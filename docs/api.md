@@ -6,7 +6,7 @@ The Legal AI RAG backend exposes standard RESTful endpoints powered by FastAPI.
 
 ## Base URL
 - **Local Development:** `http://localhost:8000`
-- **Production (Vercel):** `https://lawfirm-rag.vercel.app`
+- **Video Walkthrough:** [https://youtu.be/mNjyTaKX80g](https://youtu.be/mNjyTaKX80g)
 
 ---
 

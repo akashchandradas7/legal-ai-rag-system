@@ -1,7 +1,7 @@
 <!-- PROJECT SHIELDS -->
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-lawfirm--rag.vercel.app-2563eb?style=for-the-badge&logo=vercel&logoColor=white)](https://lawfirm-rag.vercel.app)
+[![Watch Video Demo](https://img.shields.io/badge/Video%20Demo-Watch%20on%20YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/mNjyTaKX80g)
 
 <br/>
 
@@ -19,13 +19,22 @@
   <p><strong>Production-grade Retrieval-Augmented Generation platform engineered for law firms, legal research, and regulatory compliance with 6-Layer Anti-Hallucination Guardrails and Parent Document Retrieval.</strong></p>
   
   <p>
-    <a href="https://lawfirm-rag.vercel.app"><strong>Explore Live Dashboard »</strong></a>
+    <a href="https://youtu.be/mNjyTaKX80g"><strong>Watch Video Demo »</strong></a>
     ·
     <a href="docs/architecture.md"><strong>Architecture Specs »</strong></a>
     ·
     <a href="docs/api.md"><strong>API Reference »</strong></a>
   </p>
 </div>
+
+---
+
+## 🎬 Video Demonstration
+
+[![Watch Legal AI RAG Walkthrough](https://img.shields.io/badge/YouTube-Watch%20Full%20System%20Walkthrough-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/mNjyTaKX80g)
+
+> 🎥 **Video Walkthrough:** [https://youtu.be/mNjyTaKX80g](https://youtu.be/mNjyTaKX80g)  
+> *Demonstrates real-time legal research, strict anti-hallucination guardrails, parent document loading, and citation provenance verification.*
 
 ---
 
@@ -48,7 +57,7 @@ Legal research carries **zero tolerance for hallucinations**. A single fabricate
 - ⚡ **Ultra-Fast LLM Inference:** Powered by Groq Cloud LPU inference running Meta's `llama-3.3-70b-versatile`, delivering responses in sub-second latency.
 - 🌲 **Pinecone Cloud Vector Storage:** Dense 1,024-dimensional semantic embeddings generated via `multilingual-e5-large`.
 - 💻 **Modern React + Tailwind Dashboard:** Professional law firm aesthetic with collapsible sources panel, direct relevance score indicators, and verified document badges.
-- 🚀 **Full-Stack Production Ready:** FastAPI backend with OpenAPI specs, Docker containerization, GitHub Actions CI pipeline, and serverless deployment on Vercel.
+- 🚀 **Full-Stack Production Ready:** FastAPI backend with OpenAPI specs, Docker containerization, and GitHub Actions CI pipeline.
 
 ---
 
@@ -101,7 +110,7 @@ graph TB
 | **LLM Provider** | Groq Cloud (`llama-3.3-70b-versatile`) | High-throughput sub-second deterministic generation |
 | **PDF Processing** | PyMuPDF (`fitz`) | High-fidelity legal document extraction |
 | **Frontend UI** | React 19 + Vite + Tailwind CSS | Responsive legal research dashboard |
-| **CI/CD & Deploy** | GitHub Actions + Docker + Vercel | Automated testing & cloud hosting |
+| **CI/CD & DevOps** | GitHub Actions + Docker + Compose | Automated testing & containerization |
 
 ---
 
@@ -234,6 +243,7 @@ Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 **Akash Chandra Das**  
 *Building AI agents, automation & RAG System | Founder @ GrowthFlow*
 
+- 🎬 **Video Demo:** [Watch on YouTube](https://youtu.be/mNjyTaKX80g)
 - 💼 **LinkedIn:** [linkedin.com/in/akash-chandradas](https://www.linkedin.com/in/akash-chandradas/)
 - 🐦 **X / Twitter:** [@akashcdas](https://x.com/akashcdas)
 - 📧 **Email:** [akashcdasbd@gmail.com](mailto:akashcdasbd@gmail.com)
