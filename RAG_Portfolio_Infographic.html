@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RAG System Portfolio Video Creation - Complete Infographic Guide with Psychology, Sequence, Duration & Best Practices">
+    <title>RAG সিস্টেম পোর্টফোলিও ভিডিও গাইড — সম্পূর্ণ ইনফোগ্রাফিক</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ============================
+           CSS CUSTOM PROPERTIES
+        ============================ */
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: #1a2035;
+            --bg-card-hover: #1f2847;
+            --bg-glass: rgba(26, 32, 53, 0.7);
+
+            --accent-cyan: #06d6a0;
+            --accent-blue: #4361ee;
+            --accent-purple: #7b2ff7;
+            --accent-pink: #f72585;
+            --accent-orange: #ff6b35;
+            --accent-yellow: #ffd166;
+            --accent-teal: #2ec4b6;
+
+            --text-primary: #e8ecf4;
+            --text-secondary: #9ca3b8;
+            --text-muted: #6b7280;
+            --text-highlight: #ffffff;
+
+            --gradient-hero: linear-gradient(135deg, #7b2ff7 0%, #4361ee 40%, #06d6a0 100%);
+            --gradient-cyan: linear-gradient(135deg, #06d6a0 0%, #2ec4b6 100%);
+            --gradient-blue: linear-gradient(135deg, #4361ee 0%, #7b2ff7 100%);
+            --gradient-pink: linear-gradient(135deg, #f72585 0%, #ff6b35 100%);
+            --gradient-warm: linear-gradient(135deg, #ff6b35 0%, #ffd166 100%);
+
+            --border-color: rgba(255,255,255,0.06);
+            --glow-cyan: 0 0 30px rgba(6, 214, 160, 0.15);
+            --glow-blue: 0 0 30px rgba(67, 97, 238, 0.15);
+            --glow-pink: 0 0 30px rgba(247, 37, 133, 0.15);
+
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+        }
+
+        /* ============================
+           RESET & BASE
+        ============================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============================
+           ANIMATED BACKGROUND
+        ============================ */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background-image:
+                radial-gradient(ellipse 80% 60% at 50% 0%, rgba(67,97,238,0.12), transparent),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(123,47,247,0.08), transparent),
+                radial-gradient(ellipse 50% 40% at 20% 60%, rgba(6,214,160,0.06), transparent);
+            pointer-events: none;
+        }
+
+        .bg-grid::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* floating orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            pointer-events: none;
+            animation: orbFloat 20s ease-in-out infinite;
+        }
+        .orb-1 { width:400px; height:400px; top:-100px; left:-100px; background:var(--accent-purple); animation-delay:0s; }
+        .orb-2 { width:350px; height:350px; bottom:-80px; right:-80px; background:var(--accent-cyan); animation-delay:-7s; }
+        .orb-3 { width:250px; height:250px; top:50%; left:60%; background:var(--accent-blue); animation-delay:-14s; }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -40px) scale(1.05); }
+            66% { transform: translate(-20px, 30px) scale(0.95); }
+        }
+
+        /* ============================
+           LAYOUT
+        ============================ */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============================
+           HERO SECTION
+        ============================ */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            border-radius: 50px;
+            background: rgba(67,97,238,0.12);
+            border: 1px solid rgba(67,97,238,0.25);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-badge .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease 0.15s both;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin: 0 auto 36px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        /* Stats ribbon */
+        .stats-ribbon {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.45s both;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 16px 24px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            min-width: 140px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-cyan);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* ============================
+           SECTION COMMON
+        ============================ */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+        }
+
+        .section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+        }
+
+        /* ============================
+           CARD SYSTEM
+        ============================ */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        /* ============================
+           1. SEQUENCE TIMELINE
+        ============================ */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 36px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg,
+                var(--accent-purple),
+                var(--accent-blue),
+                var(--accent-cyan),
+                var(--accent-teal),
+                var(--accent-yellow));
+            border-radius: 4px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 88px;
+            margin-bottom: 36px;
+        }
+
+        .timeline-item:last-child { margin-bottom: 0; }
+
+        .timeline-node {
+            position: absolute;
+            left: 20px;
+            top: 8px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #fff;
+            z-index: 2;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        }
+
+        .timeline-item .card { padding: 24px 28px; }
+
+        .timeline-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .timeline-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .tag {
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Node + tag colors per step */
+        .step-1 .timeline-node { background: var(--gradient-pink); }
+        .step-1 .timeline-time { background: rgba(247,37,133,0.12); color: var(--accent-pink); }
+        .step-1 .card::before { background: var(--gradient-pink); }
+        .step-1 .tag { background: rgba(247,37,133,0.12); color: var(--accent-pink); }
+
+        .step-2 .timeline-node { background: var(--gradient-blue); }
+        .step-2 .timeline-time { background: rgba(67,97,238,0.12); color: var(--accent-blue); }
+        .step-2 .card::before { background: var(--gradient-blue); }
+        .step-2 .tag { background: rgba(67,97,238,0.12); color: var(--accent-blue); }
+
+        .step-3 .timeline-node { background: var(--gradient-cyan); }
+        .step-3 .timeline-time { background: rgba(6,214,160,0.12); color: var(--accent-cyan); }
+        .step-3 .card::before { background: var(--gradient-cyan); }
+        .step-3 .tag { background: rgba(6,214,160,0.12); color: var(--accent-cyan); }
+
+        .step-4 .timeline-node { background: var(--gradient-warm); }
+        .step-4 .timeline-time { background: rgba(255,107,53,0.12); color: var(--accent-orange); }
+        .step-4 .card::before { background: var(--gradient-warm); }
+        .step-4 .tag { background: rgba(255,107,53,0.12); color: var(--accent-orange); }
+
+        .step-5 .timeline-node { background: linear-gradient(135deg, #ffd166, #06d6a0); }
+        .step-5 .timeline-time { background: rgba(255,209,102,0.12); color: var(--accent-yellow); }
+        .step-5 .card::before { background: linear-gradient(135deg, #ffd166, #06d6a0); }
+        .step-5 .tag { background: rgba(255,209,102,0.12); color: var(--accent-yellow); }
+
+        /* ============================
+           2. ELEMENTS GRID
+        ============================ */
+        .elements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .element-card {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .element-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .element-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .element-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* ============================
+           3. DURATION CHART
+        ============================ */
+        .duration-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        @media (max-width: 768px) {
+            .duration-section { grid-template-columns: 1fr; }
+        }
+
+        .duration-chart .bar-group {
+            margin-bottom: 20px;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+        }
+
+        .bar-label span:first-child { font-weight: 600; }
+        .bar-label span:last-child { 
+            font-family: var(--font-mono); 
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .bar-track {
+            height: 14px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 8px;
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+
+        .bar-fill::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2));
+            border-radius: 0 8px 8px 0;
+        }
+
+        .engagement-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 6px;
+        }
+
+        .engagement-table th {
+            text-align: left;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            padding: 8px 14px;
+        }
+
+        .engagement-table td {
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .engagement-table tr td:first-child {
+            border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+            font-weight: 600;
+        }
+
+        .engagement-table tr td:last-child {
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-family: var(--font-mono);
+            font-weight: 600;
+        }
+
+        .engagement-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        /* ============================
+           4. PSYCHOLOGY CARDS
+        ============================ */
+        .psychology-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 20px;
+        }
+
+        .psych-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .psych-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .psych-emoji {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .psych-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .psych-name-bn {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .psych-body {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .psych-example {
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            background: rgba(255,255,255,0.03);
+            border-left: 3px solid;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .psych-example strong {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        /* ============================
+           5. RAG ARCHITECTURE
+        ============================ */
+        .arch-pipeline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .arch-step {
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            min-width: 120px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .arch-step:hover {
+            transform: translateY(-4px) scale(1.04);
+        }
+
+        .arch-step-icon { font-size: 1.5rem; margin-bottom: 6px; }
+        .arch-step-label { font-size: 0.78rem; font-weight: 700; }
+
+        .arch-arrow {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .tech-card {
+            padding: 20px;
+        }
+
+        .tech-card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tech-card-body {
+            font-size: 0.83rem;
+            color: var(--text-secondary);
+        }
+
+        .tech-list {
+            list-style: none;
+            margin-top: 8px;
+        }
+
+        .tech-list li {
+            padding: 4px 0;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tech-list li::before {
+            content: '▸';
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        /* ============================
+           6. RAGAS METRICS
+        ============================ */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .metric-card {
+            text-align: center;
+            padding: 28px 20px;
+        }
+
+        .metric-score {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+
+        .metric-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .metric-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .metric-evaluated {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============================
+           7. COLOR PSYCHOLOGY
+        ============================ */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 16px;
+        }
+
+        .color-card {
+            text-align: center;
+            padding: 24px 16px;
+        }
+
+        .color-swatch {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .color-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+        .color-assoc { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+        .color-use { font-size: 0.75rem; color: var(--text-muted); padding: 4px 10px; border-radius: 4px; background: rgba(255,255,255,0.03); display: inline-block; }
+
+        /* ============================
+           8. BEST PRACTICES
+        ============================ */
+        .practices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 20px;
+        }
+
+        .practice-card {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .practice-num {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .practice-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+        .practice-desc { font-size: 0.83rem; color: var(--text-secondary); }
+
+        /* ============================
+           9. SOURCES
+        ============================ */
+        .sources-section {
+            padding: 48px 0 80px;
+        }
+
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 14px;
+        }
+
+        .source-card {
+            padding: 18px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .source-num {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+            background: rgba(67,97,238,0.12);
+            color: var(--accent-blue);
+        }
+
+        .source-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 2px; }
+        .source-url {
+            font-size: 0.76rem;
+            color: var(--accent-cyan);
+            word-break: break-all;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .source-url:hover { color: var(--accent-blue); }
+        .source-type {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* ============================
+           FOOTER
+        ============================ */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        .footer .footer-brand {
+            font-weight: 700;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ============================
+           ANIMATIONS
+        ============================ */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger children */
+        .stagger > * {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .stagger.visible > *:nth-child(1) { transition-delay: 0.05s; }
+        .stagger.visible > *:nth-child(2) { transition-delay: 0.1s; }
+        .stagger.visible > *:nth-child(3) { transition-delay: 0.15s; }
+        .stagger.visible > *:nth-child(4) { transition-delay: 0.2s; }
+        .stagger.visible > *:nth-child(5) { transition-delay: 0.25s; }
+        .stagger.visible > *:nth-child(6) { transition-delay: 0.3s; }
+        .stagger.visible > *:nth-child(7) { transition-delay: 0.35s; }
+        .stagger.visible > *:nth-child(8) { transition-delay: 0.4s; }
+        .stagger.visible > *:nth-child(9) { transition-delay: 0.45s; }
+        .stagger.visible > *:nth-child(10) { transition-delay: 0.5s; }
+
+        .stagger.visible > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================
+           DIVIDERS
+        ============================ */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-color), rgba(67,97,238,0.15), var(--border-color), transparent);
+            margin: 0 auto;
+            max-width: 600px;
+        }
+
+        /* ============================
+           CALLOUT BOX
+        ============================ */
+        .callout {
+            padding: 24px 28px;
+            border-radius: var(--radius-lg);
+            border: 1px solid;
+            margin-top: 32px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .callout-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .callout-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+        .callout-desc { font-size: 0.85rem; color: var(--text-secondary); }
+
+        .callout-tip {
+            background: rgba(6,214,160,0.06);
+            border-color: rgba(6,214,160,0.2);
+        }
+
+        .callout-warn {
+            background: rgba(255,209,102,0.06);
+            border-color: rgba(255,209,102,0.2);
+        }
+
+        .callout-info {
+            background: rgba(67,97,238,0.06);
+            border-color: rgba(67,97,238,0.2);
+        }
+
+        /* ============================
+           NAV (Sticky)
+        ============================ */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 0;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* ============================
+           RESPONSIVE
+        ============================ */
+        @media (max-width: 640px) {
+            .timeline::before { left: 18px; }
+            .timeline-item { padding-left: 56px; }
+            .timeline-node { left: 2px; width: 30px; height: 30px; font-size: 0.75rem; }
+            .stats-ribbon { gap: 12px; }
+            .stat-item { min-width: 100px; padding: 12px 16px; }
+            .stat-number { font-size: 1.4rem; }
+            .arch-pipeline { flex-direction: column; }
+            .arch-arrow { transform: rotate(90deg); }
+        }
+
+        /* ============================
+           TOOLTIP
+        ============================ */
+        .tooltip {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dotted var(--text-muted);
+        }
+        .tooltip::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            font-size: 0.75rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 10;
+        }
+        .tooltip:hover::after { opacity: 1; }
+
+        /* ============================
+           PROGRESS BAR ANIMATION
+        ============================ */
+        .bar-fill.animate { animation: fillBar 1.5s ease forwards; }
+        @keyframes fillBar { from { width: 0 !important; } }
+
+    </style>
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky-nav">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="#sequence" class="nav-link">⏱ সিকুয়েন্স</a>
+                <a href="#elements" class="nav-link">🧩 এলিমেন্টস</a>
+                <a href="#duration" class="nav-link">📊 ডিউরেশন</a>
+                <a href="#psychology" class="nav-link">🧠 সাইকোলজি</a>
+                <a href="#architecture" class="nav-link">🏗 আর্কিটেকচার</a>
+                <a href="#metrics" class="nav-link">📈 মেট্রিক্স</a>
+                <a href="#colors" class="nav-link">🎨 কালার</a>
+                <a href="#practices" class="nav-link">✅ বেস্ট প্র্যাক্টিস</a>
+                <a href="#sources" class="nav-link">📚 সোর্স</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======================== HERO ======================== -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                RAG PORTFOLIO MASTERGUIDE 2025
+            </div>
+            <h1>
+                <span class="gradient-text">RAG সিস্টেম পোর্টফোলিও</span><br>
+                ভিডিও তৈরির সম্পূর্ণ গাইড
+            </h1>
+            <p class="hero-subtitle">
+                একজন RAG সিস্টেম এক্সপার্ট কিভাবে তার পোর্টফোলিও ভিডিও তৈরি করে — সিকুয়েন্স, সাইকোলজি,
+                ডিউরেশন, আর্কিটেকচার ও প্রোডাকশন-গ্রেড বেস্ট প্র্যাক্টিস সহ বিস্তারিত ইনফোগ্রাফিক।
+            </p>
+            <div class="stats-ribbon">
+                <div class="stat-item">
+                    <div class="stat-number">2-3 min</div>
+                    <div class="stat-label">আদর্শ ভিডিও দৈর্ঘ্য</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5 ধাপ</div>
+                    <div class="stat-label">ভিডিও সিকুয়েন্স</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">90%</div>
+                    <div class="stat-label">কালার-ভিত্তিক সিদ্ধান্ত</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6+</div>
+                    <div class="stat-label">সাইকোলজি টেকনিক</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================== 1. SEQUENCE ======================== -->
+    <section class="section" id="sequence">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-icon" style="background: rgba(247,37,133,0.12);">⏱</div>
+                <div class="section-label" style="color: var(--accent-pink);">SECTION 01 — VIDEO SEQUENCE</div>
+                <h2 class="section-title">ভিডিও সিকুয়েন্স — কোনটা আগে, কোনটা পরে?</h2>
+                <p class="section-desc">
+                    RAG পোর্টফোলিও ভিডিও "Proof-First" অ্যাপ্রোচ অনুসরণ করে। প্রতিটি ধাপে নির্দিষ্ট সময় বরাদ্দ রাখা হয়।
+                </p>
+            </div>
+
+            <div class="timeline stagger animate-on-scroll">
+                <!-- Step 1 -->
+                <div class="timeline-item step-1">
+                    <div class="timeline-node">1</div>
+                    <div class="card">
+                        <div class="timeline-time">⏱ 0:00 — 0:30 সেকেন্ড</div>
+                        <div class="timeline-title">🎯 The Hook — সমস্যা ও প্রভাব</div>
+                        <div class="timeline-desc">
+                            সুনির্দিষ্ট সমস্যা বলুন যা আপনার RAG সিস্টেম সমাধান করে। একটি "Before vs. After" তুলনা দেখান — 
+                            সাধারণ LLM কিভাবে hallucinate করে বনাম আপনার RAG সিস্টেম কিভাবে সঠিক, সোর্সসহ উত্তর দেয়।
+                            <br><strong>উদ্দেশ্য:</strong> দর্শকের মনোযোগ ধরা, "কেন এটি গুরুত্বপূর্ণ" সেটা প্রমাণ করা।
+                        </div>
+                        <div class="timeline-tags">
+                            <span class="tag">Pain Point</span>
+                            <span class="tag">Before/After</span>
+                            <span class="tag">Hallucination Demo</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="timeline-item step-2">
+                    <div class="timeline-node">2</div>
+                    <div class="card">
+                        <div class="timeline-time">⏱ 0:30 — 1:00 সেকেন্ড</div>
+                        <div class="timeline-title">🏗 The Architecture — কিভাবে কাজ করে</div>
+                        <div class="timeline-desc">
+                            হাই-লেভেল আর্কিটেকচার ডায়াগ্রাম দেখান। আপনার স্ট্যাক ব্যাখ্যা করুন (যেমন: LangChain, ChromaDB, Reranking model)।
+                            <strong>গুরুত্বপূর্ণ:</strong> শুধু কী ব্যবহার করেছেন নয়, <em>কেন</em> ব্যবহার করেছেন তা বলুন 
+                            (যেমন: "Hybrid search ব্যবহার করেছি keyword ও semantic intent দুটোই হ্যান্ডেল করতে")।
+                        </div>
+                        <div class="timeline-tags">
+                            <span class="tag">Architecture Diagram</span>
+                            <span class="tag">Tech Stack</span>
+                            <span class="tag">Design Decision</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="timeline-item step-3">
+                    <div class="timeline-node">3</div>
+                    <div class="card">
+                        <div class="timeline-time">⏱ 1:00 — 2:00 সেকেন্ড</div>
+                        <div class="timeline-title">🖥 The Live Demo — এক্সিকিউশনের গভীরতা</div>
+                        <div class="timeline-desc">
+                            ১-২টি চ্যালেঞ্জিং কোয়েরি চালান যা সিস্টেমের সীমানা পরীক্ষা করে। "Under the Hood" স্বচ্ছতা দেখান — 
+                            retrieved chunks, metadata, citation scores প্রদর্শন করুন যাতে দর্শক দেখতে পান মডেল ডেটায় "grounded"।
+                        </div>
+                        <div class="timeline-tags">
+                            <span class="tag">Live Query</span>
+                            <span class="tag">Retrieved Chunks</span>
+                            <span class="tag">Citation Scores</span>
+                            <span class="tag">Transparency</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="timeline-item step-4">
+                    <div class="timeline-node">4</div>
+                    <div class="card">
+                        <div class="timeline-time">⏱ 2:00 — 2:30 সেকেন্ড</div>
+                        <div class="timeline-title">⚡ Engineering Excellence — চ্যাটবটের বাইরে</div>
+                        <div class="timeline-desc">
+                            "প্রোডাকশন" ফিচার উল্লেখ করুন: observability/tracing (latency, cost), 
+                            evaluation metrics (RAGAS scores), CI/CD pipeline। এটি প্রমাণ করে আপনি 
+                            শুধু ডেমো নয়, প্রোডাকশন-রেডি সিস্টেম তৈরি করতে পারেন।
+                        </div>
+                        <div class="timeline-tags">
+                            <span class="tag">Observability</span>
+                            <span class="tag">RAGAS Scores</span>
+                            <span class="tag">CI/CD</span>
+                            <span class="tag">Latency</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 5 -->
+                <div class="timeline-item step-5">
+                    <div class="timeline-node">5</div>
+                    <div class="card">
+                        <div class="timeline-time">⏱ 2:30 — 3:00 সেকেন্ড</div>
+                        <div class="timeline-title">🚀 CTA — পরবর্তী পদক্ষেপ</div>
+                        <div class="timeline-desc">
+                            GitHub README, লাইভ ডেমো লিংক, বা কেস স্টাডিতে redirect করুন।
+                            ভিডিও হলো আপনার রিপোজিটরির "ট্রেলার" — যদি ভিডিও compelling হয়,
+                            দর্শক GitHub-এ যাবেই। README পরিষ্কার রাখুন, architecture diagram ও রান গাইড দিন।
+                        </div>
+                        <div class="timeline-tags">
+                            <span class="tag">GitHub README</span>
+                            <span class="tag">Live Demo</span>
+                            <span class="tag">Case Study</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout callout-tip animate-on-scroll">
+                <div class="callout-icon">💡</div>
+                <div>
+                    <div class="callout-title">PRO TIP</div>
+                    <div class="callout-desc">
+                        আপনার ভিডিও হলো GitHub রিপোজিটরির "ট্রেলার"। ভিডিও compelling হলে দর্শক অবশ্যই GitHub-এ যাবে।
+                        তাই README.md পরিষ্কার রাখুন, architecture diagram দিন, এবং প্রজেক্ট চালানোর পরিষ্কার গাইড দিন।
+                        <br><em>— সোর্স: Medium, DataExpert.io</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================== 2. ELEMENTS ======================== -->
+    <section class="section" id="elements">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-icon" style="background: rgba(67,97,238,0.12);">🧩</div>
+                <div class="section-label" style="color: var(--accent-blue);">SECTION 02 — KEY ELEMENTS</div>
+                <h2 class="section-title">ভিডিওতে কী কী দেখাতে হবে?</h2>
+                <p class="section-desc">
+                    টেকনিকাল রিভিউয়ার বা হায়ারিং ম্যানেজারকে ইমপ্রেস করতে এই কম্পোনেন্টগুলো অবশ্যই দেখান।
+                </p>
+            </div>
+
+            <div class="elements-grid stagger animate-on-scroll">
+                <div class="card element-card">
+                    <div class="element-icon" style="background: rgba(247,37,133,0.12);">🔴</div>
+                    <div>
+                        <div class="element-title">লাইভ কোয়েরি ডেমো</div>
+                        <div class="element-desc">সিস্টেম রিয়েল-টাইমে সঠিক, সোর্সসহ উত্তর দিচ্ছে — এটা দেখান। Hallucination-free response প্রমাণ করুন।</div>
+                    </div>
+                </div>
+                <div class="card element-card">
+                    <div class="element-icon" style="background: rgba(67,97,238,0.12);">📐</div>
+                    <div>
+                        <div class="element-title">আর্কিটেকচার ডায়াগ্রাম</div>
+                        <div class="element-desc">Data Ingestion → Chunking → Embedding → Vector DB → LLM — সম্পূর্ণ পাইপলাইন ভিজুয়ালাইজ করুন।</div>
+                    </div>
+                </div>
+                <div class="card element-card">
+                    <div class="element-icon" style="background: rgba(6,214,160,0.12);">🛠</div>
+                    <div>
+                        <div class="element-title">টেক স্ট্যাক ও ডিজাইন ডিসিশন</div>
+                        <div class="element-desc">Vector DB (Pinecone/ChromaDB), Framework (LangChain/LlamaIndex) — কেন বেছে নিলেন সেটা ব্যাখ্যা করুন।</div>
+                    </div>
+                </div>
+                <div class="card element-card">
+                    <div class="element-icon" style="background: rgba(255,107,53,0.12);">📊</div>
+                    <div>
+                        <div class="element-title">ইভ্যালুয়েশন মেট্রিক্স</div>
+                        <div class="element-desc">Precision@K, Recall@K, MRR, RAGAS scores দেখান। "Golden" টেস্ট ডেটাসেট তৈরি করে accuracy verify করুন।</div>
+                    </div>
+                </div>
+                <div class="card element-card">
+                    <div class="element-icon" style="background: rgba(123,47,247,0.12);">💻</div>
+                    <div>
+                        <div class="element-title">কোড স্নিপেটস (নির্বাচিত)</div>
+                        <div class="element-desc">Prompt template বা custom chunking strategy-র critical blocks হাইলাইট করুন — পুরো ফাইল স্ক্রল করবেন না।</div>
+                    </div>
+                </div>
+                <div class="card element-card">
+                    <div class="element-icon" style="background: rgba(255,209,102,0.12);">🔒</div>
+                    <div>
+                        <div class="element-title">সিকিউরিটি ও স্কেলেবিলিটি</div>
+                        <div class="element-desc">API key management, data privacy handling, scaling strategy — প্রোডাকশন-রেডি মানসিকতা দেখান।</div>
+                    </div>
+                </div>
+                <div class="card element-card">
+                    <div class="element-icon" style="background: rgba(46,196,182,0.12);">📡</div>
+                    <div>
+                        <div class="element-title">Observability / Tracing</div>
+                        <div class="element-desc">LangSmith বা সমতুল্য টুল দিয়ে latency, token usage, cost-per-request ট্র্যাকিং দেখান।</div>
+                    </div>
+                </div>
+                <div class="card element-card">
+                    <div class="element-icon" style="background: rgba(247,37,133,0.08);">🔄</div>
+                    <div>
+                        <div class="element-title">Hybrid / Agentic Features</div>
+                        <div class="element-desc">Hybrid Search (BM25 + Vector), Reranking (Cross-encoder), Query Routing — অ্যাডভান্সড ফিচার হাইলাইট করুন।</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================== 3. DURATION ======================== -->
+    <section class="section" id="duration">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-icon" style="background: rgba(6,214,160,0.12);">📊</div>
+                <div class="section-label" style="color: var(--accent-cyan);">SECTION 03 — VIDEO DURATION</div>
+                <h2 class="section-title">আদর্শ ভিডিও দৈর্ঘ্য ও এঙ্গেজমেন্ট ডেটা</h2>
+                <p class="section-desc">
+                    Wistia-র ডেটা অনুযায়ী ভিডিও দৈর্ঘ্য বাড়লে engagement কমে। RAG পোর্টফোলিওর জন্য sweet spot: ২-৩ মিনিট।
+                </p>
+            </div>
+
+            <div class="duration-section animate-on-scroll">
+                <!-- Bar Chart -->
+                <div class="card duration-chart">
+                    <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 20px;">
+                        📈 ভিডিও দৈর্ঘ্য অনুযায়ী Engagement Rate
+                    </h3>
+                    <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 20px;">
+                        সোর্স: Wistia State of Video Report
+                    </p>
+                    <div class="bar-group">
+                        <div class="bar-label">
+                            <span>< 1 মিনিট ⭐</span>
+                            <span style="color: var(--accent-cyan);">~52%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 52%; background: var(--gradient-cyan);"></div>
+                        </div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-label">
+                            <span>1 — 3 মিনিট 🎯</span>
+                            <span style="color: var(--accent-blue);">~47%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 47%; background: var(--gradient-blue);"></div>
+                        </div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-label">
+                            <span>3 — 5 মিনিট</span>
+                            <span style="color: var(--accent-purple);">~47%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 47%; background: linear-gradient(135deg, #7b2ff7, #4361ee);"></div>
+                        </div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-label">
+                            <span>5 — 30 মিনিট</span>
+                            <span style="color: var(--accent-orange);">~38%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 38%; background: var(--gradient-warm);"></div>
+                        </div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-label">
+                            <span>30 — 60 মিনিট</span>
+                            <span style="color: var(--accent-pink);">~25%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 25%; background: var(--gradient-pink);"></div>
+                        </div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar-label">
+                            <span>60+ মিনিট</span>
+                            <span style="color: var(--text-muted);">~17%</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 17%; background: linear-gradient(135deg, #6b7280, #4b5563);"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendation Table -->
+                <div class="card">
+                    <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 20px;">
+                        🎯 RAG পোর্টফোলিও-র জন্য সুপারিশ
+                    </h3>
+                    <table class="engagement-table">
+                        <thead>
+                            <tr>
+                                <th>ভিডিও টাইপ</th>
+                                <th>আদর্শ দৈর্ঘ্য</th>
+                                <th>মন্তব্য</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>🌟 সোশ্যাল মিডিয়া টিজার</td>
+                                <td><span class="engagement-badge" style="background: rgba(6,214,160,0.15); color: var(--accent-cyan);">60-90s</span></td>
+                                <td style="color: var(--text-secondary); font-size: 0.82rem;">শুধু Hook + Result</td>
+                            </tr>
+                            <tr>
+                                <td>🎯 পোর্টফোলিও ডেমো</td>
+                                <td><span class="engagement-badge" style="background: rgba(67,97,238,0.15); color: var(--accent-blue);">2-3 min</span></td>
+                                <td style="color: var(--text-secondary); font-size: 0.82rem;">Sweet Spot ⭐</td>
+                            </tr>
+                            <tr>
+                                <td>🔬 Technical Deep-dive</td>
+                                <td><span class="engagement-badge" style="background: rgba(123,47,247,0.15); color: var(--accent-purple);">3-5 min</span></td>
+                                <td style="color: var(--text-secondary); font-size: 0.82rem;">Architecture + Eval</td>
+                            </tr>
+                            <tr>
+                                <td>📚 ফুল ওয়াকথ্রু</td>
+                                <td><span class="engagement-badge" style="background: rgba(255,107,53,0.15); color: var(--accent-orange);">5-10 min</span></td>
+                                <td style="color: var(--text-secondary); font-size: 0.82rem;">সিরিজে ভাগ করুন</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="callout callout-warn" style="margin-top: 20px;">
+                        <div class="callout-icon">⚠️</div>
+                        <div>
+                            <div class="callout-title">30-সেকেন্ড ড্রপ-অফ নিয়ম</div>
+                            <div class="callout-desc">
+                                গবেষণা বলে ~33% দর্শক ৩০ সেকেন্ডের মধ্যে চলে যায় যদি "হুক" না পায়।
+                                তাই প্রথম ৩০ সেকেন্ডে সবচেয়ে শক্তিশালী ইমপ্যাক্ট দিন।
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================== 4. PSYCHOLOGY ======================== -->
+    <section class="section" id="psychology">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-icon" style="background: rgba(123,47,247,0.12);">🧠</div>
+                <div class="section-label" style="color: var(--accent-purple);">SECTION 04 — PSYCHOLOGY</div>
+                <h2 class="section-title">কোন কোন সাইকোলজি ব্যবহার করে?</h2>
+                <p class="section-desc">
+                    RAG পোর্টফোলিও ভিডিওতে cognitive science ও behavioral psychology-র এই প্রিন্সিপলগুলো কাজে লাগানো হয়।
+                </p>
+            </div>
+
+            <div class="psychology-grid stagger animate-on-scroll">
+                <!-- 1 -->
+                <div class="card psych-card">
+                    <div class="psych-header">
+                        <div class="psych-emoji">🧱</div>
+                        <div>
+                            <div class="psych-name">Cognitive Load Theory</div>
+                            <div class="psych-name-bn">জ্ঞানীয় বোঝা তত্ত্ব</div>
+                        </div>
+                    </div>
+                    <div class="psych-body">
+                        আমাদের working memory সীমিত। সব technical spec দিয়ে দর্শককে overwhelm করবেন না। 
+                        সবচেয়ে গুরুত্বপূর্ণ benefits-এ ফোকাস করুন, clear visuals ও analogy ব্যবহার করুন।
+                        প্রতি সেকশনে একটি মূল concept রাখুন।
+                    </div>
+                    <div class="psych-example" style="border-color: var(--accent-purple);">
+                        <strong style="color: var(--accent-purple);">📌 প্রয়োগ</strong>
+                        ৫টি ফিচার একসাথে না দেখিয়ে, ১টি করে সেকশনে ভাগ করুন। Rule of Four মেনে চলুন।
+                    </div>
+                </div>
+                <!-- 2 -->
+                <div class="card psych-card">
+                    <div class="psych-header">
+                        <div class="psych-emoji">😨</div>
+                        <div>
+                            <div class="psych-name">Loss Aversion</div>
+                            <div class="psych-name-bn">ক্ষতি এড়ানোর প্রবণতা</div>
+                        </div>
+                    </div>
+                    <div class="psych-body">
+                        মানুষ লাভের চেয়ে ক্ষতি এড়াতে বেশি motivated। আপনার প্রোডাক্টকে শুধু "নতুন টুল" হিসেবে নয়, 
+                        সময়, টাকা, বা productivity হারানো <em>বন্ধ</em> করার উপায় হিসেবে frame করুন।
+                    </div>
+                    <div class="psych-example" style="border-color: var(--accent-pink);">
+                        <strong style="color: var(--accent-pink);">📌 প্রয়োগ</strong>
+                        "এই RAG সিস্টেম ছাড়া আপনি প্রতি সপ্তাহে ৫ ঘণ্টা ভুল তথ্য খুঁজে নষ্ট করছেন।"
+                    </div>
+                </div>
+                <!-- 3 -->
+                <div class="card psych-card">
+                    <div class="psych-header">
+                        <div class="psych-emoji">👥</div>
+                        <div>
+                            <div class="psych-name">Social Proof</div>
+                            <div class="psych-name-bn">সামাজিক প্রমাণ</div>
+                        </div>
+                    </div>
+                    <div class="psych-body">
+                        টেস্টিমোনিয়াল, ক্লায়েন্ট লোগো, বা user-generated content ব্যবহার করে তাৎক্ষণিক বিশ্বাস তৈরি করুন। 
+                        অন্যরা আপনার প্রোডাক্টে সফল হলে, নতুন দর্শকের perceived risk কমে যায়।
+                    </div>
+                    <div class="psych-example" style="border-color: var(--accent-cyan);">
+                        <strong style="color: var(--accent-cyan);">📌 প্রয়োগ</strong>
+                        "৫০০+ documents process করে ৯৮% accuracy অর্জন" — সংখ্যা ও রেজাল্ট দেখান।
+                    </div>
+                </div>
+                <!-- 4 -->
+                <div class="card psych-card">
+                    <div class="psych-header">
+                        <div class="psych-emoji">🧩</div>
+                        <div>
+                            <div class="psych-name">Zeigarnik Effect</div>
+                            <div class="psych-name-bn">জিগার্নিক প্রভাব</div>
+                        </div>
+                    </div>
+                    <div class="psych-body">
+                        মানুষ অসমাপ্ত কাজ সম্পূর্ণ কাজের চেয়ে বেশি মনে রাখে। ভিডিওর শুরুতে একটি চ্যালেঞ্জ বা গল্পের 
+                        "টিজ" দিন যা শুধু বাকি ভিডিও দেখলেই সমাধান হবে — এটি "curiosity gap" তৈরি করে।
+                    </div>
+                    <div class="psych-example" style="border-color: var(--accent-blue);">
+                        <strong style="color: var(--accent-blue);">📌 প্রয়োগ</strong>
+                        "এই সিস্টেম কিভাবে ১০ লক্ষ ডকুমেন্ট থেকে ০.৩ সেকেন্ডে সঠিক উত্তর খুঁজে পায়? দেখুন..."
+                    </div>
+                </div>
+                <!-- 5 -->
+                <div class="card psych-card">
+                    <div class="psych-header">
+                        <div class="psych-emoji">🔮</div>
+                        <div>
+                            <div class="psych-name">Future Pacing</div>
+                            <div class="psych-name-bn">ভবিষ্যৎ কল্পনা</div>
+                        </div>
+                    </div>
+                    <div class="psych-body">
+                        দর্শককে তাদের জীবন আপনার প্রোডাক্ট ব্যবহারের <em>পরে</em> কেমন হবে তা কল্পনা করতে সাহায্য করুন।
+                        তাদের ভবিষ্যৎ self — আরও efficient, কম stressed — এই ছবি আঁকুন।
+                    </div>
+                    <div class="psych-example" style="border-color: var(--accent-orange);">
+                        <strong style="color: var(--accent-orange);">📌 প্রয়োগ</strong>
+                        "কল্পনা করুন আপনার support team ৫ মিনিটে যেকোনো policy question-এর সঠিক উত্তর দিচ্ছে..."
+                    </div>
+                </div>
+                <!-- 6 -->
+                <div class="card psych-card">
+                    <div class="psych-header">
+                        <div class="psych-emoji">🖼</div>
+                        <div>
+                            <div class="psych-name">Picture Superiority Effect</div>
+                            <div class="psych-name-bn">ছবি প্রাধান্য প্রভাব</div>
+                        </div>
+                    </div>
+                    <div class="psych-body">
+                        ভিজুয়াল ব্যাখ্যার সাথে মৌখিক ব্যাখ্যা মিলিয়ে দিলে তথ্য মনে রাখার হার অনেক বাড়ে।
+                        Complex কোড-এর বদলে clear architecture diagram ব্যবহার করুন। 
+                        মস্তিষ্ক রঙ ও ছবি টেক্সটের চেয়ে দ্রুত প্রসেস করে।
+                    </div>
+                    <div class="psych-example" style="border-color: var(--accent-yellow);">
+                        <strong style="color: var(--accent-yellow);">📌 প্রয়োগ</strong>
+                        RAG pipeline-এর প্রতিটি ধাপ ভিজুয়াল ডায়াগ্রাম দিয়ে ব্যাখ্যা করুন, কোড scroll করবেন না।
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================== 5. RAG ARCHITECTURE ======================== -->
+    <section class="section" id="architecture">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-icon" style="background: rgba(46,196,182,0.12);">🏗</div>
+                <div class="section-label" style="color: var(--accent-teal);">SECTION 05 — RAG ARCHITECTURE</div>
+                <h2 class="section-title">RAG পাইপলাইন আর্কিটেকচার (2025)</h2>
+                <p class="section-desc">
+                    পোর্টফোলিওতে এই আর্কিটেকচার ডায়াগ্রাম ও কম্পোনেন্টগুলো দেখানো আবশ্যক।
+                </p>
+            </div>
+
+            <!-- Pipeline Visual -->
+            <div class="arch-pipeline animate-on-scroll">
+                <div class="arch-step" style="background: rgba(247,37,133,0.1); border: 1px solid rgba(247,37,133,0.2);">
+                    <div class="arch-step-icon">📄</div>
+                    <div class="arch-step-label" style="color: var(--accent-pink);">Data Ingestion</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step" style="background: rgba(67,97,238,0.1); border: 1px solid rgba(67,97,238,0.2);">
+                    <div class="arch-step-icon">✂️</div>
+                    <div class="arch-step-label" style="color: var(--accent-blue);">Chunking</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step" style="background: rgba(123,47,247,0.1); border: 1px solid rgba(123,47,247,0.2);">
+                    <div class="arch-step-icon">🔢</div>
+                    <div class="arch-step-label" style="color: var(--accent-purple);">Embedding</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step" style="background: rgba(6,214,160,0.1); border: 1px solid rgba(6,214,160,0.2);">
+                    <div class="arch-step-icon">🗄</div>
+                    <div class="arch-step-label" style="color: var(--accent-cyan);">Vector DB</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step" style="background: rgba(255,107,53,0.1); border: 1px solid rgba(255,107,53,0.2);">
+                    <div class="arch-step-icon">🔍</div>
+                    <div class="arch-step-label" style="color: var(--accent-orange);">Retriever</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step" style="background: rgba(255,209,102,0.1); border: 1px solid rgba(255,209,102,0.2);">
+                    <div class="arch-step-icon">🤖</div>
+                    <div class="arch-step-label" style="color: var(--accent-yellow);">LLM Generator</div>
+                </div>
+            </div>
+
+            <!-- Tech Details Grid -->
+            <div class="tech-grid stagger animate-on-scroll">
+                <div class="card tech-card">
+                    <div class="tech-card-title">
+                        <span style="color: var(--accent-pink);">✂️</span> Chunking Strategies
+                    </div>
+                    <div class="tech-card-body">
+                        Chunking-এর প্রভাব embedding model-এর সমান বা বেশি। "Fact Splitting" এড়িয়ে চলুন।
+                    </div>
+                    <ul class="tech-list">
+                        <li>Fixed-Size (400-512 tokens, 10-20% overlap)</li>
+                        <li>Semantic Chunking (meaning-based)</li>
+                        <li>Hierarchical (child=retrieval, parent=context)</li>
+                    </ul>
+                </div>
+                <div class="card tech-card">
+                    <div class="tech-card-title">
+                        <span style="color: var(--accent-purple);">🔢</span> Embedding Models (2025)
+                    </div>
+                    <div class="tech-card-body">
+                        LLM backbone-ভিত্তিক embedding models আরও ভালো context handle করে।
+                    </div>
+                    <ul class="tech-list">
+                        <li>NVIDIA NV-Embed-v2</li>
+                        <li>BAAI BGE-M3 (multilingual)</li>
+                        <li>Voyage AI (voyage-3)</li>
+                        <li>Use-case specific evaluation করুন</li>
+                    </ul>
+                </div>
+                <div class="card tech-card">
+                    <div class="tech-card-title">
+                        <span style="color: var(--accent-cyan);">🗄</span> Vector Databases
+                    </div>
+                    <div class="tech-card-body">
+                        HNSW algorithm-ভিত্তিক Approximate Nearest Neighbor (ANN) search।
+                    </div>
+                    <ul class="tech-list">
+                        <li>Pinecone, Weaviate, Milvus, ChromaDB</li>
+                        <li>Hybrid Search (Sparse + Dense)</li>
+                        <li>Cloud-native managed solutions</li>
+                    </ul>
+                </div>
+                <div class="card tech-card">
+                    <div class="tech-card-title">
+                        <span style="color: var(--accent-orange);">🔍</span> Advanced Retrieval
+                    </div>
+                    <div class="tech-card-body">
+                        2025-এ RAG "Context Orchestrator" / Agentic workflow-এর দিকে এগোচ্ছে।
+                    </div>
+                    <ul class="tech-list">
+                        <li>Reranking (Cross-encoder)</li>
+                        <li>Query Classification & Routing</li>
+                        <li>Multi-step Agentic Retrieval</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================== 6. RAGAS METRICS ======================== -->
+    <section class="section" id="metrics">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-icon" style="background: rgba(255,107,53,0.12);">📈</div>
+                <div class="section-label" style="color: var(--accent-orange);">SECTION 06 — EVALUATION METRICS</div>
+                <h2 class="section-title">RAGAS মেট্রিক্স — কিভাবে মূল্যায়ন করবেন?</h2>
+                <p class="section-desc">
+                    শুধু "কাজ করছে" দেখানো যথেষ্ট নয়। কিভাবে <em>পরিমাপ</em> করে প্রমাণ করছেন — সেটা দেখান।
+                    RAGAS framework industry standard।
+                </p>
+            </div>
+
+            <div class="metrics-grid stagger animate-on-scroll">
+                <div class="card metric-card">
+                    <div class="metric-score" style="color: var(--accent-cyan);">0.92</div>
+                    <div class="metric-name">Faithfulness</div>
+                    <div class="metric-desc">
+                        উত্তর retrieved context-এর সাথে factually consistent কিনা পরীক্ষা করে। 
+                        Hallucination-এর বিরুদ্ধে প্রাথমিক রক্ষাকবচ।
+                    </div>
+                    <div class="metric-evaluated" style="background: rgba(6,214,160,0.12); color: var(--accent-cyan);">Generator মূল্যায়ন</div>
+                </div>
+                <div class="card metric-card">
+                    <div class="metric-score" style="color: var(--accent-blue);">0.88</div>
+                    <div class="metric-name">Answer Relevance</div>
+                    <div class="metric-desc">
+                        উত্তর ব্যবহারকারীর প্রশ্নকে সরাসরি address করছে কিনা পরীক্ষা করে।
+                        Off-topic উত্তর ধরতে সাহায্য করে।
+                    </div>
+                    <div class="metric-evaluated" style="background: rgba(67,97,238,0.12); color: var(--accent-blue);">Generator মূল্যায়ন</div>
+                </div>
+                <div class="card metric-card">
+                    <div class="metric-score" style="color: var(--accent-purple);">0.85</div>
+                    <div class="metric-name">Context Precision</div>
+                    <div class="metric-desc">
+                        Retrieved documents কতটা relevant? noise বা tangential content কমানো হচ্ছে কিনা তা পরীক্ষা করে।
+                    </div>
+                    <div class="metric-evaluated" style="background: rgba(123,47,247,0.12); color: var(--accent-purple);">Retriever মূল্যায়ন</div>
+                </div>
+                <div class="card metric-card">
+                    <div class="metric-score" style="color: var(--accent-orange);">0.90</div>
+                    <div class="metric-name">Context Recall</div>
+                    <div class="metric-desc">
+                        Retrieved context সব প্রয়োজনীয় তথ্য cover করছে কিনা। অর্থাৎ কোনো গুরুত্বপূর্ণ তথ্য মিস হচ্ছে কিনা।
+                    </div>
+                    <div class="metric-evaluated" style="background: rgba(255,107,53,0.12); color: var(--accent-orange);">Retriever মূল্যায়ন</div>
+                </div>
+            </div>
+
+            <div class="callout callout-info animate-on-scroll">
+                <div class="callout-icon">ℹ️</div>
+                <div>
+                    <div class="callout-title">RAGAS Best Practice (2025)</div>
+                    <div class="callout-desc">
+                        End-to-end response শুধু test করবেন না — Retriever (precision/recall) ও Generator (faithfulness) আলাদাভাবে isolate করে test করুন।
+                        LLM-as-a-Judge হিসেবে GPT-4o বা Claude 3.5 Sonnet ব্যবহার করুন নির্ভরযোগ্য scoring-এর জন্য।
+                        <br><em>— সোর্স: ragas.io, confident-ai.com, arxiv.org</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================== 7. COLOR PSYCHOLOGY ======================== -->
+    <section class="section" id="colors">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-icon" style="background: rgba(255,209,102,0.12);">🎨</div>
+                <div class="section-label" style="color: var(--accent-yellow);">SECTION 07 — COLOR PSYCHOLOGY</div>
+                <h2 class="section-title">কালার সাইকোলজি — ভিডিওতে রঙের প্রভাব</h2>
+                <p class="section-desc">
+                    গবেষণায় দেখা গেছে ~90% snap judgments রঙের উপর ভিত্তি করে হয়। রঙ একটি অ-মৌখিক ভাষা।
+                </p>
+            </div>
+
+            <div class="color-grid stagger animate-on-scroll">
+                <div class="card color-card">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #ef4444, #dc2626);"></div>
+                    <div class="color-name" style="color: #ef4444;">লাল (Red)</div>
+                    <div class="color-assoc">জরুরি, উত্তেজনা, আবেগ</div>
+                    <div class="color-use">CTA, Attention Grabbing</div>
+                </div>
+                <div class="card color-card">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #3b82f6, #2563eb);"></div>
+                    <div class="color-name" style="color: #3b82f6;">নীল (Blue)</div>
+                    <div class="color-assoc">বিশ্বাস, শান্তি, পেশাদারিত্ব</div>
+                    <div class="color-use">Corporate, Educational</div>
+                </div>
+                <div class="card color-card">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #eab308, #f59e0b);"></div>
+                    <div class="color-name" style="color: #eab308;">হলুদ (Yellow)</div>
+                    <div class="color-assoc">আশাবাদ, শক্তি, সৃজনশীলতা</div>
+                    <div class="color-use">Highlights, Cheerful Content</div>
+                </div>
+                <div class="card color-card">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #22c55e, #16a34a);"></div>
+                    <div class="color-name" style="color: #22c55e;">সবুজ (Green)</div>
+                    <div class="color-assoc">ভারসাম্য, প্রকৃতি, প্রবৃদ্ধি</div>
+                    <div class="color-use">আশ্বাস, শান্ত পরিবেশ</div>
+                </div>
+                <div class="card color-card">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #a855f7, #7c3aed);"></div>
+                    <div class="color-name" style="color: #a855f7;">বেগুনি (Purple)</div>
+                    <div class="color-assoc">বিলাসিতা, গুণমান, উদ্ভাবন</div>
+                    <div class="color-use">Creative / Artistic Portfolio</div>
+                </div>
+            </div>
+
+            <div class="callout callout-tip animate-on-scroll">
+                <div class="callout-icon">🎯</div>
+                <div>
+                    <div class="callout-title">RAG পোর্টফোলিওর জন্য সুপারিশ</div>
+                    <div class="callout-desc">
+                        <strong>নীল + সবুজ/টিল</strong> কম্বিনেশন সবচেয়ে কার্যকর — বিশ্বাসযোগ্যতা + প্রযুক্তিগত দক্ষতা প্রকাশ করে।
+                        Dark theme (গাঢ় পটভূমি) ব্যবহার করুন professional ও modern look-এর জন্য।
+                        <br><em>— সোর্স: dangerworks.tv, motioncue.com, NIH Research</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================== 8. BEST PRACTICES ======================== -->
+    <section class="section" id="practices">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-icon" style="background: rgba(6,214,160,0.12);">✅</div>
+                <div class="section-label" style="color: var(--accent-cyan);">SECTION 08 — BEST PRACTICES</div>
+                <h2 class="section-title">প্রোডাকশন-গ্রেড বেস্ট প্র্যাক্টিস</h2>
+                <p class="section-desc">
+                    ২০২৫-এ পোর্টফোলিওতে দাঁড়াতে হলে এই সেরা অভ্যাসগুলো অবশ্যই মানতে হবে।
+                </p>
+            </div>
+
+            <div class="practices-grid stagger animate-on-scroll">
+                <div class="card practice-card">
+                    <div class="practice-num" style="background: rgba(247,37,133,0.12); color: var(--accent-pink);">01</div>
+                    <div>
+                        <div class="practice-title">গুণমান > পরিমাণ</div>
+                        <div class="practice-desc">
+                            ৫টি basic tutorial-style chatbot-এর চেয়ে ১টি complex, end-to-end RAG project 
+                            (monitoring + evaluation সহ) অনেক বেশি মূল্যবান।
+                        </div>
+                    </div>
+                </div>
+                <div class="card practice-card">
+                    <div class="practice-num" style="background: rgba(67,97,238,0.12); color: var(--accent-blue);">02</div>
+                    <div>
+                        <div class="practice-title">Evaluation ফোকাস</div>
+                        <div class="practice-desc">
+                            শুধু "কাজ করছে" নয়, কিভাবে পরিমাপ করে প্রমাণ করছেন সেটা দেখান। 
+                            Precision@K, Recall@K, MRR উল্লেখ করলে experienced engineer-এর সিগনাল যায়।
+                        </div>
+                    </div>
+                </div>
+                <div class="card practice-card">
+                    <div class="practice-num" style="background: rgba(6,214,160,0.12); color: var(--accent-cyan);">03</div>
+                    <div>
+                        <div class="practice-title">Layered Detail</div>
+                        <div class="practice-desc">
+                            ভিডিও non-technical recruiter-এর জন্য accessible রাখুন, কিন্তু GitHub-এ 
+                            senior engineer-দের জন্য deep-dive documentation, architecture docs, test results রাখুন।
+                        </div>
+                    </div>
+                </div>
+                <div class="card practice-card">
+                    <div class="practice-num" style="background: rgba(123,47,247,0.12); color: var(--accent-purple);">04</div>
+                    <div>
+                        <div class="practice-title">Constraints Address করুন</div>
+                        <div class="practice-desc">
+                            Real-world সমস্যা কিভাবে handle করেছেন তা আলোচনা করুন: 
+                            latency, cost-per-request, data privacy, scaling challenges।
+                        </div>
+                    </div>
+                </div>
+                <div class="card practice-card">
+                    <div class="practice-num" style="background: rgba(255,107,53,0.12); color: var(--accent-orange);">05</div>
+                    <div>
+                        <div class="practice-title">ক্যাপশন অবশ্যই দিন</div>
+                        <div class="practice-desc">
+                            অনেক recruiter ও employer মিউটে ভিডিও দেখেন। Accessibility-র জন্য 
+                            সবসময় subtitle/caption যোগ করুন। On-screen text পরিষ্কার ও সহজপাঠ্য রাখুন।
+                        </div>
+                    </div>
+                </div>
+                <div class="card practice-card">
+                    <div class="practice-num" style="background: rgba(255,209,102,0.12); color: var(--accent-yellow);">06</div>
+                    <div>
+                        <div class="practice-title">"So What?" ফ্যাক্টর</div>
+                        <div class="practice-desc">
+                            কোনো technology উল্লেখ করলে সেটার ব্যবহার ও চূড়ান্ত প্রোডাক্টে এর প্রভাব justify করুন।
+                            "আমি X ব্যবহার করেছি কারণ Y, এবং এতে Z% উন্নতি হয়েছে।"
+                        </div>
+                    </div>
+                </div>
+                <div class="card practice-card">
+                    <div class="practice-num" style="background: rgba(46,196,182,0.12); color: var(--accent-teal);">07</div>
+                    <div>
+                        <div class="practice-title">রেকর্ডিং কৌশল</div>
+                        <div class="practice-desc">
+                            Audio ও video আলাদাভাবে রেকর্ড করুন। ছোট, পরিষ্কার সেকশনে রেকর্ড করুন editing সহজ করতে। 
+                            Cursor স্মুথ ও intentional ভাবে move করুন।
+                        </div>
+                    </div>
+                </div>
+                <div class="card practice-card">
+                    <div class="practice-num" style="background: rgba(247,37,133,0.08); color: var(--accent-pink);">08</div>
+                    <div>
+                        <div class="practice-title">Over-Demo করবেন না</div>
+                        <div class="practice-desc">
+                            পোর্টফোলিও ভিডিওর উদ্দেশ্য আগ্রহ জাগানো ও দক্ষতা প্রমাণ করা, পূর্ণ user manual দেওয়া নয়।
+                            দর্শক আরও জানতে চাইলে code/site explore করবে — এটাই সফল ডেমোর চিহ্ন।
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ======================== 9. SOURCES ======================== -->
+    <section class="sources-section" id="sources">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-icon" style="background: rgba(67,97,238,0.12);">📚</div>
+                <div class="section-label" style="color: var(--accent-blue);">SECTION 09 — VERIFIED SOURCES</div>
+                <h2 class="section-title">তথ্য সূত্র ও যাচাইকৃত সোর্স</h2>
+                <p class="section-desc">
+                    এই ইনফোগ্রাফিকের সকল তথ্য নিচের যাচাইকৃত সোর্স থেকে সংগ্রহ করা হয়েছে।
+                </p>
+            </div>
+
+            <div class="sources-grid stagger animate-on-scroll">
+                <div class="card source-card">
+                    <div class="source-num">01</div>
+                    <div>
+                        <div class="source-title">Wistia — State of Video Report</div>
+                        <a href="https://wistia.com/learn/marketing/optimal-video-length" class="source-url" target="_blank">wistia.com/learn/marketing/optimal-video-length</a>
+                        <div class="source-type">📊 Video Duration & Engagement Data</div>
+                    </div>
+                </div>
+                <div class="card source-card">
+                    <div class="source-num">02</div>
+                    <div>
+                        <div class="source-title">RAGAS Official Documentation</div>
+                        <a href="https://ragas.io" class="source-url" target="_blank">ragas.io</a>
+                        <div class="source-type">📈 RAG Evaluation Framework</div>
+                    </div>
+                </div>
+                <div class="card source-card">
+                    <div class="source-num">03</div>
+                    <div>
+                        <div class="source-title">Medium — RAG Portfolio Guide</div>
+                        <a href="https://medium.com" class="source-url" target="_blank">medium.com (RAG Portfolio articles)</a>
+                        <div class="source-type">📝 Video Sequence & Structure</div>
+                    </div>
+                </div>
+                <div class="card source-card">
+                    <div class="source-num">04</div>
+                    <div>
+                        <div class="source-title">DataExpert.io — Portfolio Guide</div>
+                        <a href="https://dataexpert.io" class="source-url" target="_blank">dataexpert.io</a>
+                        <div class="source-type">🎯 GitHub README Best Practices</div>
+                    </div>
+                </div>
+                <div class="card source-card">
+                    <div class="source-num">05</div>
+                    <div>
+                        <div class="source-title">AutoDemo — Demo Video Psychology</div>
+                        <a href="https://autodemo.com" class="source-url" target="_blank">autodemo.com</a>
+                        <div class="source-type">🧠 Persuasion Techniques</div>
+                    </div>
+                </div>
+                <div class="card source-card">
+                    <div class="source-num">06</div>
+                    <div>
+                        <div class="source-title">DangerWorks.TV — Color Psychology</div>
+                        <a href="https://dangerworks.tv" class="source-url" target="_blank">dangerworks.tv</a>
+                        <div class="source-type">🎨 Color & Viewer Behavior (90% stat)</div>
+                    </div>
+                </div>
+                <div class="card source-card">
+                    <div class="source-num">07</div>
+                    <div>
+                        <div class="source-title">Confident AI — RAG Evaluation</div>
+                        <a href="https://confident-ai.com" class="source-url" target="_blank">confident-ai.com</a>
+                        <div class="source-type">📈 RAGAS Metrics Deep-dive</div>
+                    </div>
+                </div>
+                <div class="card source-card">
+                    <div class="source-num">08</div>
+                    <div>
+                        <div class="source-title">NIH / PubMed — Color & Retention</div>
+                        <a href="https://pubmed.ncbi.nlm.nih.gov" class="source-url" target="_blank">nih.gov (Color Cues Research)</a>
+                        <div class="source-type">🔬 Academic Research</div>
+                    </div>
+                </div>
+                <div class="card source-card">
+                    <div class="source-num">09</div>
+                    <div>
+                        <div class="source-title">Milvus.io — RAG Architecture</div>
+                        <a href="https://milvus.io" class="source-url" target="_blank">milvus.io</a>
+                        <div class="source-type">🏗 Vector DB & RAG Components</div>
+                    </div>
+                </div>
+                <div class="card source-card">
+                    <div class="source-num">10</div>
+                    <div>
+                        <div class="source-title">arXiv — RAGAS Paper</div>
+                        <a href="https://arxiv.org" class="source-url" target="_blank">arxiv.org (RAG Evaluation Papers)</a>
+                        <div class="source-type">📄 Academic Paper</div>
+                    </div>
+                </div>
+                <div class="card source-card">
+                    <div class="source-num">11</div>
+                    <div>
+                        <div class="source-title">DemoGo — Technical Demo Best Practices</div>
+                        <a href="https://demogo.com" class="source-url" target="_blank">demogo.com</a>
+                        <div class="source-type">🎬 Demo Video Structure</div>
+                    </div>
+                </div>
+                <div class="card source-card">
+                    <div class="source-num">12</div>
+                    <div>
+                        <div class="source-title">MotionCue — Video Color Psychology</div>
+                        <a href="https://motioncue.com" class="source-url" target="_blank">motioncue.com</a>
+                        <div class="source-type">🎨 Color & Engagement</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== FOOTER ======================== -->
+    <footer class="footer">
+        <div class="container">
+            <p>
+                তৈরি করেছে <span class="footer-brand">Antigravity AI</span> · তথ্য সংগ্রহ: জুলাই ২০২৬
+                <br>সকল তথ্য উপরোক্ত যাচাইকৃত সোর্স থেকে সংগ্রহিত
+            </p>
+        </div>
+    </footer>
+
+    <!-- ======================== SCRIPTS ======================== -->
+    <script>
+        // Intersection Observer for scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+
+                        // Animate bar fills
+                        const bars = entry.target.querySelectorAll('.bar-fill');
+                        bars.forEach(bar => bar.classList.add('animate'));
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Smooth scroll for nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = document.querySelector(link.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            // Active nav link highlight on scroll
+            const sections = document.querySelectorAll('.section, .sources-section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        navLinks.forEach(link => {
+                            link.style.color = '';
+                            link.style.background = '';
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.style.color = 'var(--accent-cyan)';
+                                link.style.background = 'rgba(6, 214, 160, 0.08)';
+                            }
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            sections.forEach(section => {
+                if (section.id) navObserver.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>

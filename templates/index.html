@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LawFirm AI - Local RAG Dashboard</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #1e1e2f; color: #e0e0e0; display: flex; height: 100vh; overflow: hidden; }
+        
+        /* Sidebar */
+        .sidebar { width: 300px; background-color: #2a2a40; padding: 20px; border-right: 1px solid #3f3f5a; display: flex; flex-direction: column;}
+        .sidebar h2 { color: #6c5ce7; margin-bottom: 20px; font-size: 22px; }
+        .upload-box { border: 2px dashed #6c5ce7; padding: 30px 10px; text-align: center; border-radius: 8px; margin-bottom: 20px; cursor: pointer; transition: 0.3s; }
+        .upload-box:hover { background-color: #3f3f5a; }
+        .db-status { background-color: #10b981; color: white; padding: 10px; text-align: center; border-radius: 5px; font-size: 14px; font-weight: bold; }
+        
+        /* Main Chat Area */
+        .main-chat { flex-grow: 1; display: flex; flex-direction: column; background-color: #1e1e2f; }
+        .chat-header { padding: 20px; background-color: #2a2a40; border-bottom: 1px solid #3f3f5a; display: flex; justify-content: space-between; align-items: center; }
+        .badge { background-color: #6c5ce7; padding: 5px 10px; border-radius: 20px; font-size: 12px; }
+        
+        /* Chat Messages */
+        .chat-container { flex-grow: 1; padding: 30px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+        .message { max-width: 70%; padding: 15px 20px; border-radius: 8px; line-height: 1.5; white-space: pre-wrap;}
+        .user-msg { background-color: #3f3f5a; align-self: flex-end; border-bottom-right-radius: 0; }
+        .ai-msg { background-color: #2a2a40; align-self: flex-start; border-bottom-left-radius: 0; border: 1px solid #6c5ce7; }
+        
+        /* Citations */
+        .citation { margin-top: 10px; padding: 10px; background-color: #1e1e2f; border-left: 3px solid #10b981; font-size: 13px; color: #a0a0a0; border-radius: 4px; }
+        .citation span { color: #10b981; font-weight: bold; }
+        
+        /* Input Area */
+        .input-area { padding: 20px 30px; background-color: #2a2a40; border-top: 1px solid #3f3f5a; display: flex; gap: 15px; }
+        .input-area input { flex-grow: 1; padding: 15px; border-radius: 8px; border: 1px solid #3f3f5a; background-color: #1e1e2f; color: white; font-size: 16px; outline: none; }
+        .input-area input:focus { border-color: #6c5ce7; }
+        .input-area button { padding: 15px 30px; background-color: #6c5ce7; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; }
+        .input-area button:hover { background-color: #5a4bcf; }
+        .input-area button:disabled { background-color: #3f3f5a; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar (Document Management) -->
+    <div class="sidebar">
+        <h2>⚖️ LawFirm AI</h2>
+        <p style="margin-bottom: 10px; color: #a0a0a0; font-size: 14px;">Local Storage: PDF Data</p>
+        
+        <div class="upload-box" onclick="alert('To add new documents, place PDF files in the data folder and run python ingest.py')">
+            <p>📁 Drop PDF Files Here</p>
+            <p style="font-size: 12px; color: #a0a0a0; margin-top: 5px;">Auto-syncs to Pinecone</p>
+        </div>
+        
+        <div class="db-status">
+            🟢 Pinecone Vector Store Active
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <p style="color: #a0a0a0; font-size: 14px; margin-bottom: 10px;">Models in Use:</p>
+            <p style="font-size: 13px; padding: 5px; background: #3f3f5a; border-radius: 4px; margin-bottom: 5px;">🧠 LLM: Groq (Llama-3.3)</p>
+            <p style="font-size: 13px; padding: 5px; background: #3f3f5a; border-radius: 4px;">🔍 Embedding: Pinecone Cloud API</p>
+        </div>
+    </div>
+
+    <!-- Main Chat Interface -->
+    <div class="main-chat">
+        <div class="chat-header">
+            <h3>Case File Assistant</h3>
+            <span class="badge">Zero Hallucination Mode</span>
+        </div>
+        
+        <div class="chat-container" id="chat-container">
+            <!-- Messages will be appended here -->
+            <div class="message ai-msg">
+                Hello! I am your legal assistant. I will only provide answers based strictly on your provided legal documents. How can I help you today?
+            </div>
+        </div>
+        
+        <!-- Input Field -->
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Ask a question about your legal documents..." onkeypress="handleKeyPress(event)">
+            <button id="sendBtn" onclick="sendMessage()">Ask AI</button>
+        </div>
+    </div>
+
+    <script>
+        const chatContainer = document.getElementById("chat-container");
+        const userInput = document.getElementById("userInput");
+        const sendBtn = document.getElementById("sendBtn");
+
+        function handleKeyPress(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        }
+
+        async function sendMessage() {
+            const query = userInput.value.trim();
+            if (!query) return;
+
+            // 1. Add User Message to UI
+            appendUserMessage(query);
+            userInput.value = "";
+            
+            // 2. Add Loading Indicator
+            const loadingId = appendLoadingMessage();
+            sendBtn.disabled = true;
+
+            try {
+                // 3. Call FastAPI Backend
+                const response = await fetch("/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ query: query })
+                });
+                
+                const data = await response.json();
+                
+                // 4. Remove Loading Indicator and Add AI Response
+                removeMessage(loadingId);
+                appendAIMessage(data.answer, data.sources);
+
+            } catch (error) {
+                removeMessage(loadingId);
+                appendAIMessage("An error occurred while connecting to the server.", []);
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        function appendUserMessage(text) {
+            const div = document.createElement("div");
+            div.className = "message user-msg";
+            div.textContent = text;
+            chatContainer.appendChild(div);
+            scrollToBottom();
+        }
+
+        function appendAIMessage(text, sources) {
+            const div = document.createElement("div");
+            div.className = "message ai-msg";
+            div.textContent = text;
+            
+            if (sources && sources.length > 0) {
+                const citationDiv = document.createElement("div");
+                citationDiv.className = "citation";
+                citationDiv.innerHTML = `<span>Sources:</span> ${sources.join(', ')}`;
+                div.appendChild(citationDiv);
+            }
+            
+            chatContainer.appendChild(div);
+            scrollToBottom();
+        }
+
+        function appendLoadingMessage() {
+            const id = "loading-" + Date.now();
+            const div = document.createElement("div");
+            div.className = "message ai-msg";
+            div.id = id;
+            div.textContent = "Analyzing legal documents...";
+            chatContainer.appendChild(div);
+            scrollToBottom();
+            return id;
+        }
+
+        function removeMessage(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function scrollToBottom() {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+    </script>
+</body>
+</html>

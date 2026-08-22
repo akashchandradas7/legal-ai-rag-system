@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Law-Firm RAG System — Portfolio Video Production Guide for Upwork, LinkedIn, and Website">
+<title>RAG পোর্টফোলিও ভিডিও গাইড — Upwork · LinkedIn · Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-primary:#0a0e1a; --bg-secondary:#111827; --bg-card:#1a2035; --bg-card-hover:#1f2847;
+  --bg-glass:rgba(26,32,53,.7);
+  --accent-cyan:#06d6a0; --accent-blue:#4361ee; --accent-purple:#7b2ff7; --accent-pink:#f72585;
+  --accent-orange:#ff6b35; --accent-yellow:#ffd166; --accent-teal:#2ec4b6;
+  --text-primary:#e8ecf4; --text-secondary:#9ca3b8; --text-muted:#6b7280; --text-highlight:#fff;
+  --gradient-hero:linear-gradient(135deg,#7b2ff7 0%,#4361ee 40%,#06d6a0 100%);
+  --gradient-cyan:linear-gradient(135deg,#06d6a0 0%,#2ec4b6 100%);
+  --gradient-blue:linear-gradient(135deg,#4361ee 0%,#7b2ff7 100%);
+  --gradient-pink:linear-gradient(135deg,#f72585 0%,#ff6b35 100%);
+  --gradient-warm:linear-gradient(135deg,#ff6b35 0%,#ffd166 100%);
+  --border-color:rgba(255,255,255,.08);
+  --radius-sm:8px; --radius-md:14px; --radius-lg:20px; --radius-xl:28px;
+  --font-primary:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-mono:'JetBrains Mono','Fira Code',monospace;
+  --sidebar-w:290px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:var(--font-primary);background:var(--bg-primary);color:var(--text-primary);line-height:1.7;-webkit-font-smoothing:antialiased;}
+
+/* background */
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(67,97,238,.12),transparent),
+    radial-gradient(ellipse 60% 50% at 85% 85%,rgba(123,47,247,.08),transparent),
+    radial-gradient(ellipse 50% 40% at 15% 60%,rgba(6,214,160,.06),transparent);}
+.bg-grid::after{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);
+  background-size:60px 60px;}
+
+/* layout: sidebar + content */
+.layout{position:relative;z-index:1;display:flex;max-width:1400px;margin:0 auto;}
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;
+  padding:28px 20px 40px;border-right:1px solid var(--border-color);
+  background:rgba(10,14,26,.5);backdrop-filter:blur(10px);
+}
+.sidebar::-webkit-scrollbar{width:6px;}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:4px;}
+.sb-brand{display:flex;align-items:center;gap:10px;margin-bottom:6px;padding:0 6px;}
+.sb-brand-dot{width:10px;height:10px;border-radius:50%;background:var(--gradient-cyan);flex-shrink:0;box-shadow:0 0 12px rgba(6,214,160,.6);}
+.sb-brand-text{font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent-cyan);}
+.sb-title{font-size:1.05rem;font-weight:800;padding:0 6px;margin-bottom:2px;line-height:1.4;}
+.sb-sub{font-size:.75rem;color:var(--text-muted);padding:0 6px;margin-bottom:22px;}
+.sb-nav{display:flex;flex-direction:column;gap:2px;}
+.sb-link{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;font-size:.83rem;font-weight:600;color:var(--text-secondary);text-decoration:none;transition:all .2s;}
+.sb-link:hover{background:rgba(255,255,255,.05);color:var(--text-primary);}
+.sb-link.active{background:rgba(6,214,160,.1);color:var(--accent-cyan);}
+.sb-link .num{font-family:var(--font-mono);font-size:.72rem;opacity:.6;width:20px;flex-shrink:0;}
+.sb-foot{margin-top:26px;padding:14px 12px;border-radius:12px;background:rgba(67,97,238,.08);border:1px solid rgba(67,97,238,.18);font-size:.72rem;color:var(--text-secondary);line-height:1.6;}
+
+.content{flex:1;min-width:0;padding:0 0 100px;}
+.container{max-width:920px;margin:0 auto;padding:0 40px;}
+
+/* mobile nav toggle */
+.mobile-nav-toggle{display:none;}
+
+/* hero */
+.hero{padding:70px 0 44px;border-bottom:1px solid var(--border-color);}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:50px;background:rgba(67,97,238,.12);border:1px solid rgba(67,97,238,.25);font-size:.72rem;font-weight:700;color:var(--accent-blue);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:22px;}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-cyan);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.3);}}
+.hero h1{font-size:clamp(1.8rem,4.2vw,2.7rem);font-weight:900;line-height:1.2;margin-bottom:16px;}
+.hero h1 .gt{background:var(--gradient-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{font-size:1.02rem;color:var(--text-secondary);max-width:680px;}
+.platform-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;}
+.pill{padding:7px 16px;border-radius:50px;font-size:.8rem;font-weight:700;border:1px solid;}
+.pill.upwork{color:#3ac073;border-color:rgba(58,192,115,.35);background:rgba(58,192,115,.1);}
+.pill.linkedin{color:#4d9eff;border-color:rgba(77,158,255,.35);background:rgba(77,158,255,.1);}
+.pill.website{color:var(--accent-purple);border-color:rgba(123,47,247,.35);background:rgba(123,47,247,.1);}
+
+/* sections */
+.section{padding:56px 0;border-bottom:1px solid var(--border-color);scroll-margin-top:24px;}
+.section:last-of-type{border-bottom:none;}
+.section-eyebrow{font-size:.7rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px;}
+.section-title{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;margin-bottom:14px;}
+.section-desc{color:var(--text-secondary);font-size:.95rem;max-width:720px;margin-bottom:8px;}
+
+h3.sub{font-size:1.1rem;font-weight:700;margin:28px 0 12px;color:var(--text-primary);}
+h3.sub .em{margin-right:8px;}
+p.body-text{color:var(--text-secondary);font-size:.94rem;margin-bottom:14px;line-height:1.75;}
+ul.plain-list{margin:0 0 16px 0;padding-left:0;list-style:none;}
+ul.plain-list li{position:relative;padding-left:22px;margin-bottom:9px;font-size:.9rem;color:var(--text-secondary);line-height:1.65;}
+ul.plain-list li::before{content:'●';position:absolute;left:0;color:var(--accent-blue);font-size:.6rem;top:6px;}
+ol.num-list{margin:0 0 16px 0;padding-left:0;list-style:none;counter-reset:step;}
+ol.num-list li{position:relative;padding-left:32px;margin-bottom:12px;font-size:.9rem;color:var(--text-secondary);line-height:1.65;counter-increment:step;}
+ol.num-list li::before{content:counter(step);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:6px;background:rgba(255,107,53,.15);color:var(--accent-orange);font-weight:800;font-size:.72rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);}
+
+/* card */
+.card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:26px 28px;margin:18px 0;}
+
+/* callouts */
+.callout{border-radius:var(--radius-md);padding:18px 22px;margin:22px 0;border-left:4px solid;display:flex;gap:12px;align-items:flex-start;}
+.callout .ic{font-size:1.3rem;flex-shrink:0;}
+.callout .ti{font-weight:700;font-size:.85rem;margin-bottom:4px;}
+.callout .de{font-size:.86rem;color:var(--text-secondary);line-height:1.6;}
+.callout.tip{background:rgba(6,214,160,.06);border-color:var(--accent-cyan);}
+.callout.tip .ti{color:var(--accent-cyan);}
+.callout.warn{background:rgba(255,107,53,.06);border-color:var(--accent-orange);}
+.callout.warn .ti{color:var(--accent-orange);}
+.callout.info{background:rgba(67,97,238,.06);border-color:var(--accent-blue);}
+.callout.info .ti{color:var(--accent-blue);}
+.callout.purple{background:rgba(123,47,247,.06);border-color:var(--accent-purple);}
+.callout.purple .ti{color:var(--accent-purple);}
+
+/* timeline (script steps) */
+.timeline{position:relative;margin:28px 0;}
+.timeline::before{content:'';position:absolute;left:22px;top:6px;bottom:6px;width:3px;border-radius:4px;
+  background:linear-gradient(180deg,var(--accent-pink),var(--accent-blue),var(--accent-cyan),var(--accent-orange),var(--accent-purple));}
+.tl-item{position:relative;padding-left:58px;margin-bottom:28px;}
+.tl-item:last-child{margin-bottom:0;}
+.tl-node{position:absolute;left:6px;top:2px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;color:#fff;z-index:2;box-shadow:0 0 16px rgba(0,0,0,.4);}
+.tl-item.s1 .tl-node{background:var(--gradient-pink);} .tl-item.s2 .tl-node{background:var(--gradient-blue);}
+.tl-item.s3 .tl-node{background:var(--gradient-cyan);} .tl-item.s4 .tl-node{background:var(--gradient-warm);}
+.tl-item.s5 .tl-node{background:linear-gradient(135deg,#7b2ff7,#f72585);}
+.tl-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:20px 22px;border-top:3px solid;}
+.tl-item.s1 .tl-card{border-top-color:var(--accent-pink);} .tl-item.s2 .tl-card{border-top-color:var(--accent-blue);}
+.tl-item.s3 .tl-card{border-top-color:var(--accent-cyan);} .tl-item.s4 .tl-card{border-top-color:var(--accent-orange);}
+.tl-item.s5 .tl-card{border-top-color:var(--accent-purple);}
+.tl-time{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:6px;margin-bottom:10px;}
+.tl-item.s1 .tl-time{background:rgba(247,37,133,.12);color:var(--accent-pink);}
+.tl-item.s2 .tl-time{background:rgba(67,97,238,.12);color:var(--accent-blue);}
+.tl-item.s3 .tl-time{background:rgba(6,214,160,.12);color:var(--accent-cyan);}
+.tl-item.s4 .tl-time{background:rgba(255,107,53,.12);color:var(--accent-orange);}
+.tl-item.s5 .tl-time{background:rgba(123,47,247,.12);color:var(--accent-purple);}
+.tl-title{font-size:1.05rem;font-weight:700;margin-bottom:12px;}
+
+/* script blocks inside timeline card */
+.blk{margin-top:14px;}
+.blk-label{display:flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:7px;}
+.blk-body{font-size:.87rem;color:var(--text-secondary);line-height:1.65;}
+.blk-body ul.plain-list{margin-top:6px;}
+.vo-box{background:rgba(255,255,255,.03);border-left:3px solid var(--accent-blue);border-radius:0 8px 8px 0;padding:12px 16px;font-size:.86rem;color:var(--text-primary);font-style:italic;line-height:1.65;}
+.onscreen-box{background:rgba(255,255,255,.03);border-radius:8px;padding:10px 16px;font-family:var(--font-mono);font-size:.78rem;color:var(--accent-yellow);margin-top:8px;display:flex;gap:8px;align-items:flex-start;}
+.onscreen-box .kb{color:var(--text-muted);flex-shrink:0;}
+
+/* copy-able caption box */
+.copy-box{position:relative;background:#0d1220;border:1px solid var(--border-color);border-radius:var(--radius-md);padding:46px 24px 22px;margin:16px 0;font-family:var(--font-mono);font-size:.82rem;color:var(--text-secondary);line-height:1.8;white-space:pre-wrap;}
+.copy-btn{position:absolute;top:14px;right:14px;background:rgba(6,214,160,.12);color:var(--accent-cyan);border:1px solid rgba(6,214,160,.3);border-radius:7px;padding:6px 12px;font-size:.72rem;font-weight:700;cursor:pointer;font-family:var(--font-primary);transition:all .2s;}
+.copy-btn:hover{background:rgba(6,214,160,.22);}
+.copy-btn.copied{background:var(--accent-cyan);color:#0a0e1a;}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:18px 0;border-radius:var(--radius-md);border:1px solid var(--border-color);}
+table.g-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+table.g-table th{text-align:left;background:rgba(255,255,255,.04);padding:12px 16px;font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);font-weight:700;border-bottom:1px solid var(--border-color);}
+table.g-table td{padding:12px 16px;color:var(--text-secondary);border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top;line-height:1.55;}
+table.g-table tr:last-child td{border-bottom:none;}
+table.g-table td:first-child, table.g-table td.strong-cell{color:var(--text-primary);font-weight:600;}
+
+/* badges */
+.badge{display:inline-block;padding:3px 11px;border-radius:6px;font-size:.72rem;font-weight:700;}
+
+/* thumbnail concept cards */
+.thumb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:20px 0;}
+.thumb-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:22px;}
+.thumb-tag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:12px;}
+.thumb-title{font-size:1rem;font-weight:700;margin-bottom:8px;}
+.thumb-desc{font-size:.85rem;color:var(--text-secondary);margin-bottom:12px;line-height:1.6;}
+.prompt-box{background:#0d1220;border-radius:8px;padding:12px 14px;font-family:var(--font-mono);font-size:.72rem;color:var(--accent-cyan);line-height:1.6;margin-bottom:10px;position:relative;}
+.thumb-use{font-size:.78rem;color:var(--text-muted);font-style:italic;}
+
+/* checklist */
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:20px 0;}
+.check-group{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:20px 22px;}
+.check-group h4{font-size:.85rem;font-weight:800;margin-bottom:12px;color:var(--accent-cyan);text-transform:uppercase;letter-spacing:.5px;}
+.check-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:.86rem;color:var(--text-secondary);line-height:1.5;cursor:pointer;}
+.check-item input{margin-top:3px;flex-shrink:0;accent-color:var(--accent-cyan);width:15px;height:15px;cursor:pointer;}
+.check-item.checked-label{color:var(--text-muted);text-decoration:line-through;}
+
+/* platform cut table row coloring */
+.cut-keep{color:var(--accent-cyan);font-weight:700;}
+.cut-trim{color:var(--accent-orange);font-weight:700;}
+
+/* progress ring metric mini cards */
+.metric-mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0;}
+.metric-mini{background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:18px;text-align:center;}
+.metric-mini .val{font-size:1.5rem;font-weight:900;margin-bottom:4px;}
+.metric-mini .lbl{font-size:.76rem;color:var(--text-secondary);font-weight:600;}
+
+/* sources */
+.src-list{list-style:none;margin:16px 0;padding:0;}
+.src-list li{padding:10px 0;border-bottom:1px solid var(--border-color);font-size:.85rem;color:var(--text-secondary);display:flex;gap:10px;}
+.src-list li:last-child{border-bottom:none;}
+.src-list .snum{color:var(--accent-blue);font-family:var(--font-mono);font-weight:700;flex-shrink:0;}
+
+/* footer */
+.gfooter{text-align:center;padding:50px 0 20px;}
+.gfooter .brand{font-weight:800;background:var(--gradient-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:1.05rem;}
+.gfooter p{color:var(--text-muted);font-size:.82rem;margin-top:8px;line-height:1.7;}
+
+/* responsive */
+@media (max-width:980px){
+  .sidebar{position:fixed;left:0;top:0;z-index:200;transform:translateX(-100%);transition:transform .3s;box-shadow:20px 0 40px rgba(0,0,0,.4);background:#0a0e1a;}
+  .sidebar.open{transform:translateX(0);}
+  .mobile-nav-toggle{display:flex;position:fixed;top:16px;left:16px;z-index:210;width:44px;height:44px;border-radius:12px;background:rgba(26,32,53,.9);border:1px solid var(--border-color);align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(10px);}
+  .mobile-nav-toggle span{display:block;width:18px;height:2px;background:var(--text-primary);position:relative;}
+  .mobile-nav-toggle span::before,.mobile-nav-toggle span::after{content:'';position:absolute;width:18px;height:2px;background:var(--text-primary);left:0;}
+  .mobile-nav-toggle span::before{top:-6px;} .mobile-nav-toggle span::after{top:6px;}
+  .content{padding-top:70px;}
+  .container{padding:0 20px;}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:190;}
+  .overlay.show{display:block;}
+}
+@media print{
+  .sidebar,.mobile-nav-toggle,.copy-btn{display:none!important;}
+  .content{padding:0;}
+  body{background:#fff;color:#111;}
+  .card,.tl-card,.check-group,.thumb-card{background:#f7f7f9;border-color:#ddd;}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<div class="mobile-nav-toggle" id="navToggle"><span></span></div>
+<div class="overlay" id="overlay"></div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sb-brand"><span class="sb-brand-dot"></span><span class="sb-brand-text">Video Guide</span></div>
+    <div class="sb-title">Law-Firm RAG System</div>
+    <div class="sb-sub">Portfolio Video Production Guide</div>
+    <div class="sb-nav">
+      <a href="#strategy" class="sb-link"><span class="num">01</span> স্ট্র্যাটেজি</a>
+      <a href="#psychology" class="sb-link"><span class="num">02</span> অডিয়েন্স সাইকোলজি</a>
+      <a href="#script" class="sb-link"><span class="num">03</span> মাস্টার স্ক্রিপ্ট</a>
+      <a href="#ragas" class="sb-link"><span class="num">04</span> RAGAS স্কোর গাইড</a>
+      <a href="#linkedin" class="sb-link"><span class="num">05</span> LinkedIn ভার্সন</a>
+      <a href="#upwork" class="sb-link"><span class="num">06</span> Upwork ভার্সন</a>
+      <a href="#canva" class="sb-link"><span class="num">07</span> Canva প্রোডাকশন</a>
+      <a href="#thumbnails" class="sb-link"><span class="num">08</span> থাম্বনেইল</a>
+      <a href="#checklist" class="sb-link"><span class="num">09</span> চেকলিস্ট</a>
+      <a href="#sources" class="sb-link"><span class="num">10</span> তথ্যসূত্র</a>
+    </div>
+    <div class="sb-foot">💡 চেকলিস্ট আইটেমগুলো ক্লিক করে টিক দেওয়া যায় — ব্রাউজার রিফ্রেশ করলে রিসেট হয়ে যাবে।</div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+    <div class="container">
+
+      <!-- HERO -->
+      <header class="hero">
+        <div class="hero-badge"><span class="dot"></span>PORTFOLIO VIDEO GUIDE</div>
+        <h1><span class="gt">RAG সিস্টেম পোর্টফোলিও ভিডিও</span><br>তৈরির কমপ্লিট গাইড</h1>
+        <p>Law-firm-এর জন্য বানানো RAG সিস্টেমকে Upwork, LinkedIn ও পোর্টফোলিও ওয়েবসাইটে দেখানোর জন্য
+        স্ক্রিপ্ট, ভিজ্যুয়াল ডিরেকশন, ভয়েসওভার, Canva স্টেপ ও থাম্বনেইল প্রম্পট সহ সম্পূর্ণ প্রোডাকশন গাইড।
+        US, UK ও EU legal audience-এর সাইকোলজি মাথায় রেখে সাজানো।</p>
+        <div class="platform-pills">
+          <span class="pill upwork">🟢 Upwork · 45–60s</span>
+          <span class="pill linkedin">🔵 LinkedIn · 60–90s</span>
+          <span class="pill website">🟣 Website · 2:30–3:00</span>
+        </div>
+      </header>
+
+      <!-- SECTION 1: STRATEGY -->
+      <section class="section" id="strategy">
+        <div class="section-eyebrow" style="color:var(--accent-blue);">SECTION 01 — STRATEGY</div>
+        <h2 class="section-title">একটা প্রজেক্ট, তিনটা ভিডিও কেন?</h2>
+        <p class="section-desc">আপনার একটাই RAG সিস্টেম, কিন্তু Upwork, LinkedIn আর নিজের ওয়েবসাইট — এই তিন জায়গার অডিয়েন্স, ইনটেন্ট আর প্ল্যাটফর্ম-অ্যালগরিদম আলাদা। একই ভিডিও তিন জায়গায় কপি-পেস্ট করলে কোথাও-ই সেরাটা পারফর্ম করবে না।</p>
+
+        <div class="tbl-wrap">
+          <table class="g-table">
+            <thead><tr><th>প্ল্যাটফর্ম</th><th>দৈর্ঘ্য</th><th>ফোকাস</th><th>কারণ (ডেটা-ভিত্তিক)</th></tr></thead>
+            <tbody>
+              <tr><td class="strong-cell">Upwork Portfolio</td><td>৪৫–৬০ সে.</td><td>Problem → Result (প্রুফ-হেভি)</td><td>ক্লায়েন্ট দ্রুত স্ক্যান করে ডিসাইড করে; দীর্ঘ ব্যাখ্যা নয়, প্রমাণ দেখতে চায়</td></tr>
+              <tr><td class="strong-cell">LinkedIn Feed Post</td><td>৬০–৯০ সে.</td><td>Hook + Story (ন্যারেটিভ)</td><td>ফিড ভিডিওতে ৩০–৯০ সেকেন্ড discovery-র জন্য সবচেয়ে ভালো পারফর্ম করে; caption আবশ্যক কারণ বেশিরভাগ মিউটে দেখে</td></tr>
+              <tr><td class="strong-cell">Portfolio Website</td><td>২–৩ মিনিট</td><td>Full Technical Walkthrough</td><td>ভিজিটর ইতিমধ্যে আগ্রহী — গভীরতা দেখানোর সুযোগ; architecture + evaluation + engineering সবকিছু</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub"><span class="em">🎬</span>মাস্টার ফুটেজ কনসেপ্ট</h3>
+        <p class="body-text">একবার সবচেয়ে লম্বা (২–৩ মিনিট, ওয়েবসাইট ভার্সন) ভিডিওটা পুরোপুরি রেকর্ড ও এডিট করুন। এরপর LinkedIn ও Upwork ভার্সন সেখান থেকেই কেটে বানান — নতুন করে শুট করার দরকার নেই। এই গাইডে প্রতিটা ভার্সনের জন্য ঠিক কোন সেকেন্ড থেকে কোন সেকেন্ড কাটতে হবে তা বলা আছে।</p>
+
+        <div class="callout warn">
+          <div class="ic">💡</div>
+          <div><div class="ti">কেন এই অর্ডারে বানাবেন</div>
+          <div class="de">ওয়েবসাইট ভার্সন (সবচেয়ে ডিটেইলড) আগে বানালে তার মধ্যে থেকে ছোট ভার্সনগুলো "trim" করা সহজ। উল্টো দিকে ছোট ভার্সন আগে বানিয়ে বড় করা কঠিন — কারণ মিসিং ফুটেজ থেকে যায়।</div></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: PSYCHOLOGY -->
+      <section class="section" id="psychology">
+        <div class="section-eyebrow" style="color:var(--accent-purple);">SECTION 02 — AUDIENCE PSYCHOLOGY</div>
+        <h2 class="section-title">US / UK / EU ক্লায়েন্ট কীভাবে চিন্তা করে</h2>
+        <p class="section-desc">পশ্চিমা, বিশেষত আইনি সেক্টরের ক্লায়েন্ট ও রিক্রুটাররা ভিন্নভাবে মূল্যায়ন করেন। নিচের পয়েন্টগুলো সরাসরি আপনার স্ক্রিপ্ট, টোন ও ভিজ্যুয়াল সিদ্ধান্তে প্রভাব ফেলবে।</p>
+
+        <h3 class="sub"><span class="em">🧠</span>কী কী মাথায় রাখতে হবে</h3>
+        <ul class="plain-list">
+          <li><strong style="color:var(--accent-pink);">রিস্ক-অ্যাভার্স মানসিকতা (Loss Aversion, তীব্র):</strong> আইনি সেক্টর হাই-স্টেক — একটা ভুল তথ্য মামলা হারাতে পারে। তাই "accuracy" ও "hallucination-free" শব্দটা শুধু ফিচার নয়, এটাই মূল বিক্রয়-বার্তা। প্রতিটি answer-এর সাথে source citation স্পষ্টভাবে দেখান।</li>
+          <li><strong style="color:var(--accent-pink);">কমপ্লায়েন্স ও ডেটা প্রাইভেসি সচেতনতা:</strong> GDPR (EU/UK) এবং US-এর স্টেট-লেভেল প্রাইভেসি আইন সম্পর্কে তারা সংবেদনশীল। ভিডিওতে অন্তত এক লাইনে বলুন ডেটা কীভাবে হ্যান্ডেল হয় — এটা "প্রোডাকশন-রেডি মানসিকতা"-র প্রমাণ দেয়।</li>
+          <li><strong style="color:var(--accent-pink);">বিনয়ী কিন্তু ডেটা-চালিত কনফিডেন্স:</strong> অতিরিক্ত হাইপ ("best ever", "revolutionary") সন্দেহজনক মনে হয়। নির্দিষ্ট সংখ্যা দিন ("Faithfulness score 0.91")। সংখ্যা বিশ্বাসযোগ্যতা তৈরি করে, adjective নয়।</li>
+          <li><strong style="color:var(--accent-pink);">সময়ের মূল্য (Efficiency-driven):</strong> ল-ফার্মে billable hour অত্যন্ত মূল্যবান। "এই সিস্টেম research-এ কত ঘণ্টা বাঁচায়" — এই এঙ্গেল থেকে ফ্রেম করলে সরাসরি তাদের ROI-চিন্তার সাথে মেলে।</li>
+          <li><strong style="color:var(--accent-pink);">অ্যাক্সেসিবিলিটি ও প্রফেশনাল প্রেজেন্টেশন:</strong> ক্যাপশন বাধ্যতামূলক ধরে নিন — অনেক রিক্রুটার মিউটে ভিডিও দেখেন। উচ্চারণ স্পষ্ট না হলে AI ভয়েসওভার ব্যবহার করাই নিরাপদ।</li>
+        </ul>
+
+        <h3 class="sub"><span class="em">🎨</span>কালার ও টোন — কী কাজ করবে</h3>
+        <p class="body-text">নীল + সবুজ/টিল কম্বিনেশন বিশ্বাসযোগ্যতা ও টেকনিক্যাল দক্ষতা দুটোই প্রকাশ করে — legal-tech-এর জন্য একদম উপযুক্ত।</p>
+        <ul class="plain-list">
+          <li>নীল (Blue): বিশ্বাস, পেশাদারিত্ব, শান্ত — legal industry-তে সবচেয়ে নিরাপদ প্রাইমারি কালার</li>
+          <li>গাঢ় নেভি + অফ-হোয়াইট: আইনি ডকুমেন্ট ও ল-ফার্ম ব্র্যান্ডিং-এর সাথে সাংস্কৃতিকভাবে পরিচিত ("courtroom" অনুভূতি)</li>
+          <li>লাল এড়িয়ে চলুন প্রধান কালার হিসেবে — এটি urgency/error বোঝায়</li>
+          <li>উজ্জ্বল/playful রঙ (হট পিংক, নিয়ন) পরিহার করুন — "unserious" মনে হতে পারে</li>
+        </ul>
+
+        <h3 class="sub"><span class="em">🗣</span>ভাষা ও এক্সেন্ট</h3>
+        <p class="body-text">যেহেতু US/UK/EU টার্গেট করছেন, ভয়েসওভার স্ক্রিপ্ট আন্তর্জাতিক ইংরেজিতে (neutral/US English) লিখুন — কোনো আঞ্চলিক ইডিয়ম বা স্ল্যাং ছাড়া। নিচের সব স্ক্রিপ্ট ইংরেজিতে দেওয়া হয়েছে যাতে সরাসরি ভয়েসওভারে ব্যবহার করতে পারেন।</p>
+      </section>
+
+      <!-- SECTION 3: MASTER SCRIPT -->
+      <section class="section" id="script">
+        <div class="section-eyebrow" style="color:var(--accent-cyan);">SECTION 03 — MASTER SCRIPT</div>
+        <h2 class="section-title">মাস্টার স্ক্রিপ্ট — ওয়েবসাইট ভার্সন (২:৩০–৩:০০)</h2>
+        <p class="section-desc">এটাই সবচেয়ে ডিটেইলড ভার্সন। পুরোটা রেকর্ড করুন — এখান থেকেই LinkedIn ও Upwork ভার্সন কেটে বের করবেন।</p>
+
+        <div class="timeline">
+
+          <!-- STEP 1 -->
+          <div class="tl-item s1">
+            <div class="tl-node">1</div>
+            <div class="tl-card">
+              <span class="tl-time">⏱ 0:00 – 0:25</span>
+              <div class="tl-title">🎯 The Hook — সমস্যা ও প্রভাব</div>
+
+              <div class="blk"><div class="blk-label">🎥 ভিজ্যুয়াল</div><div class="blk-body">
+                <ul class="plain-list">
+                  <li>স্প্লিট স্ক্রিন: বাম পাশে generic LLM একটা আইনি প্রশ্নের ভুল/কাল্পনিক উত্তর দিচ্ছে (hallucination), ডান পাশে আপনার RAG সিস্টেম একই প্রশ্নের সঠিক, সোর্স-সহ উত্তর দিচ্ছে</li>
+                  <li>বাম পাশে লাল "⚠ Unverified" ব্যাজ, ডান পাশে সবুজ চেকমার্ক ও citation number</li>
+                </ul></div></div>
+
+              <div class="blk"><div class="blk-label">🎙 ভয়েসওভার</div>
+                <div class="vo-box">"When a generic AI model answers a legal question, it can sound confident — and still be completely wrong. No source. No citation. Just a guess dressed up as an answer."</div>
+                <div class="onscreen-box"><span class="kb">⌨</span>"Confident. But wrong." → "Verified. And cited."</div>
+              </div>
+
+              <div class="blk"><div class="blk-label">🔊 সাউন্ড/মিউজিক</div><div class="blk-body">লো-টেম্পো, সিরিয়াস আন্ডারস্কোর (tension-building) প্রথম ১০ সেকেন্ডে; একটা সাবটল "error/glitch" sound effect যখন ভুল উত্তর দেখানো হয়</div></div>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="tl-item s2">
+            <div class="tl-node">2</div>
+            <div class="tl-card">
+              <span class="tl-time">⏱ 0:25 – 0:55</span>
+              <div class="tl-title">🏗 Architecture — কীভাবে কাজ করে</div>
+
+              <div class="blk"><div class="blk-label">🎥 ভিজ্যুয়াল</div><div class="blk-body">
+                <ul class="plain-list">
+                  <li>RAG পাইপলাইন অ্যানিমেটেড: Legal Document Upload → Chunking → Embedding → Pinecone/ChromaDB → Retriever → LLM Answer</li>
+                  <li>প্রতিটা ধাপ ধারাবাহিক fade-in — Cognitive Load কম রাখতে একসাথে সব না দেখিয়ে</li>
+                </ul></div></div>
+
+              <div class="blk"><div class="blk-label">🎙 ভয়েসওভার</div>
+                <div class="vo-box">"Here's how it works. Every contract, case file, and legal memo gets chunked, embedded, and stored in a vector database — Pinecone and ChromaDB, in this build. I used hybrid search — combining keyword and semantic matching — because legal language mixes exact terms, like statute numbers, with conceptual meaning."</div>
+                <div class="onscreen-box"><span class="kb">⌨</span>Stack: LangChain · Pinecone / ChromaDB · Hybrid Search (BM25 + Vector)</div>
+              </div>
+
+              <div class="blk"><div class="blk-label">🔊 সাউন্ড/মিউজিক</div><div class="blk-body">মিউজিক টেম্পো সামান্য বাড়বে — curiosity/build-up ফিল; হালকা "whoosh" transition sound প্রতিটা পাইপলাইন স্টেপের মাঝে</div></div>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="tl-item s3">
+            <div class="tl-node">3</div>
+            <div class="tl-card">
+              <span class="tl-time">⏱ 0:55 – 1:50</span>
+              <div class="tl-title">🖥 Live Demo — এক্সিকিউশনের গভীরতা</div>
+
+              <div class="blk"><div class="blk-label">🎥 ভিজ্যুয়াল</div><div class="blk-body">
+                <ul class="plain-list">
+                  <li>স্ক্রিন রেকর্ডিং: একটা জটিল আইনি প্রশ্ন টাইপ করুন — উত্তর আসার সময় "typing/thinking" animation</li>
+                  <li>উত্তরের পর জুম-ইন: retrieved chunks, source document name, page/clause reference, citation score</li>
+                  <li>"Under the Hood" প্যানেল খুলুন (sidebar/overlay) যেখানে ২-৩টা retrieved chunk দেখা যায়</li>
+                </ul></div></div>
+
+              <div class="blk"><div class="blk-label">🎙 ভয়েসওভার</div>
+                <div class="vo-box">"Let's test it with a real question: 'What are the termination clauses across our top five vendor contracts, and which ones require 90-day notice?' Watch — it retrieves the exact clauses, shows me the source document for each one, and never states a fact it can't point back to."</div>
+                <div class="onscreen-box"><span class="kb">⌨</span>Query: "Termination clauses — 90-day notice requirement?" / Sources: 3 documents cited</div>
+              </div>
+
+              <div class="blk"><div class="blk-label">💬 নমুনা কোয়েরি আইডিয়া</div><div class="blk-body">
+                <ul class="plain-list">
+                  <li>"Which contracts in this set include an indemnification clause, and what are the caps?"</li>
+                  <li>"Summarize the governing law and jurisdiction clauses across these agreements."</li>
+                  <li>"Find any conflicting confidentiality terms between Document A and Document C."</li>
+                </ul></div></div>
+
+              <div class="blk"><div class="blk-label">🔊 সাউন্ড/মিউজিক</div><div class="blk-body">মিউজিক এখানে সবচেয়ে quiet/background — ফোকাস স্ক্রিনে; সাবটল টাইপিং সাউন্ড এফেক্ট (distract না করা লেভেলে)</div></div>
+            </div>
+          </div>
+
+          <!-- STEP 4 -->
+          <div class="tl-item s4">
+            <div class="tl-node">4</div>
+            <div class="tl-card">
+              <span class="tl-time">⏱ 1:50 – 2:20</span>
+              <div class="tl-title">⚡ Engineering Excellence — প্রোডাকশন-গ্রেড প্রমাণ</div>
+
+              <div class="blk"><div class="blk-label">🎥 ভিজ্যুয়াল</div><div class="blk-body">
+                <ul class="plain-list">
+                  <li>ড্যাশবোর্ড/ট্রেসিং স্ক্রিন (LangSmith বা কাস্টম) — latency, token cost, RAGAS scores</li>
+                  <li>৪টা RAGAS মেট্রিক্স স্কোর কার্ড fade-in (Faithfulness, Context Precision, Context Recall, Answer Relevance)</li>
+                </ul></div></div>
+
+              <div class="blk"><div class="blk-label">🎙 ভয়েসওভার</div>
+                <div class="vo-box">"This isn't just a demo — it's measured. I evaluate every release against RAGAS: faithfulness, context precision, context recall, and answer relevance. And it's traced end-to-end, so I can see latency and cost per query before a client ever sees a slowdown."</div>
+                <div class="onscreen-box"><span class="kb">⌨</span>Faithfulness: 0.9X · Context Precision: 0.8X · Context Recall: 0.8X · Answer Relevance: 0.8X</div>
+              </div>
+
+              <div class="callout warn" style="margin-top:16px;">
+                <div class="ic">⚠️</div>
+                <div><div class="ti">গুরুত্বপূর্ণ — সংখ্যা প্রস্তুত না থাকলে</div>
+                <div class="de">সেকশন ০৪-এ কীভাবে দ্রুত RAGAS স্কোর বের করবেন তার স্টেপ-বাই-স্টেপ গাইড আছে। শুট করার আগে অন্তত একবার evaluation চালিয়ে real number জোগাড় করুন — fake সংখ্যার চেয়ে অনেক বেশি বিশ্বাসযোগ্য, এবং legal audience তা যাচাই করতে চাইতে পারে।</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 5 -->
+          <div class="tl-item s5">
+            <div class="tl-node">5</div>
+            <div class="tl-card">
+              <span class="tl-time">⏱ 2:20 – 2:45</span>
+              <div class="tl-title">🚀 CTA — পরবর্তী পদক্ষেপ</div>
+
+              <div class="blk"><div class="blk-label">🎥 ভিজ্যুয়াল</div><div class="blk-body">আপনার GitHub README স্ক্রিনশট (ক্লিন, architecture diagram-সহ) → তারপর ফেস/ব্র্যান্ড লোগো ও কন্টাক্ট ইনফো দিয়ে শেষ</div></div>
+
+              <div class="blk"><div class="blk-label">🎙 ভয়েসওভার</div>
+                <div class="vo-box">"If your firm is spending hours searching through contracts and case files for the right clause, this is what that search could look like instead — accurate, sourced, and fast. Full architecture and code are linked below. Let's talk about building this for your team."</div>
+                <div class="onscreen-box"><span class="kb">⌨</span>👉 View full case study & code · Let's talk: [your contact/website]</div>
+              </div>
+
+              <div class="blk"><div class="blk-label">🔊 সাউন্ড/মিউজিক</div><div class="blk-body">মিউজিক resolve/uplift হয়ে শেষ হবে — confident, resolved ফিল, শেষে ফেড-আউট</div></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 4: RAGAS -->
+      <section class="section" id="ragas">
+        <div class="section-eyebrow" style="color:var(--accent-orange);">SECTION 04 — EVALUATION</div>
+        <h2 class="section-title">RAGAS স্কোর কীভাবে দ্রুত বের করবেন</h2>
+        <p class="section-desc">ভিডিওতে আসল সংখ্যা দেখানো, না-দেখানোর চেয়ে অনেক বেশি বিশ্বাসযোগ্য — বিশেষত legal audience-এর কাছে, যারা claim যাচাই করতে ভালোবাসে।</p>
+
+        <h3 class="sub"><span class="em">📊</span>প্রয়োজনীয় ৪টা মেট্রিক্স</h3>
+        <div class="tbl-wrap">
+          <table class="g-table">
+            <thead><tr><th>মেট্রিক্স</th><th>কী মাপে</th><th>কোন লেয়ার</th></tr></thead>
+            <tbody>
+              <tr><td class="strong-cell">Faithfulness</td><td>উত্তরের প্রতিটা claim retrieved context থেকে সমর্থিত কিনা (hallucination ধরে)</td><td>Generator</td></tr>
+              <tr><td class="strong-cell">Answer Relevance</td><td>উত্তর আসল প্রশ্নের সাথে প্রাসঙ্গিক কিনা</td><td>Generator</td></tr>
+              <tr><td class="strong-cell">Context Precision</td><td>retrieved chunk-গুলোর মধ্যে কতটা আসলেই relevant, সবচেয়ে relevant গুলো উপরে র‍্যাংক করা কিনা</td><td>Retriever</td></tr>
+              <tr><td class="strong-cell">Context Recall</td><td>উত্তর দিতে যত তথ্য দরকার, তার কতটা আসলে retrieve হয়েছে</td><td>Retriever</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub"><span class="em">🛠</span>স্টেপ-বাই-স্টেপ (LangChain + Pinecone/ChromaDB স্ট্যাকের জন্য)</h3>
+        <ol class="num-list">
+          <li>একটা "Golden Test Set" বানান: আপনার legal corpus থেকে ১৫–২৫টা বাস্তবসম্মত প্রশ্ন লিখুন, প্রতিটার জন্য সঠিক উত্তর ও কোন ডকুমেন্ট থেকে আসা উচিত তা নিজে ঠিক করুন — এটাই "ground truth"।</li>
+          <li>ragas Python প্যাকেজ ইনস্টল করুন: <code style="font-family:var(--font-mono);color:var(--accent-cyan);">pip install ragas</code> — এটি চারটি মেট্রিক্সের জন্য রেডিমেড ফাংশন দেয়।</li>
+          <li>প্রতিটা প্রশ্নের জন্য (question, answer, retrieved contexts, ground_truth) — এই চারটা ফিল্ড সংগ্রহ করে dataset আকারে সাজান।</li>
+          <li>evaluate() ফাংশন কল করুন, মেট্রিক্স লিস্ট হিসেবে [faithfulness, answer_relevancy, context_precision, context_recall] পাস করুন — এটি একটি "judge" LLM (GPT-4o বা Claude) ব্যবহার করে স্কোর করবে।</li>
+          <li>ফলাফল pandas DataFrame আকারে পাবেন — গড় স্কোরগুলো নিন, সেগুলোই ভিডিওর মেট্রিক্স কার্ডে বসবে।</li>
+        </ol>
+
+        <div class="callout tip">
+          <div class="ic">⏱</div>
+          <div><div class="ti">কত সময় লাগবে</div>
+          <div class="de">২০টা প্রশ্নের সেট তৈরি ও রান করতে সাধারণত ১–২ ঘণ্টা লাগে (বেশিরভাগ সময় golden test set লেখায় যায়, evaluation রান হয় কয়েক মিনিটে)। শুটের আগে একবার করে রাখলেই যথেষ্ট।</div></div>
+        </div>
+
+        <h3 class="sub"><span class="em">🔧</span>স্কোর কম এলে কী করবেন?</h3>
+        <ul class="plain-list">
+          <li>Faithfulness কম (&lt; 0.75): প্রম্পটে স্পষ্ট নির্দেশ দিন যে শুধু retrieved context থেকেই উত্তর দিতে হবে</li>
+          <li>Context Recall কম: chunk size ছোট করুন বা overlap বাড়ান, অথবা top-k retrieval সংখ্যা বাড়ান</li>
+          <li>Context Precision কম: reranking model (cross-encoder) যোগ করুন retrieved chunks-কে আরও ভালোভাবে সাজাতে</li>
+          <li>স্কোর নিখুঁত (perfect 1.0) হওয়ার দরকার নেই — 0.80–0.92 রেঞ্জ ইন্ডাস্ট্রিতে স্ট্রং হিসেবে গণ্য হয়; real, honest সংখ্যা দেখানোটাই মূল কথা</li>
+        </ul>
+
+        <div class="metric-mini-grid">
+          <div class="metric-mini"><div class="val" style="color:var(--accent-cyan);">0.80–0.92</div><div class="lbl">স্ট্রং রেঞ্জ (typical)</div></div>
+          <div class="metric-mini"><div class="val" style="color:var(--accent-blue);">15–25</div><div class="lbl">গোল্ডেন টেস্ট প্রশ্ন</div></div>
+          <div class="metric-mini"><div class="val" style="color:var(--accent-orange);">1–2 hr</div><div class="lbl">মোট সময় লাগবে</div></div>
+          <div class="metric-mini"><div class="val" style="color:var(--accent-purple);">4</div><div class="lbl">মূল মেট্রিক্স</div></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: LINKEDIN -->
+      <section class="section" id="linkedin">
+        <div class="section-eyebrow" style="color:#4d9eff;">SECTION 05 — LINKEDIN VERSION</div>
+        <h2 class="section-title">LinkedIn ভার্সন (৬০–৯০ সেকেন্ড)</h2>
+        <p class="section-desc">মাস্টার ফুটেজ থেকে কেটে বানান — নতুন শুট না করে। LinkedIn অ্যালগরিদম "dwell time" ও "relevance" প্রায়োরিটি দেয়, শুধু length নয়; ৬০–৯০ সেকেন্ডে সম্পূর্ণ একটা গল্প বলা বেশি কাজ করে।</p>
+
+        <h3 class="sub"><span class="em">✂️</span>কী কেটে রাখবেন</h3>
+        <div class="tbl-wrap">
+          <table class="g-table">
+            <thead><tr><th>মাস্টার থেকে অংশ</th><th>সময়</th><th>LinkedIn-এ থাকবে</th></tr></thead>
+            <tbody>
+              <tr><td class="strong-cell">ধাপ ১ — Hook</td><td>0:00–0:25</td><td><span class="cut-keep">✅ পুরোটা</span> (compressed ~15s)</td></tr>
+              <tr><td class="strong-cell">ধাপ ২ — Architecture</td><td>0:25–0:55</td><td><span class="cut-trim">⚠️ ৫–৮ সে.-এ সংক্ষিপ্ত</span> (শুধু স্ট্যাক নাম)</td></tr>
+              <tr><td class="strong-cell">ধাপ ৩ — Live Demo</td><td>0:55–1:50</td><td><span class="cut-keep">✅ মূল অংশ</span> (~৩৫–৪৫ সে.)</td></tr>
+              <tr><td class="strong-cell">ধাপ ৪ — Engineering</td><td>1:50–2:20</td><td><span class="cut-trim">⚠️ ১টা স্কোর কার্ড মাত্র</span> (৫ সে.)</td></tr>
+              <tr><td class="strong-cell">ধাপ ৫ — CTA</td><td>2:20–2:45</td><td><span class="cut-keep">✅ ছোট করে</span> (~১০ সে.)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub"><span class="em">⏳</span>প্রথম ৩ সেকেন্ড — সবচেয়ে গুরুত্বপূর্ণ</h3>
+        <p class="body-text">LinkedIn-এ caption ছাড়া, সাউন্ড অন না করেই মানুষ স্ক্রল করে সিদ্ধান্ত নেয়। তাই প্রথম ফ্রেমেই বড় অন-স্ক্রিন টেক্সট থাকা জরুরি।</p>
+        <div class="onscreen-box"><span class="kb">⌨</span>"Would you trust an AI that guesses in a legal case?"</div>
+        <p class="body-text" style="margin-top:10px;">এই লাইনটা ভিডিও শুরুর আগেই (০:০০–০:০৩) বড় বোল্ড টেক্সট হিসেবে স্ক্রিনে থাকবে, ভয়েসওভার শুরুর আগেই।</p>
+
+        <h3 class="sub"><span class="em">📝</span>LinkedIn ক্যাপশন (পোস্ট টেক্সট)</h3>
+        <p class="body-text">ভিডিওর নিচে এই ক্যাপশনটা ব্যবহার করুন — ১,৩০০–১,৯০০ ক্যারেক্টার রেঞ্জ ২০২৬-এ সবচেয়ে ভালো পারফর্ম করে।</p>
+        <div class="copy-box" id="captionBox">A generic AI can sound confident about a legal question — and still be completely wrong.
+
+So I built a RAG system that doesn't guess. It retrieves the actual clause, cites the exact document, and never states a fact it can't point back to.
+
+Here's what's under the hood:
+→ Hybrid search (keyword + semantic) — because legal language mixes exact terms with concepts
+→ Every answer traced back to its source document and page
+→ Evaluated with RAGAS — faithfulness, context precision, context recall, answer relevance
+→ Full observability: latency and cost tracked per query, not just accuracy
+
+This isn't a chatbot demo. It's a production-grade retrieval system built for a use case where "close enough" isn't good enough.
+
+Full breakdown and architecture in the video. Case study and code linked in comments.
+
+Save this if you're evaluating AI tools for document-heavy legal work.
+
+#RAG #LegalTech #AIEngineering #LLM #RetrievalAugmentedGeneration<button class="copy-btn" onclick="copyText('captionBox', this)">Copy</button></div>
+
+        <div class="callout purple">
+          <div class="ic">📌</div>
+          <div><div class="ti">কমেন্ট স্ট্র্যাটেজি</div>
+          <div class="de">পোস্টে GitHub/কেস-স্টাডি লিংক সরাসরি বসাবেন না — LinkedIn এক্সটার্নাল লিংকের রিচ কমিয়ে দেয়। ক্যাপশনে "linked in comments" লিখে প্রথম কমেন্টে লিংক দিন। পোস্ট করার পর প্রথম ৩০ মিনিটে কমেন্টের রিপ্লাই দিন — এটা ভিউ ও রিচ উল্লেখযোগ্যভাবে বাড়ায়।</div></div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: UPWORK -->
+      <section class="section" id="upwork">
+        <div class="section-eyebrow" style="color:#3ac073;">SECTION 06 — UPWORK VERSION</div>
+        <h2 class="section-title">Upwork ভার্সন (৪৫–৬০ সেকেন্ড)</h2>
+        <p class="section-desc">Upwork পোর্টফোলিও আইটেম ভিন্নভাবে কাজ করে — ক্লায়েন্ট এখানে "hire করব কি না" যাচাই করতে আসে, স্ক্রল করে entertain হতে নয়। তাই সবচেয়ে টাইট, প্রুফ-হেভি কাট দরকার।</p>
+
+        <h3 class="sub"><span class="em">🧩</span>ফরম্যাট — Problem → Change → Result</h3>
+        <p class="body-text">সমস্যা কী ছিল দেখান, কী পরিবর্তন করা হলো দেখান, ফলাফল কী হলো দেখান — এই তিনটাই স্পষ্টভাবে থাকা দরকার, কোনো paragraph ব্যাখ্যা ছাড়াই ভিডিওটাই কথা বলবে।</p>
+
+        <div class="tbl-wrap">
+          <table class="g-table">
+            <thead><tr><th>ব্লক</th><th>সময়</th><th>কী দেখাবেন</th></tr></thead>
+            <tbody>
+              <tr><td class="strong-cell">Problem</td><td>0:00–0:12</td><td>ল-ফার্মে ম্যানুয়াল ডকুমেন্ট সার্চের সমস্যা (এক লাইন টেক্সট + hallucination ক্লিপ)</td></tr>
+              <tr><td class="strong-cell">Change / How</td><td>0:12–0:20</td><td>আর্কিটেকচারের একটা ফ্রেম মাত্র (পুরো অ্যানিমেশন না, স্থির ডায়াগ্রাম)</td></tr>
+              <tr><td class="strong-cell">Result / Proof</td><td>0:20–0:50</td><td>লাইভ কোয়েরি + সোর্স সাইটেশন + RAGAS স্কোর কার্ড (একসাথে দ্রুত)</td></tr>
+              <tr><td class="strong-cell">CTA</td><td>0:50–0:60</td><td>"Full case study & code" + আপনার Upwork প্রোফাইল/নাম</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub"><span class="em">📥</span>Upwork প্রোফাইলে ভিডিও কীভাবে বসাবেন</h3>
+        <ul class="plain-list">
+          <li>Portfolio সেকশনে নতুন আইটেম যোগ করুন → টাইটেল নির্দিষ্ট করে লিখুন, জেনেরিক নয় (যেমন "RAG-Powered Legal Document Search — 94% Faithfulness Score" — "RAG Chatbot Project" নয়)</li>
+          <li>ভিডিওর সাথে ২–৩ লাইনের টেক্সট বর্ণনা যোগ করুন: সমস্যা, স্ট্যাক, ফলাফল — সংখ্যাসহ</li>
+          <li>স্ক্রিনশট (before/after ধরনের) আলাদা পোর্টফোলিও আইটেম হিসেবেও যোগ করুন — শুধু ভিডিওর উপর নির্ভর করবেন না</li>
+          <li>প্রোফাইল/প্রপোজালে এটাচ করার সময় শুধু legal/document-AI সম্পর্কিত job পোস্টের জন্য এটাচ করুন</li>
+        </ul>
+
+        <div class="callout warn">
+          <div class="ic">💡</div>
+          <div><div class="ti">Upwork-স্পেসিফিক টিপ</div>
+          <div class="de">ছয় থেকে আট-টা টাইট, curated পোর্টফোলিও আইটেম ভালো পারফর্ম করে অনেকগুলো দুর্বল আইটেমের চেয়ে। আপনার RAG প্রজেক্টটা যদি সবচেয়ে স্ট্রং কাজ হয়, প্রথম বা দ্বিতীয় পজিশনে রাখুন — ক্লায়েন্ট বেশিরভাগ সময় প্রথম কয়েকটাই দেখে।</div></div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: CANVA -->
+      <section class="section" id="canva">
+        <div class="section-eyebrow" style="color:var(--accent-cyan);">SECTION 07 — CANVA PRODUCTION</div>
+        <h2 class="section-title">Canva দিয়ে বানানোর স্টেপ-বাই-স্টেপ</h2>
+        <p class="section-desc">পুরো প্রসেসটা Canva-র নিজস্ব টুল দিয়ে সাজানো — আলাদা কোনো ভিডিও এডিটর লাগবে না।</p>
+
+        <h3 class="sub"><span class="em">⚙️</span>সেটআপ</h3>
+        <ol class="num-list">
+          <li>Canva-তে নতুন "Video" ডিজাইন খুলুন — সাইজ: ওয়েবসাইট/LinkedIn ভার্সনের জন্য 1920×1080 (16:9); LinkedIn-এর আলাদা vertical কাট চাইলে 1080×1920 (9:16) একটা দ্বিতীয় ডিজাইন হিসেবে বানান।</li>
+          <li>একটা Brand Kit বানান (Canva Pro থাকলে): নেভি (#15294B), ব্লু (#2451B0), টিল (#0E8C7F) — এই তিনটা প্রাইমারি কালার সেট করুন কনসিস্টেন্সির জন্য।</li>
+          <li>ফন্ট: হেডলাইনের জন্য bold sans-serif (Poppins, Montserrat), বডি/কোড-স্নিপেটের জন্য monospace (JetBrains Mono বা Space Mono) — কোড/JSON দেখানোর সময় monospace ব্যবহার করলে "টেকনিক্যাল" ফিল আসে।</li>
+        </ol>
+
+        <h3 class="sub"><span class="em">🎬</span>প্রতিটা সিন কীভাবে বানাবেন</h3>
+
+        <div class="card">
+          <div style="font-weight:700;color:var(--accent-pink);margin-bottom:10px;">সিন ১ — Hook (স্প্লিট স্ক্রিন)</div>
+          <ul class="plain-list">
+            <li>একটা ফ্রেম এলিমেন্ট (rectangle) দিয়ে স্ক্রিন দুই ভাগ করুন</li>
+            <li>বাম পাশে: চ্যাট-বাবল শেপ (Elements → "chat bubble") লাল বর্ডার দিয়ে, ভুল উত্তরের টেক্সট</li>
+            <li>ডান পাশে: একই শেপ সবুজ বর্ডার দিয়ে, সঠিক উত্তর + একটা ছোট "[1]" citation ব্যাজ (badge/tag এলিমেন্ট)</li>
+            <li>Animate ট্যাবে "Fade" বা "Rise" দিয়ে দুটো বাবল আলাদা টাইমিং-এ আসতে দিন</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:700;color:var(--accent-blue);margin-bottom:10px;">সিন ২ — Architecture ডায়াগ্রাম</div>
+          <ul class="plain-list">
+            <li>Elements-এ "flowchart" বা "pipeline" সার্চ করুন — horizontal arrow-connected template, অথবা নিজে বক্স + arrow দিয়ে বানান</li>
+            <li>৬টা বক্স: Document Upload → Chunking → Embedding → Pinecone/ChromaDB → Retriever → LLM Answer — প্রতিটাতে আইকন ("document", "database", "AI brain" সার্চ করুন)</li>
+            <li>প্রতিটা বক্স Animate → "Rise" দিয়ে ধারাবাহিকভাবে আসবে, একসাথে সব নয়</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:700;color:var(--accent-cyan);margin-bottom:10px;">সিন ৩ — Live Demo</div>
+          <ul class="plain-list">
+            <li>বাস্তব স্ক্রিন-রেকর্ডিং (আপনার RAG সিস্টেমের UI থেকে) — Canva-তে শুধু ফুটেজ আপলোড করে ফ্রেমের ভেতর বসাবেন</li>
+            <li>চারপাশে সাবটল ব্রাউজার/ল্যাপটপ মকআপ ফ্রেম (Elements → "browser mockup") — প্রফেশনাল ফিনিশ দেয়</li>
+            <li>Retrieved chunks/citation দেখানোর সময় zoom-in effect বা callout box দিয়ে হাইলাইট করুন</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:700;color:var(--accent-orange);margin-bottom:10px;">সিন ৪ — RAGAS মেট্রিক্স কার্ড</div>
+          <ul class="plain-list">
+            <li>৪টা identical rounded-rectangle কার্ড বানান (একটা বানিয়ে Copy+Paste), প্রতিটায় বড় সংখ্যা + মেট্রিক্স নাম</li>
+            <li>প্রোগ্রেস বার/রেডিয়াল সার্কেল এলিমেন্ট (Elements → "progress circle") দিয়ে স্কোর ভিজ্যুয়ালি দেখান</li>
+            <li>Animate → "Pop" বা "Rise", একটার পর একটা যোগ হবে</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:700;color:var(--accent-purple);margin-bottom:10px;">সিন ৫ — CTA</div>
+          <ul class="plain-list">
+            <li>GitHub README স্ক্রিনশট একটা browser mockup frame-এ বসান</li>
+            <li>শেষ স্লাইডে নাম/ব্র্যান্ড, একটা QR কোড (Canva-র বিল্ট-ইন QR generator) পোর্টফোলিও লিংকের জন্য, এবং Upwork/LinkedIn আইকন</li>
+          </ul>
+        </div>
+
+        <h3 class="sub"><span class="em">🎙</span>ভয়েসওভার — কীভাবে রেকর্ড করবেন</h3>
+        <ul class="plain-list">
+          <li>Canva-র বিল্ট-ইন "Voiceover" রেকর্ডার ব্যবহার করুন, অথবা মোবাইলে ভালো মাইক দিয়ে আলাদা রেকর্ড করে audio আপলোড করুন — আলাদা রেকর্ড করলে edit সহজ হয়</li>
+          <li>ইংরেজি উচ্চারণ নিয়ে দ্বিধা থাকলে ElevenLabs বা Canva-র AI Voice (Text to Speech) ব্যবহার করুন — নিউট্রাল আমেরিকান/ব্রিটিশ ভয়েস বেছে উপরের স্ক্রিপ্ট পেস্ট করুন</li>
+          <li>প্রতিটা সিন আলাদা ছোট অডিও ক্লিপে রেকর্ড/জেনারেট করুন (এক-দুই বাক্য করে) — টাইমলাইনে বসানো ও রিসিঙ্ক করা সহজ হয়</li>
+        </ul>
+
+        <h3 class="sub"><span class="em">🎵</span>মিউজিক — কোথায় পাবেন</h3>
+        <ul class="plain-list">
+          <li>Canva-র বিল্ট-ইন Audio লাইব্রেরিতে "corporate", "tech", "minimal" ট্যাগ দিয়ে সার্চ করুন — কপিরাইট-ফ্রি এবং Canva লাইসেন্সে কভার করা</li>
+          <li>একটা single track বেছে নিন পুরো ভিডিওর জন্য, ভলিউম ভয়েসওভারের নিচে (প্রায় ১৫-২০%) রাখুন</li>
+          <li>সিন অনুযায়ী টেম্পো/এনার্জি পরিবর্তন করতে চাইলে একই ট্র্যাকের আলাদা অংশ কেটে fade in/out দিয়ে ট্রানজিশন করুন</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 8: THUMBNAILS -->
+      <section class="section" id="thumbnails">
+        <div class="section-eyebrow" style="color:var(--accent-yellow);">SECTION 08 — THUMBNAILS</div>
+        <h2 class="section-title">থাম্বনেইল — আইডিয়া ও ডিজাইন প্রম্পট</h2>
+        <p class="section-desc">থাম্বনেইল হলো প্রথম impression — বিশেষত LinkedIn ও Upwork-এ, যেখানে ভিডিও অটো-প্লে নাও হতে পারে।</p>
+
+        <div class="thumb-grid">
+          <div class="thumb-card">
+            <span class="thumb-tag" style="background:rgba(6,214,160,.12);color:var(--accent-cyan);">সুপারিশকৃত</span>
+            <div class="thumb-title">A. Split Proof</div>
+            <div class="thumb-desc">বাম পাশে ঝাপসা/লাল "Hallucinated Answer" ব্যাজ, ডান পাশে ক্লিয়ার "Verified + Cited" ব্যাজ। মাঝে বড় টেক্সট: "Can You Trust AI With Legal Documents?"</div>
+            <div class="prompt-box">split screen thumbnail, left side red warning icon with blurred text, right side green checkmark with clean document icon, bold white sans-serif headline center, dark navy background, tech/legal aesthetic<button class="copy-btn" style="position:static;margin-top:8px;display:inline-block;" onclick="copyPromptSibling(this)">Copy</button></div>
+            <div class="thumb-use">ব্যবহার করুন: LinkedIn ও Website হোমপেজ থাম্বনেইল — curiosity gap তৈরি করে</div>
+          </div>
+
+          <div class="thumb-card">
+            <span class="thumb-tag" style="background:rgba(67,97,238,.12);color:var(--accent-blue);">সংখ্যা-চালিত</span>
+            <div class="thumb-title">B. Metrics-First</div>
+            <div class="thumb-desc">বড় সংখ্যা কেন্দ্রে (যেমন "0.92 Faithfulness Score"), ব্যাকগ্রাউন্ডে হালকা আর্কিটেকচার ডায়াগ্রাম। নিচে ছোট টেক্সট: "RAG System for Legal Document Search"।</div>
+            <div class="prompt-box">minimal tech thumbnail, large bold metric number center screen, faint pipeline diagram background in navy and teal, clean corporate style, small subtitle text bottom<button class="copy-btn" style="position:static;margin-top:8px;display:inline-block;" onclick="copyPromptSibling(this)">Copy</button></div>
+            <div class="thumb-use">ব্যবহার করুন: Upwork পোর্টফোলিও থাম্বনেইল — সংখ্যা-চালিত ক্লায়েন্টদের জন্য দ্রুত বিশ্বাসযোগ্যতা</div>
+          </div>
+
+          <div class="thumb-card">
+            <span class="thumb-tag" style="background:rgba(123,47,247,.12);color:var(--accent-purple);">প্রোডাক্ট-ফিল</span>
+            <div class="thumb-title">C. Before / After Query</div>
+            <div class="thumb-desc">একটা চ্যাট UI স্ক্রিনশট (মকআপ ফ্রেমে), প্রশ্ন ও সোর্স-সহ উত্তর দুটোই দেখা যাচ্ছে। টেক্সট ওভারলে: "Every Answer, Sourced."</div>
+            <div class="prompt-box">browser window mockup showing chat interface with question and cited answer, subtle blue glow border, professional dark UI, minimal navy and white color palette<button class="copy-btn" style="position:static;margin-top:8px;display:inline-block;" onclick="copyPromptSibling(this)">Copy</button></div>
+            <div class="thumb-use">ব্যবহার করুন: Website ভিডিওর থাম্বনেইল — গভীর অডিয়েন্সের জন্য "product demo" ফিল</div>
+          </div>
+        </div>
+
+        <div class="callout info">
+          <div class="ic">🎨</div>
+          <div><div class="ti">থাম্বনেইল ডিজাইন — সাধারণ নিয়ম</div>
+          <div class="de">সব থাম্বনেইলে একই কালার প্যালেট (নেভি + ব্লু + টিল) ও একই ফন্ট ব্যবহার করুন — তিনটা প্ল্যাটফর্ম জুড়ে ব্র্যান্ড কনসিস্টেন্সি তৈরি হয়। টেক্সট বড়, ৪-৬ শব্দের বেশি না রাখাই ভালো — মোবাইলে ছোট সাইজে পড়া যেতে হবে।</div></div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: CHECKLIST -->
+      <section class="section" id="checklist">
+        <div class="section-eyebrow" style="color:var(--accent-cyan);">SECTION 09 — FINAL CHECKLIST</div>
+        <h2 class="section-title">ফাইনাল চেকলিস্ট — শুটের আগে ও পরে</h2>
+        <p class="section-desc">প্রতিটা আইটেমে ক্লিক করে টিক দিতে পারবেন — কাজ এগোলে ট্র্যাক রাখুন।</p>
+
+        <div class="check-grid">
+          <div class="check-group">
+            <h4>🎬 রেকর্ডিং শুরুর আগে</h4>
+            <label class="check-item"><input type="checkbox"><span>RAGAS evaluation চালিয়ে real সংখ্যা বের করা হয়েছে</span></label>
+            <label class="check-item"><input type="checkbox"><span>Golden test set-এর ২-৩টা প্রশ্ন বেছে নেওয়া হয়েছে লাইভ ডেমোর জন্য</span></label>
+            <label class="check-item"><input type="checkbox"><span>স্ক্রিন-রেকর্ডিং সফটওয়্যার টেস্ট করা হয়েছে (OBS/Loom) — 1080p+</span></label>
+            <label class="check-item"><input type="checkbox"><span>সব ইংরেজি স্ক্রিপ্ট জোরে পড়ে দেখা হয়েছে</span></label>
+            <label class="check-item"><input type="checkbox"><span>ক্লায়েন্টের sensitive/confidential ডেটা স্ক্রিনে নেই তা কনফার্ম করা</span></label>
+          </div>
+
+          <div class="check-group">
+            <h4>✂️ এডিটিং-এর সময়</h4>
+            <label class="check-item"><input type="checkbox"><span>প্রথমে ওয়েবসাইট (২-৩ মিনিট) ভার্সন সম্পূর্ণ বানানো</span></label>
+            <label class="check-item"><input type="checkbox"><span>ক্যাপশন/সাবটাইটেল সব ভার্সনে যোগ করা (Canva Auto Captions)</span></label>
+            <label class="check-item"><input type="checkbox"><span>প্রথম ৩ সেকেন্ড সাউন্ড অফ করে টেস্ট দেখা</span></label>
+            <label class="check-item"><input type="checkbox"><span>সব সংখ্যা তিনটা ভার্সনে সামঞ্জস্যপূর্ণ কিনা চেক করা</span></label>
+            <label class="check-item"><input type="checkbox"><span>LinkedIn (৬০-৯০s) ও Upwork (৪৫-৬০s) ভার্সন মাস্টার থেকে কাট করা</span></label>
+          </div>
+
+          <div class="check-group">
+            <h4>🚀 পাবলিশ করার সময়</h4>
+            <label class="check-item"><input type="checkbox"><span>LinkedIn: native upload (YouTube লিংক নয়)</span></label>
+            <label class="check-item"><input type="checkbox"><span>LinkedIn: ক্যাপশন পোস্ট করা, লিংক প্রথম কমেন্টে</span></label>
+            <label class="check-item"><input type="checkbox"><span>LinkedIn: প্রথম ৩০ মিনিট সক্রিয় থেকে কমেন্ট রিপ্লাই</span></label>
+            <label class="check-item"><input type="checkbox"><span>Upwork: পোর্টফোলিও টাইটেল নির্দিষ্ট ও সংখ্যা-সহ</span></label>
+            <label class="check-item"><input type="checkbox"><span>Upwork: বর্ণনায় সমস্যা → সমাধান → ফলাফল স্পষ্ট</span></label>
+            <label class="check-item"><input type="checkbox"><span>Website: GitHub link, RAGAS টেবিল, আর্কিটেকচার টেক্সট আকারেও আছে</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 10: SOURCES -->
+      <section class="section" id="sources" style="border-bottom:none;">
+        <div class="section-eyebrow" style="color:var(--accent-blue);">SECTION 10 — SOURCES</div>
+        <h2 class="section-title">তথ্যসূত্র</h2>
+        <p class="section-desc">এই গাইডের ডেটা-ভিত্তিক অংশগুলো (দৈর্ঘ্য, এনগেজমেন্ট, RAGAS মেট্রিক্স, প্ল্যাটফর্ম বেস্ট প্র্যাকটিস) নিচের সোর্স থেকে যাচাই করা হয়েছে:</p>
+
+        <ul class="src-list">
+          <li><span class="snum">01</span>Upwork Official Portfolio Guide (upwork.com/resources/portfolio-guide)</li>
+          <li><span class="snum">02</span>LinkedIn Video Posts — Specs & Best Practices 2026 (ligosocial.com, authoredup.com, visla.us)</li>
+          <li><span class="snum">03</span>LinkedIn Algorithm Analysis 2026 — dwell time, saves, native video reach</li>
+          <li><span class="snum">04</span>RAGAS Official Documentation ও Metrics Reference (docs.ragas.io)</li>
+          <li><span class="snum">05</span>RAG Evaluation Metrics 2026 — Faithfulness, Context Precision/Recall (futureagi.com, confident-ai.com, redis.io)</li>
+          <li><span class="snum">06</span>মূল ইনফোগ্রাফিক: RAG_Portfolio_Infographic.html (Video Sequence, Psychology, Color Psychology, Architecture সেকশন)</li>
+        </ul>
+      </section>
+
+      <footer class="gfooter">
+        <div class="brand">গুড লাক, Akash Sir! 🚀</div>
+        <p>এই গাইড অনুযায়ী স্ক্রিপ্ট রেকর্ড করার পর, প্রতিটা সিন Canva-তে বসানোর সময় কোথাও আটকে গেলে,<br>বা RAGAS evaluation চালাতে গিয়ে সমস্যা হলে — জানাবেন, একসাথে সমাধান করব।</p>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<script>
+// mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+navToggle && navToggle.addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('show');
+});
+overlay && overlay.addEventListener('click', () => {
+  sidebar.classList.remove('open');
+  overlay.classList.remove('show');
+});
+document.querySelectorAll('.sb-link').forEach(link => {
+  link.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('show');
+  });
+});
+
+// active link on scroll
+const sections = document.querySelectorAll('.section');
+const sbLinks = document.querySelectorAll('.sb-link');
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      sbLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector('.sb-link[href="#' + id + '"]');
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.2, rootMargin: '-10% 0px -70% 0px' });
+sections.forEach(s => navObserver.observe(s));
+
+// smooth scroll
+document.querySelectorAll('.sb-link').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// copy caption box
+function copyText(id, btn) {
+  const el = document.getElementById(id);
+  const text = el.childNodes[0].textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800);
+  });
+}
+
+// copy thumbnail prompt
+function copyPromptSibling(btn) {
+  const box = btn.parentElement;
+  const text = box.childNodes[0].textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800);
+  });
+}
+
+// checklist strike-through
+document.querySelectorAll('.check-item input').forEach(cb => {
+  cb.addEventListener('change', () => {
+    cb.parentElement.classList.toggle('checked-label', cb.checked);
+  });
+});
+</script>
+</body>
+</html>
+

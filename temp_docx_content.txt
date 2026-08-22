@@ -1,0 +1,287 @@
+LAW-FIRM RAG SYSTEM
+পোর্টফোলিও ভিডিও — কমপ্লিট প্রোডাকশন গাইড
+Upwork · LinkedIn · Portfolio Website
+Canva দিয়ে বানানোর জন্য স্ক্রিপ্ট, ভিজ্যুয়াল ডিরেকশন, ভয়েসওভার গাইড ও থাম্বনেইল প্রম্পট সহ
+🎯 টার্গেট অডিয়েন্স
+US, UK এবং EU-ভিত্তিক ক্লায়েন্ট ও রিক্রুটার — যারা ইংরেজিতে কথা বলেন, ডেটা-প্রাইভেসি ও প্রফেশনালিজম নিয়ে সংবেদনশীল, এবং legal-tech প্রজেক্টে "trust" ও "precision" খোঁজেন।
+📦 এই ডকুমেন্টে কী কী পাবেন
+৩টি প্ল্যাটফর্মের জন্য ৩টি আলাদা ভিডিও ভার্সন (দৈর্ঘ্য ও ফোকাস আলাদা) · সেকেন্ড-বাই-সেকেন্ড স্ক্রিপ্ট ও অন-স্ক্রিন টেক্সট · Canva-স্পেসিফিক স্টেপ · ভয়েসওভার/মিউজিক গাইড · থাম্বনেইল আইডিয়া ও প্রম্পট · US/UK/EU legal audience psychology · RAGAS মেট্রিক্স বের করার সহজ পদ্ধতি · Upwork/LinkedIn ২০২৬ আপডেটেড বেস্ট প্র্যাকটিস।
+সূচিপত্র
+১. স্ট্র্যাটেজি — একটা প্রজেক্ট, তিনটা ভিডিও কেন?
+আপনার একটাই RAG সিস্টেম, কিন্তু Upwork, LinkedIn আর নিজের ওয়েবসাইট — এই তিন জায়গার অডিয়েন্স, ইনটেন্ট আর প্ল্যাটফর্ম-অ্যালগরিদম আলাদা। একই ভিডিও তিন জায়গায় কপি-পেস্ট করলে কোথাও-ই সেরাটা পারফর্ম করবে না। তাই একটা "মাস্টার ফুটেজ" রেকর্ড করে, তিনটা ভিন্ন কাট বানানোর প্ল্যান এখানে দেওয়া হলো।
+প্ল্যাটফর্ম
+দৈর্ঘ্য
+ফোকাস
+কারণ (ডেটা-ভিত্তিক)
+Upwork Portfolio
+৪৫–৬০ সেকেন্ড
+Problem → Result (প্রুফ-হেভি)
+Upwork পোর্টফোলিও আইটেম হলো "highlight reel" — ক্লায়েন্ট দ্রুত স্ক্যান করে decide করে; দীর্ঘ ব্যাখ্যা নয়, প্রমাণ দেখতে চায়
+LinkedIn Feed Post
+৬০–৯০ সেকেন্ড
+Hook + Story (ন্যারেটিভ)
+২০২৬-এ LinkedIn ফিড ভিডিওতে ৩০–৯০ সেকেন্ড discovery-র জন্য সবচেয়ে ভালো পারফর্ম করে; caption আবশ্যক কারণ বেশিরভাগ মিউটে দেখে
+Portfolio Website
+২–৩ মিনিট
+Full Technical Walkthrough
+ওয়েবসাইটে ভিজিটর ইতিমধ্যে আগ্রহী — এখানে গভীরতা দেখানোর সুযোগ; architecture + evaluation + engineering সবকিছু
+মাস্টার ফুটেজ কনসেপ্ট
+একবার সবচেয়ে লম্বা (২–৩ মিনিট, ওয়েবসাইট ভার্সন) ভিডিওটা পুরোপুরি রেকর্ড ও এডিট করুন। এরপর LinkedIn ও Upwork ভার্সন সেখান থেকেই কেটে বানান — নতুন করে শুট করার দরকার নেই। এই গাইডে প্রতিটা ভার্সনের জন্য ঠিক কোন সেকেন্ড থেকে কোন সেকেন্ড কাটতে হবে তা বলা আছে।
+💡 কেন এই অর্ডারে বানাবেন
+ওয়েবসাইট ভার্সন (সবচেয়ে ডিটেইলড) আগে বানালে তার মধ্যে থেকে ছোট ভার্সনগুলো "trim" করা সহজ। উল্টো দিকে ছোট ভার্সন আগে বানিয়ে বড় করা কঠিন — কারণ মিসিং ফুটেজ থেকে যায়।
+২. অডিয়েন্স সাইকোলজি — US / UK / EU ক্লায়েন্ট কীভাবে চিন্তা করে
+পশ্চিমা (বিশেষত আইনি সেক্টরের) ক্লায়েন্ট ও রিক্রুটাররা এশিয়ার তুলনায় ভিন্নভাবে মূল্যায়ন করেন। নিচের পয়েন্টগুলো সরাসরি আপনার স্ক্রিপ্ট, টোন ও ভিজ্যুয়াল সিদ্ধান্তে প্রভাব ফেলবে।
+২.১ কী কী মাথায় রাখতে হবে
+রিস্ক-অ্যাভার্স মানসিকতা (Loss Aversion, তীব্র): আইনি সেক্টর হাই-স্টেক — একটা ভুল তথ্য মামলা হারাতে পারে। তাই "accuracy" ও "hallucination-free" শব্দটা শুধু ফিচার নয়, এটাই মূল বিক্রয়-বার্তা। প্রতিটি answer-এর সাথে source citation স্পষ্টভাবে দেখান — এটা তাদের সবচেয়ে বড় ভয় (ভুল তথ্যের উপর নির্ভর করা) সরাসরি সমাধান করে।
+কমপ্লায়েন্স ও ডেটা প্রাইভেসি সচেতনতা: GDPR (EU/UK) এবং US-এর স্টেট-লেভেল প্রাইভেসি আইন সম্পর্কে তারা সংবেদনশীল। ভিডিওতে অন্তত এক লাইনে বলুন ডেটা কীভাবে হ্যান্ডেল হয় (on-premise / encrypted / access-controlled) — এটা "প্রোডাকশন-রেডি মানসিকতা"-র প্রমাণ দেয়।
+বিনয়ী কিন্তু ডেটা-চালিত কনফিডেন্স: পশ্চিমা প্রফেশনাল কালচারে অতিরিক্ত হাইপ ("best ever", "revolutionary") সন্দেহজনক মনে হয়। এর বদলে নির্দিষ্ট সংখ্যা দিন ("Faithfulness score 0.91", "২০০+ legal documents ইনডেক্স করা")। সংখ্যা বিশ্বাসযোগ্যতা তৈরি করে, adjective নয়।
+সময়ের মূল্য (Efficiency-driven): ল-ফার্মে associate/paralegal-দের বিলযোগ্য সময় (billable hour) অত্যন্ত মূল্যবান। "এই সিস্টেম research-এ কত ঘণ্টা বাঁচায়" — এই এঙ্গেল থেকে ফ্রেম করলে সরাসরি তাদের ROI-চিন্তার সাথে মেলে।
+অ্যাক্সেসিবিলিটি ও প্রফেশনাল প্রেজেন্টেশন: সাবটাইটেল/ক্যাপশন বাধ্যতামূলক ধরে নিন — অনেক রিক্রুটার অফিসে বা মিটিং-এর ফাঁকে মিউটে ভিডিও দেখেন। উচ্চারণ স্পষ্ট না হলে AI ভয়েসওভার (স্পষ্ট আমেরিকান/ব্রিটিশ অ্যাক্সেন্ট) ব্যবহার করাই নিরাপদ।
+২.২ কালার ও টোন — কী কাজ করবে, কী করবে না
+ইনফোগ্রাফিক অনুযায়ী নীল + সবুজ/টিল কম্বিনেশন বিশ্বাসযোগ্যতা ও টেকনিক্যাল দক্ষতা দুটোই প্রকাশ করে — এটা legal-tech-এর জন্য একদম উপযুক্ত। এছাড়া:
+নীল (Blue): বিশ্বাস, পেশাদারিত্ব, শান্ত — legal industry-তে সবচেয়ে নিরাপদ প্রাইমারি কালার
+গাঢ় নেভি + অফ-হোয়াইট: আইনি ডকুমেন্ট ও ল-ফার্ম ব্র্যান্ডিং-এর সাথে সাংস্কৃতিকভাবে পরিচিত ("courtroom" অনুভূতি)
+লাল এড়িয়ে চলুন প্রধান কালার হিসেবে — এটি urgency/error বোঝায়, legal contexts-এ negative association থাকতে পারে
+উজ্জ্বল/playful রঙ (হট পিংক, নিয়ন) পরিহার করুন — corporate legal audience-এর কাছে এটা "unserious" মনে হতে পারে
+২.৩ ভাষা ও এক্সেন্ট
+আপনি যেহেতু US/UK/EU টার্গেট করছেন, ভয়েসওভার স্ক্রিপ্ট আন্তর্জাতিক ইংরেজিতে (neutral/US English) লিখুন — কোনো আঞ্চলিক ইডিয়ম বা স্ল্যাং ছাড়া। নিচের সব স্ক্রিপ্ট ইংরেজিতে দেওয়া হয়েছে যাতে আপনি সরাসরি ভয়েসওভারে ব্যবহার করতে পারেন।
+৩. মাস্টার স্ক্রিপ্ট — ওয়েবসাইট ভার্সন (২:৩০–৩:০০)
+এটাই আপনার সবচেয়ে ডিটেইলড ভার্সন। পুরোটা রেকর্ড করুন — এখান থেকেই LinkedIn ও Upwork ভার্সন কেটে বের করবেন (সেকশন ৫ ও ৬ দেখুন)।
+ধাপ ১ — The Hook: সমস্যা ও প্রভাব
+⏱ 0:00 – 0:25
+🎥 ভিজ্যুয়াল
+স্প্লিট স্ক্রিন: বাম পাশে সাধারণ ChatGPT/generic LLM একটা আইনি প্রশ্নের ভুল বা কাল্পনিক উত্তর দিচ্ছে (hallucination), ডান পাশে আপনার RAG সিস্টেম একই প্রশ্নের সঠিক, সোর্স-সহ উত্তর দিচ্ছে
+বাম পাশে লাল/কমলা আন্ডারলাইন বা "⚠ Unverified" ব্যাজ, ডান পাশে সবুজ চেকমার্ক ও citation number
+🎙 ভয়েসওভার স্ক্রিপ্ট (English)
+VO:  "When a generic AI model answers a legal question, it can sound confident — and still be completely wrong. No source. No citation. Just a guess dressed up as an answer."
+⌨ অন-স্ক্রিন টেক্সট:  "Confident. But wrong." → then → "Verified. And cited."
+🔊 সাউন্ড/মিউজিক
+লো-টেম্পো, সিরিয়াস আন্ডারস্কোর (tension-building) — প্রথম ১০ সেকেন্ডে; একটা সাবটল "error" বা "glitch" sound effect যখন ভুল উত্তর দেখানো হয়
+ধাপ ২ — Architecture: কীভাবে কাজ করে
+⏱ 0:25 – 0:55
+🎥 ভিজ্যুয়াল
+আপনার RAG পাইপলাইন ডায়াগ্রাম অ্যানিমেটেড আকারে দেখান: Legal Document Upload → Chunking → Embedding → Pinecone/ChromaDB → Retriever → LLM Answer
+প্রতিটা ধাপ একে একে হাইলাইট হবে (fade-in) যখন ভয়েসওভার সেটা বলবে — এতে Cognitive Load কম থাকে (একসাথে সব দেখানো নয়)
+🎙 ভয়েসওভার স্ক্রিপ্ট
+VO:  "Here's how it works. Every contract, case file, and legal memo gets chunked, embedded, and stored in a vector database — Pinecone and ChromaDB, in this build. I used hybrid search — combining keyword and semantic matching — because legal language mixes exact terms, like statute numbers, with conceptual meaning."
+⌨ অন-স্ক্রিন টেক্সট:  Stack: LangChain · Pinecone / ChromaDB · Hybrid Search (BM25 + Vector)
+🔊 সাউন্ড/মিউজিক
+মিউজিক টেম্পো সামান্য বাড়বে — curiosity/build-up ফিল; হালকা "whoosh" transition sound প্রতিটা পাইপলাইন স্টেপের মাঝে
+ধাপ ৩ — Live Demo: এক্সিকিউশনের গভীরতা
+⏱ 0:55 – 1:50
+🎥 ভিজ্যুয়াল
+স্ক্রিন রেকর্ডিং: একটা জটিল আইনি প্রশ্ন টাইপ করুন (উদাহরণ নিচে) — উত্তর আসার সময় "typing/thinking" animation দেখান
+উত্তর আসার পর জুম-ইন করে দেখান: retrieved chunks, source document name, page/clause reference, confidence/citation score
+"Under the Hood" প্যানেল খুলুন (sidebar বা overlay) যেখানে ২-৩টা retrieved chunk দেখা যায়
+🎙 ভয়েসওভার স্ক্রিপ্ট
+VO:  "Let's test it with a real question: 'What are the termination clauses across our top five vendor contracts, and which ones require 90-day notice?' Watch — it retrieves the exact clauses, shows me the source document for each one, and never states a fact it can't point back to."
+⌨ অন-স্ক্রিন টেক্সট:  Query: "Termination clauses — 90-day notice requirement?" / Sources: 3 documents cited
+💬 নমুনা কোয়েরি আইডিয়া (ল-ফার্ম কনটেক্সট)
+"Which contracts in this set include an indemnification clause, and what are the caps?"
+"Summarize the governing law and jurisdiction clauses across these agreements."
+"Find any conflicting confidentiality terms between Document A and Document C."
+🔊 সাউন্ড/মিউজিক
+মিউজিক এখানে সবচেয়ে quiet/background থাকবে — দর্শকের ফোকাস স্ক্রিনে, ভয়েসে নয়; টাইপিং সাউন্ড এফেক্ট (subtle, না-distract করা লেভেলে)
+ধাপ ৪ — Engineering Excellence: প্রোডাকশন-গ্রেড প্রমাণ
+⏱ 1:50 – 2:20
+🎥 ভিজ্যুয়াল
+একটা ড্যাশবোর্ড/মেট্রিক্স স্ক্রিন দেখান (LangSmith ট্রেসিং বা কাস্টম dashboard) — latency, token cost, RAGAS scores সংখ্যা আকারে
+৪টা RAGAS মেট্রিক্স স্কোর কার্ড আকারে অ্যানিমেটেড fade-in হবে (Faithfulness, Context Precision, Context Recall, Answer Relevance)
+🎙 ভয়েসওভার স্ক্রিপ্ট
+VO:  "This isn't just a demo — it's measured. I evaluate every release against RAGAS: faithfulness, context precision, context recall, and answer relevance. And it's traced end-to-end, so I can see latency and cost per query before a client ever sees a slowdown."
+⌨ অন-স্ক্রিন টেক্সট:  Faithfulness: 0.9X · Context Precision: 0.8X · Context Recall: 0.8X · Answer Relevance: 0.8X
+⚠️ গুরুত্বপূর্ণ — সংখ্যা প্রস্তুত না থাকলে
+আপনি বলেছেন এখনো RAGAS স্কোর নেই — সেকশন ৪-এ কীভাবে দ্রুত এই স্কোরগুলো বের করবেন তার স্টেপ-বাই-স্টেপ গাইড দেওয়া আছে। ভিডিও শুট করার আগে অন্তত একবার evaluation চালিয়ে real number জোগাড় করুন — এটা fake সংখ্যা ব্যবহারের চেয়ে অনেক বেশি বিশ্বাসযোগ্য এবং legal audience এটা যাচাই করতে চাইতে পারে।
+ধাপ ৫ — CTA: পরবর্তী পদক্ষেপ
+⏱ 2:20 – 2:45
+🎥 ভিজ্যুয়াল
+আপনার GitHub README স্ক্রিনশট (ক্লিন, architecture diagram-সহ) → তারপর আপনার ফেস/ব্র্যান্ড লোগো ও কন্টাক্ট ইনফো দিয়ে শেষ
+🎙 ভয়েসওভার স্ক্রিপ্ট
+VO:  "If your firm is spending hours searching through contracts and case files for the right clause, this is what that search could look like instead — accurate, sourced, and fast. Full architecture and code are linked below. Let's talk about building this for your team."
+⌨ অন-স্ক্রিন টেক্সট:  👉 View full case study & code · Let's talk: [your contact/website]
+🔊 সাউন্ড/মিউজিক
+মিউজিক resolve/uplift হয়ে শেষ হবে — confident, resolved ফিল, শেষে ফেড-আউট
+৪. RAGAS স্কোর কীভাবে দ্রুত বের করবেন
+ভিডিওতে আসল সংখ্যা দেখানো, না-দেখানোর চেয়ে অনেক বেশি বিশ্বাসযোগ্য — বিশেষত legal audience-এর কাছে, যারা claim যাচাই করতে ভালোবাসে। নিচে সবচেয়ে দ্রুত পথ দেওয়া হলো।
+৪.১ প্রয়োজনীয় ৪টা মেট্রিক্স
+মেট্রিক্স
+কী মাপে
+কোন লেয়ার
+Faithfulness
+উত্তরের প্রতিটা claim retrieved context থেকে সমর্থিত কিনা (hallucination ধরে)
+Generator (উত্তর তৈরি)
+Answer Relevance
+উত্তর আসল প্রশ্নের সাথে প্রাসঙ্গিক কিনা
+Generator
+Context Precision
+retrieved chunk-গুলোর মধ্যে কতটা আসলেই relevant, এবং সবচেয়ে relevant গুলো উপরে র‍্যাংক করা কিনা
+Retriever (সার্চ)
+Context Recall
+উত্তর দিতে যত তথ্য দরকার, তার কতটা আসলে retrieve হয়েছে
+Retriever
+৪.২ স্টেপ-বাই-স্টেপ (LangChain + Pinecone/ChromaDB স্ট্যাকের জন্য)
+একটা "Golden Test Set" বানান: আপনার legal corpus থেকে ১৫–২৫টা বাস্তবসম্মত প্রশ্ন লিখুন (যেমন উপরের নমুনা কোয়েরিগুলোর মতো), প্রতিটার জন্য সঠিক উত্তর ও কোন ডকুমেন্ট থেকে আসা উচিত তা নিজে ঠিক করুন — এটাই আপনার "ground truth"।
+ragas Python প্যাকেজ ইনস্টল করুন: pip install ragas। এটি Faithfulness, Answer Relevancy, Context Precision, Context Recall — চারটি মেট্রিক্সের জন্য রেডিমেড ফাংশন দেয়।
+প্রতিটা প্রশ্নের জন্য আপনার সিস্টেম থেকে (question, answer, retrieved contexts, ground_truth) — এই চারটা ফিল্ড সংগ্রহ করুন এবং একটা dataset আকারে সাজান।
+evaluate() ফাংশন কল করুন, মেট্রিক্স লিস্ট হিসেবে [faithfulness, answer_relevancy, context_precision, context_recall] পাস করুন — এটি একটি "judge" LLM (যেমন GPT-4o বা Claude) ব্যবহার করে প্রতিটা মেট্রিক্স স্কোর করবে।
+ফলাফল pandas DataFrame আকারে পাবেন — গড় স্কোরগুলো নিন, সেগুলোই আপনার ভিডিওর মেট্রিক্স কার্ডে বসবে।
+⏱ কত সময় লাগবে
+২০টা প্রশ্নের সেট তৈরি ও রান করতে সাধারণত ১–২ ঘণ্টা লাগে (বেশিরভাগ সময় golden test set লেখায় যায়, evaluation রান হয় কয়েক মিনিটে)। এটা ভিডিও শুটের আগে একবার করে রাখলেই যথেষ্ট — পরে regularly আপডেট করতে পারবেন।
+৪.৩ স্কোর কম এলে কী করবেন?
+Faithfulness কম (< 0.75): প্রম্পটে স্পষ্ট নির্দেশ দিন যে শুধু retrieved context থেকেই উত্তর দিতে হবে, বাইরের জ্ঞান ব্যবহার করা যাবে না
+Context Recall কম: chunk size ছোট করুন বা overlap বাড়ান, অথবা top-k retrieval সংখ্যা বাড়ান
+Context Precision কম: reranking model (cross-encoder) যোগ করুন retrieved chunks-কে আরও ভালোভাবে সাজাতে
+স্কোর নিখুঁত (perfect 1.0) হওয়ার দরকার নেই — 0.80–0.92 রেঞ্জ ইন্ডাস্ট্রিতে স্ট্রং হিসেবে গণ্য হয়; বরং real, honest সংখ্যা দেখানোটাই মূল কথা
+৫. LinkedIn ভার্সন (৬০–৯০ সেকেন্ড)
+মাস্টার ফুটেজ থেকে কেটে বানান — নতুন শুট না করে। ২০২৬-এর LinkedIn অ্যালগরিদম "dwell time" ও "relevance" প্রায়োরিটি দেয়, শুধু length নয়; তাই ৬০–৯০ সেকেন্ডে সম্পূর্ণ একটা গল্প বলা বেশি কাজ করে খণ্ডিত কিছুর চেয়ে।
+৫.১ কী কেটে রাখবেন
+মাস্টার থেকে অংশ
+সময়
+LinkedIn-এ থাকবে
+ধাপ ১ — Hook
+0:00–0:25
+✅ পুরোটা (compressed to ~15s)
+ধাপ ২ — Architecture
+0:25–0:55
+⚠️ ৫–৮ সেকেন্ডে সংক্ষিপ্ত (শুধু স্ট্যাক নাম বলুন)
+ধাপ ৩ — Live Demo
+0:55–1:50
+✅ মূল অংশ (~৩৫–৪৫ সেকেন্ড)
+ধাপ ৪ — Engineering
+1:50–2:20
+⚠️ ১টা RAGAS স্কোর কার্ড মাত্র (৫ সেকেন্ড)
+ধাপ ৫ — CTA
+2:20–2:45
+✅ ছোট করে (~১০ সেকেন্ড)
+৫.২ প্রথম ৩ সেকেন্ড — সবচেয়ে গুরুত্বপূর্ণ
+LinkedIn-এ caption ছাড়া, সাউন্ড অন না করেই মানুষ স্ক্রল করে সিদ্ধান্ত নেয়। তাই প্রথম ফ্রেমেই বড় অন-স্ক্রিন টেক্সট থাকা জরুরি।
+⌨ অন-স্ক্রিন টেক্সট:  "Would you trust an AI that guesses in a legal case?"
+এই লাইনটা ভিডিও শুরুর আগেই (০:০০–০:০৩) বড় বোল্ড টেক্সট হিসেবে স্ক্রিনে থাকবে, ভয়েসওভার শুরুর আগেই।
+৫.৩ LinkedIn ক্যাপশন (পোস্ট টেক্সট)
+ভিডিওর নিচে এই ক্যাপশনটা ব্যবহার করুন — LinkedIn ২০২৬-এ ১,৩০০–১,৯০০ ক্যারেক্টার রেঞ্জ সবচেয়ে ভালো পারফর্ম করে, এবং "genuine expertise" শেয়ার করা পোস্টকে অ্যালগরিদম প্রায়োরিটি দেয়:
+A generic AI can sound confident about a legal question — and still be completely wrong.
+
+So I built a RAG system that doesn't guess. It retrieves the actual clause, cites the exact document, and never states a fact it can't point back to.
+
+Here's what's under the hood:
+→ Hybrid search (keyword + semantic) — because legal language mixes exact terms with concepts
+→ Every answer traced back to its source document and page
+→ Evaluated with RAGAS — faithfulness, context precision, context recall, answer relevance
+→ Full observability: latency and cost tracked per query, not just accuracy
+
+This isn't a chatbot demo. It's a production-grade retrieval system built for a use case where "close enough" isn't good enough.
+
+Full breakdown and architecture in the video. Case study and code linked in comments.
+
+Save this if you're evaluating AI tools for document-heavy legal work.
+
+#RAG #LegalTech #AIEngineering #LLM #RetrievalAugmentedGeneration
+📌 কমেন্ট স্ট্র্যাটেজি
+পোস্টে GitHub/কেস-স্টাডি লিংক সরাসরি বসাবেন না — LinkedIn এক্সটার্নাল লিংকের রিচ কমিয়ে দেয়। এর বদলে ক্যাপশনে "linked in comments" লিখে প্রথম কমেন্টে লিংক দিন। পোস্ট করার পর প্রথম ৩০ মিনিটে কমেন্টের রিপ্লাই দিন — এটা ভিউ ও রিচ উল্লেখযোগ্যভাবে বাড়ায়।
+৬. Upwork ভার্সন (৪৫–৬০ সেকেন্ড)
+Upwork পোর্টফোলিও আইটেম ভিন্নভাবে কাজ করে — ক্লায়েন্ট এখানে "hire করব কি না" যাচাই করতে আসে, স্ক্রল করে entertain হতে নয়। তাই সবচেয়ে টাইট, প্রুফ-হেভি কাট এখানে দরকার।
+৬.১ ফরম্যাট — Problem → Change → Result
+Upwork-এর সফল পোর্টফোলিও ভিডিওগুলো একটা প্যাটার্ন অনুসরণ করে: সমস্যা কী ছিল দেখান, কী পরিবর্তন করা হলো দেখান, ফলাফল কী হলো দেখান — এই তিনটাই স্পষ্টভাবে থাকা দরকার, কোনো paragraph ব্যাখ্যা ছাড়াই ভিডিওটাই কথা বলবে।
+ব্লক
+সময়
+কী দেখাবেন
+Problem
+0:00–0:12
+ল-ফার্মে ম্যানুয়াল ডকুমেন্ট সার্চের সমস্যা (এক লাইন টেক্সট + hallucination ক্লিপ)
+Change / How
+0:12–0:20
+আর্কিটেকচারের একটা ফ্রেম মাত্র (পুরো অ্যানিমেশন না, স্থির ডায়াগ্রাম)
+Result / Proof
+0:20–0:50
+লাইভ কোয়েরি + সোর্স সাইটেশন + RAGAS স্কোর কার্ড (একসাথে দ্রুত)
+CTA
+0:50–0:60
+"Full case study & code" + আপনার Upwork প্রোফাইল/নাম
+৬.২ Upwork প্রোফাইলে ভিডিও কীভাবে বসাবেন
+Portfolio সেকশনে নতুন আইটেম যোগ করুন → টাইটেল লিখুন নির্দিষ্ট করে, জেনেরিক নয় (যেমন "RAG-Powered Legal Document Search — 94% Faithfulness Score" — "RAG Chatbot Project" নয়)
+ভিডিওর সাথে ২–৩ লাইনের টেক্সট বর্ণনা যোগ করুন: সমস্যা, স্ট্যাক, ফলাফল — সংখ্যাসহ
+স্ক্রিনশট (before/after ধরনের) আলাদা পোর্টফোলিও আইটেম হিসেবেও যোগ করুন — শুধু ভিডিওর উপর নির্ভর করবেন না
+প্রোফাইল/প্রপোজালে এটাচ করার সময় শুধু legal/document-AI সম্পর্কিত job পোস্টের জন্য এটাচ করুন — job description-এর সাথে মিল থাকলে ক্লায়েন্ট মনে করবে "এরা ঠিক এই কাজ আগে করেছে"
+💡 Upwork-স্পেসিফিক টিপ
+ছয় থেকে আট-টা টাইট, curated পোর্টফোলিও আইটেম ভালো পারফর্ম করে অনেকগুলো দুর্বল আইটেমের চেয়ে। আপনার RAG প্রজেক্টটা যদি সবচেয়ে স্ট্রং কাজ হয়, সেটাকে প্রথম বা দ্বিতীয় পজিশনে রাখুন — ক্লায়েন্ট বেশিরভাগ সময় প্রথম কয়েকটাই দেখে।
+৭. Canva দিয়ে বানানোর স্টেপ-বাই-স্টেপ
+আপনি Canva-তে কাজ করেন, তাই পুরো প্রসেসটা Canva-র নিজস্ব টুল দিয়ে সাজানো হলো — আলাদা কোনো ভিডিও এডিটর লাগবে না।
+৭.১ সেটআপ
+Canva-তে নতুন "Video" ডিজাইন খুলুন — সাইজ: ওয়েবসাইট/LinkedIn ভার্সনের জন্য 1920×1080 (16:9); যদি LinkedIn-এর জন্য আলাদা vertical কাট বানাতে চান, 1080×1920 (9:16) একটা দ্বিতীয় ডিজাইন হিসেবে বানান।
+একটা Brand Kit বানান (Canva Pro থাকলে): নেভি (#15294B), ব্লু (#2451B0), টিল (#0E8C7F) — এই তিনটা প্রাইমারি কালার সেট করুন যাতে প্রতিটা স্লাইডে কনসিস্টেন্ট থাকে।
+ফন্ট: হেডলাইনের জন্য একটা bold sans-serif (Poppins, Montserrat, বা Canva-র "Bebas Neue" জাতীয়), বডি টেক্সট/কোড-স্নিপেটের জন্য একটা monospace ফন্ট (JetBrains Mono বা Space Mono Canva-তে আছে) — কোড/JSON দেখানোর সময় monospace ব্যবহার করলে "টেকনিক্যাল" ফিল আসে।
+৭.২ প্রতিটা সিন কীভাবে বানাবেন (Canva এলিমেন্ট)
+সিন ১ — Hook (স্প্লিট স্ক্রিন)
+একটা ফ্রেম এলিমেন্ট (rectangle) ব্যবহার করে স্ক্রিন দুই ভাগ করুন
+বাম পাশে: একটা চ্যাট-বাবল শেপ (Canva Elements → search "chat bubble") লাল বর্ডার দিয়ে, ভুল উত্তরের টেক্সট বসান
+ডান পাশে: একই শেপ সবুজ বর্ডার দিয়ে, সঠিক উত্তর + একটা ছোট "[1]" citation ব্যাজ (Canva-র "badge/tag" এলিমেন্ট)
+Animate ট্যাবে "Fade" বা "Rise" ব্যবহার করে দুটো বাবল আলাদা আলাদা টাইমিং-এ আসতে দিন
+সিন ২ — Architecture ডায়াগ্রাম
+Canva Elements-এ "flowchart" বা "pipeline" সার্চ করুন — একটা horizontal arrow-connected template বেছে নিন, অথবা নিজে বক্স + arrow এলিমেন্ট দিয়ে বানান
+৬টা বক্স: Document Upload → Chunking → Embedding → Pinecone/ChromaDB → Retriever → LLM Answer — প্রতিটাতে একটা আইকন (Canva-তে "document", "database", "AI brain" আইকন সার্চ করুন)
+প্রতিটা বক্স Animate → "Rise" দিয়ে ধারাবাহিকভাবে (sequenced) আসবে, একসাথে সব নয়
+সিন ৩ — Live Demo
+এটা স্ক্রিন-রেকর্ডিং হবে বাস্তবে (আপনার RAG সিস্টেমের UI থেকে) — Canva-তে শুধু এই ফুটেজ আপলোড করে ফ্রেমের ভেতর বসাবেন
+স্ক্রিন-রেকর্ডিং এর চারপাশে একটা সাবটল ব্রাউজার/ল্যাপটপ মকআপ ফ্রেম যোগ করুন (Canva Elements → "browser mockup" বা "laptop frame") — এটা প্রফেশনাল ফিনিশ দেয়
+Retrieved chunks/citation দেখানোর সময় একটা zoom-in effect বা callout box (Canva-র "speech bubble" বা "highlight box" এলিমেন্ট) দিয়ে সেই অংশ হাইলাইট করুন
+সিন ৪ — RAGAS মেট্রিক্স কার্ড
+৪টা identical rounded-rectangle কার্ড বানান (Canva-তে একটা বানিয়ে Copy+Paste করুন), প্রতিটায় বড় সংখ্যা + মেট্রিক্স নাম
+একটা প্রোগ্রেস বার বা রেডিয়াল/সার্কেল প্রোগ্রেস এলিমেন্ট (Canva Elements → "progress circle") দিয়ে স্কোরটা ভিজ্যুয়ালি দেখান — নিচে সংখ্যা ও নাম
+Animate → "Pop" বা "Rise", একটার পর একটা যোগ হবে
+সিন ৫ — CTA
+GitHub README স্ক্রিনশট একটা browser mockup frame-এ বসান
+শেষ স্লাইডে আপনার নাম/ব্র্যান্ড, একটা QR কোড (Canva-তে বিল্ট-ইন QR generator আছে) আপনার পোর্টফোলিও লিংকের জন্য, এবং Upwork/LinkedIn আইকন
+৭.৩ ভয়েসওভার — কীভাবে রেকর্ড করবেন
+Canva-র বিল্ট-ইন "Voiceover" রেকর্ডার ব্যবহার করতে পারেন, অথবা মোবাইলে ভালো মাইক দিয়ে আলাদা রেকর্ড করে audio ফাইল আপলোড করুন — audio আলাদা রেকর্ড করলে edit করা সহজ হয়
+যদি আপনার ইংরেজি উচ্চারণ নিয়ে দ্বিধা থাকে, ElevenLabs বা Canva-র নিজস্ব AI Voice ফিচার (Text to Speech) ব্যবহার করুন — একটা নিউট্রাল আমেরিকান বা ব্রিটিশ ভয়েস বেছে নিন, উপরের স্ক্রিপ্টগুলো সরাসরি পেস্ট করে জেনারেট করতে পারবেন
+প্রতিটা সিন আলাদা আলাদা ছোট অডিও ক্লিপে রেকর্ড/জেনারেট করুন (এক-দুই বাক্য করে) — টাইমলাইনে বসানো ও রিসিঙ্ক করা তখন অনেক সহজ হয়
+৭.৪ মিউজিক — কোথায় পাবেন
+Canva-র বিল্ট-ইন Audio লাইব্রেরিতে "corporate", "tech", "minimal" ট্যাগ দিয়ে সার্চ করুন — কপিরাইট-ফ্রি এবং লাইসেন্স Canva-র মধ্যেই কভার করা
+একটা single track বেছে নিন যেটা পুরো ভিডিওতে চলবে, ভলিউম ৱয়েসওভারের নিচে (প্রায় ১৫-২০%) রাখুন — Canva-র audio ট্র্যাকে ভলিউম control আছে
+মিউজিকের টেম্পো/এনার্জি সিন অনুযায়ী সামান্য পরিবর্তন করতে চাইলে Canva-তে একই ট্র্যাকের আলাদা অংশ কেটে ভলিউম fade in/out দিয়ে ট্রানজিশন করুন
+৮. থাম্বনেইল — আইডিয়া ও ডিজাইন প্রম্পট
+থাম্বনেইল হলো প্রথম impression — বিশেষত LinkedIn ও Upwork-এ, যেখানে ভিডিও অটো-প্লে নাও হতে পারে। নিচে তিনটা কনসেপ্ট দেওয়া হলো, প্ল্যাটফর্ম অনুযায়ী কোনটা কোথায় ব্যবহার করবেন তা-সহ।
+৮.১ কনসেপ্ট A — "Split Proof" (সবচেয়ে সুপারিশকৃত)
+বাম পাশে ঝাপসা/লাল "Hallucinated Answer" ব্যাজ, ডান পাশে ক্লিয়ার "Verified + Cited" ব্যাজ। মাঝে বড় টেক্সট: "Can You Trust AI With Legal Documents?"
+⌨ অন-স্ক্রিন টেক্সট:  Canva প্রম্পট: "split screen thumbnail, left side red warning icon with blurred text, right side green checkmark with clean document icon, bold white sans-serif headline center, dark navy background, tech/legal aesthetic"
+ব্যবহার করুন: LinkedIn ও Website হোমপেজ থাম্বনেইল হিসেবে — এটা curiosity gap তৈরি করে (Zeigarnik Effect)।
+৮.২ কনসেপ্ট B — "Metrics-First"
+বড় সংখ্যা কেন্দ্রে (যেমন "0.92 Faithfulness Score"), ব্যাকগ্রাউন্ডে হালকা আর্কিটেকচার ডায়াগ্রাম। নিচে ছোট টেক্সট: "RAG System for Legal Document Search"।
+⌨ অন-স্ক্রিন টেক্সট:  Canva প্রম্পট: "minimal tech thumbnail, large bold metric number center screen, faint pipeline diagram background in navy and teal, clean corporate style, small subtitle text bottom"
+ব্যবহার করুন: Upwork পোর্টফোলিও থাম্বনেইল হিসেবে — সংখ্যা-চালিত ক্লায়েন্টদের জন্য দ্রুত বিশ্বাসযোগ্যতা তৈরি করে।
+৮.৩ কনসেপ্ট C — "Before / After Query"
+একটা চ্যাট UI স্ক্রিনশট (মকআপ ফ্রেমে), যেখানে প্রশ্ন ও সোর্স-সহ উত্তর দুটোই দেখা যাচ্ছে। টেক্সট ওভারলে: "Every Answer, Sourced."
+⌨ অন-স্ক্রিন টেক্সট:  Canva প্রম্পট: "browser window mockup showing chat interface with question and cited answer, subtle blue glow border, professional dark UI, minimal navy and white color palette"
+ব্যবহার করুন: Website ভিডিওর থাম্বনেইল — এটা সবচেয়ে "product demo" ফিল দেয়, যা গভীর অডিয়েন্সের জন্য উপযুক্ত।
+🎨 থাম্বনেইল ডিজাইন — সাধারণ নিয়ম
+সব থাম্বনেইলে একই কালার প্যালেট (নেভি + ব্লু + টিল) ও একই ফন্ট ব্যবহার করুন — তিনটা প্ল্যাটফর্ম জুড়ে ব্র্যান্ড কনসিস্টেন্সি তৈরি হয়, যা পুনরাবৃত্ত ভিউয়ারদের কাছে "প্রফেশনাল সিরিজ" ফিল দেয়। টেক্সট বড়, ৪-৬ শব্দের বেশি না রাখাই ভালো — মোবাইলে ছোট সাইজে পড়া যেতে হবে।
+৯. ফাইনাল চেকলিস্ট — শুটের আগে ও পরে
+৯.১ রেকর্ডিং শুরুর আগে
+☐ RAGAS evaluation চালিয়ে real সংখ্যা বের করা হয়েছে (সেকশন ৪ দেখুন)
+☐ Golden test set-এর ২-৩টা প্রশ্ন বেছে নেওয়া হয়েছে যেগুলো লাইভ ডেমোতে ব্যবহার হবে
+☐ স্ক্রিন-রেকর্ডিং সফটওয়্যার টেস্ট করা হয়েছে (OBS/Loom) — রেজোলিউশন কমপক্ষে 1080p
+☐ সব ইংরেজি স্ক্রিপ্ট একবার জোরে পড়ে দেখা হয়েছে (উচ্চারণ ও flow ঠিক আছে কিনা)
+☐ ক্লায়েন্ট ডেটা/ডকুমেন্ট থেকে কোনো sensitive বা confidential তথ্য স্ক্রিনে দেখা যাচ্ছে না তা কনফার্ম করা (আসল ল-ফার্মের নাম/ডেটা থাকলে অবশ্যই anonymize বা sample data ব্যবহার করুন)
+৯.২ এডিটিং-এর সময়
+☐ প্রথমে ওয়েবসাইট (২-৩ মিনিট) ভার্সন সম্পূর্ণ বানানো
+☐ ক্যাপশন/সাবটাইটেল সব ভার্সনে যোগ করা (Canva-র Auto Captions ফিচার ব্যবহার করতে পারেন)
+☐ প্রথম ৩ সেকেন্ড টেক্সট ছাড়া বোঝা যায় কিনা — সাউন্ড অফ করে টেস্ট দেখা
+☐ সব সংখ্যা (RAGAS স্কোর, ডকুমেন্ট সংখ্যা ইত্যাদি) সামঞ্জস্যপূর্ণ কিনা তিনটা ভার্সনে
+☐ LinkedIn ভার্সন (৬০-৯০s) ও Upwork ভার্সন (৪৫-৬০s) মাস্টার থেকে কাট করা
+৯.৩ পাবলিশ করার সময়
+☐ LinkedIn: native upload (YouTube লিংক না দিয়ে) — এক্সটার্নাল লিংক দিলে রিচ কমে যায়
+☐ LinkedIn: ক্যাপশন পোস্ট করা, লিংক প্রথম কমেন্টে বসানো
+☐ LinkedIn: পোস্টের পর প্রথম ৩০ মিনিট সক্রিয় থেকে কমেন্টের রিপ্লাই দেওয়া
+☐ Upwork: পোর্টফোলিও টাইটেল নির্দিষ্ট ও সংখ্যা-সহ লেখা (জেনেরিক নয়)
+☐ Upwork: টেক্সট বর্ণনায় সমস্যা → সমাধান → ফলাফল স্পষ্টভাবে লেখা
+☐ Website: ভিডিওর নিচে/পাশে GitHub link, RAGAS স্কোর টেবিল, এবং আর্কিটেকচার ডায়াগ্রাম টেক্সট আকারেও রাখা (SEO ও non-video reader-দের জন্য)
+১০. তথ্যসূত্র
+এই গাইডের ডেটা-ভিত্তিক অংশগুলো (দৈর্ঘ্য, এনগেজমেন্ট, RAGAS মেট্রিক্স, প্ল্যাটফর্ম বেস্ট প্র্যাকটিস) নিচের সোর্স থেকে যাচাই করা হয়েছে:
+Upwork Official Portfolio Guide (upwork.com/resources/portfolio-guide)
+LinkedIn Video Posts — Specs, Best Practices 2026 (ligosocial.com, authoredup.com, visla.us)
+LinkedIn Algorithm Analysis 2026 — dwell time, saves, native video reach (salesandmarketingengineers.co.uk, connectsafely.ai)
+RAGAS Official Documentation ও Metrics Reference (docs.ragas.io)
+RAG Evaluation Metrics 2026 — Faithfulness, Context Precision/Recall (futureagi.com, confident-ai.com, redis.io)
+মূল ইনফোগ্রাফিক: RAG_Portfolio_Infographic.html (Video Sequence, Psychology, Color Psychology, Architecture সেকশন)
+গুড লাক, Akash Sir! 🚀
+এই গাইড অনুযায়ী স্ক্রিপ্ট রেকর্ড করার পর, প্রতিটা সিন Canva-তে বসানোর সময় যদি কোথাও আটকে যান, বা RAGAS evaluation চালাতে গিয়ে সমস্যা হয় — জানাবেন, একসাথে সেটা সমাধান করব।

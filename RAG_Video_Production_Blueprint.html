@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Law-Firm Portfolio Video — সম্পূর্ণ প্রোডাকশন ব্লুপ্রিন্ট</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #06080f;
+            --bg-secondary: #0d1117;
+            --bg-card: #151b28;
+            --bg-card-alt: #1a2236;
+            --bg-glass: rgba(21,27,40,0.85);
+
+            --accent-gold: #d4a841;
+            --accent-gold-light: #f0d78c;
+            --accent-blue: #3b82f6;
+            --accent-blue-deep: #1e40af;
+            --accent-emerald: #10b981;
+            --accent-cyan: #06b6d4;
+            --accent-purple: #8b5cf6;
+            --accent-red: #ef4444;
+            --accent-orange: #f97316;
+            --accent-pink: #ec4899;
+            --accent-slate: #64748b;
+
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --text-white: #ffffff;
+
+            --border: rgba(255,255,255,0.06);
+            --border-gold: rgba(212,168,65,0.25);
+
+            --grad-gold: linear-gradient(135deg, #d4a841, #f0d78c);
+            --grad-blue: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --grad-emerald: linear-gradient(135deg, #10b981, #06b6d4);
+            --grad-warm: linear-gradient(135deg, #f97316, #ef4444);
+            --grad-dark: linear-gradient(135deg, #1e293b, #0f172a);
+
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 6px;
+        }
+
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
+            overflow-x: hidden;
+        }
+
+        /* BG */
+        .bg-fx {
+            position:fixed; inset:0; z-index:0; pointer-events:none;
+            background:
+                radial-gradient(ellipse 70% 50% at 20% 0%, rgba(212,168,65,0.06), transparent),
+                radial-gradient(ellipse 60% 50% at 80% 100%, rgba(59,130,246,0.05), transparent);
+        }
+        .bg-fx::after {
+            content:''; position:absolute; inset:0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+            background-size:50px 50px;
+        }
+
+        /* CONTAINER */
+        .container { position:relative; z-index:1; max-width:1060px; margin:0 auto; padding:0 20px; }
+
+        /* NAV */
+        .topnav {
+            position:sticky; top:0; z-index:100;
+            background:rgba(6,8,15,0.88); backdrop-filter:blur(14px);
+            border-bottom:1px solid var(--border);
+            padding:10px 0;
+        }
+        .topnav .container { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+        .nav-brand { font-weight:800; font-size:0.9rem; color:var(--accent-gold); letter-spacing:1px; }
+        .nav-links { display:flex; gap:4px; flex-wrap:wrap; }
+        .nav-links a {
+            padding:5px 12px; border-radius:var(--radius-xs); font-size:0.72rem; font-weight:600;
+            color:var(--text-muted); text-decoration:none; transition:all 0.2s;
+        }
+        .nav-links a:hover { color:var(--text-primary); background:rgba(255,255,255,0.04); }
+
+        /* HERO */
+        .hero {
+            padding:70px 0 50px;
+            text-align:center;
+            border-bottom:1px solid var(--border);
+        }
+        .hero-badge {
+            display:inline-flex; align-items:center; gap:8px;
+            padding:6px 18px; border-radius:50px;
+            background:rgba(212,168,65,0.08); border:1px solid var(--border-gold);
+            font-size:0.7rem; font-weight:700; color:var(--accent-gold);
+            letter-spacing:2px; text-transform:uppercase;
+            margin-bottom:22px;
+        }
+        .hero-badge .dot { width:6px; height:6px; border-radius:50%; background:var(--accent-emerald); animation:pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.4)} }
+
+        .hero h1 {
+            font-size:clamp(1.8rem,4.5vw,2.8rem); font-weight:900; line-height:1.2;
+            margin-bottom:18px;
+        }
+        .hero h1 .gold { background:var(--grad-gold); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .hero h1 .blue { background:var(--grad-blue); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+
+        .hero-sub { color:var(--text-secondary); max-width:700px; margin:0 auto 32px; font-size:0.95rem; }
+
+        .hero-stats {
+            display:flex; justify-content:center; gap:20px; flex-wrap:wrap;
+        }
+        .hs { text-align:center; padding:14px 20px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); min-width:120px; }
+        .hs-num { font-size:1.5rem; font-weight:800; }
+        .hs-label { font-size:0.68rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+
+        /* SECTION */
+        .sec { padding:56px 0; }
+        .sec-head { text-align:center; margin-bottom:40px; }
+        .sec-icon {
+            width:50px; height:50px; border-radius:14px;
+            display:inline-flex; align-items:center; justify-content:center;
+            font-size:1.4rem; margin-bottom:12px;
+        }
+        .sec-tag { font-size:0.68rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:8px; }
+        .sec-title { font-size:clamp(1.4rem,3vw,1.9rem); font-weight:800; margin-bottom:10px; }
+        .sec-desc { color:var(--text-secondary); max-width:620px; margin:0 auto; font-size:0.9rem; }
+
+        .divider { height:1px; background:linear-gradient(90deg, transparent, var(--border), rgba(212,168,65,0.12), var(--border), transparent); max-width:500px; margin:0 auto; }
+
+        /* CARD */
+        .card {
+            background:var(--bg-card); border:1px solid var(--border);
+            border-radius:var(--radius); padding:28px;
+            transition:all 0.3s ease;
+        }
+        .card:hover { background:var(--bg-card-alt); transform:translateY(-3px); border-color:rgba(255,255,255,0.09); }
+
+        /* PLATFORM CARDS */
+        .plat-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(310px,1fr)); gap:18px; }
+
+        .plat-card { position:relative; overflow:hidden; }
+        .plat-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            border-radius:var(--radius) var(--radius) 0 0;
+        }
+        .plat-header { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+        .plat-icon { font-size:1.6rem; }
+        .plat-name { font-size:1.05rem; font-weight:700; }
+        .plat-sub { font-size:0.78rem; color:var(--text-muted); }
+
+        .spec-table { width:100%; margin-top:10px; }
+        .spec-table td { padding:5px 0; font-size:0.82rem; vertical-align:top; }
+        .spec-table td:first-child { color:var(--text-muted); width:40%; font-weight:600; }
+        .spec-table td:last-child { color:var(--text-primary); }
+
+        /* TIMELINE SCENE */
+        .scene-timeline { position:relative; }
+        .scene-timeline::before {
+            content:''; position:absolute; left:28px; top:0; bottom:0; width:3px;
+            background:linear-gradient(180deg, var(--accent-gold), var(--accent-blue), var(--accent-emerald), var(--accent-purple), var(--accent-orange), var(--accent-cyan));
+            border-radius:4px;
+        }
+
+        .scene {
+            position:relative; padding-left:72px; margin-bottom:28px;
+        }
+        .scene:last-child { margin-bottom:0; }
+
+        .scene-node {
+            position:absolute; left:14px; top:6px;
+            width:30px; height:30px; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            font-size:0.75rem; font-weight:800; color:#fff;
+            z-index:2; box-shadow:0 0 14px rgba(0,0,0,0.4);
+        }
+
+        .scene-card { padding:22px 24px; }
+
+        .scene-time {
+            display:inline-flex; align-items:center; gap:6px;
+            font-family:'JetBrains Mono', monospace; font-size:0.72rem; font-weight:600;
+            padding:3px 10px; border-radius:var(--radius-xs); margin-bottom:8px;
+        }
+
+        .scene-title { font-size:1.05rem; font-weight:700; margin-bottom:8px; }
+
+        /* Sub-sections inside scene */
+        .scene-block { margin-top:14px; padding:14px 16px; border-radius:var(--radius-sm); background:rgba(255,255,255,0.02); border-left:3px solid; }
+        .scene-block-title { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:6px; }
+        .scene-block p, .scene-block li { font-size:0.85rem; color:var(--text-secondary); }
+        .scene-block ul { list-style:none; padding:0; }
+        .scene-block li { padding:3px 0; display:flex; align-items:flex-start; gap:8px; }
+        .scene-block li::before { content:'▸'; color:var(--accent-gold); font-weight:700; flex-shrink:0; margin-top:1px; }
+
+        .script-box {
+            margin-top:10px; padding:14px 16px; border-radius:var(--radius-sm);
+            background:rgba(212,168,65,0.04); border:1px solid rgba(212,168,65,0.12);
+            font-size:0.85rem; color:var(--accent-gold-light); font-style:italic;
+        }
+        .script-box .label { font-style:normal; font-weight:700; font-size:0.7rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent-gold); margin-bottom:4px; display:block; }
+
+        .visual-box {
+            margin-top:10px; padding:14px 16px; border-radius:var(--radius-sm);
+            background:rgba(59,130,246,0.04); border:1px solid rgba(59,130,246,0.12);
+            font-size:0.85rem; color:var(--text-secondary);
+        }
+        .visual-box .label { font-weight:700; font-size:0.7rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent-blue); margin-bottom:4px; display:block; }
+
+        .text-on-screen {
+            margin-top:10px; padding:14px 16px; border-radius:var(--radius-sm);
+            background:rgba(16,185,129,0.04); border:1px solid rgba(16,185,129,0.12);
+            font-size:0.85rem;
+        }
+        .text-on-screen .label { font-weight:700; font-size:0.7rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent-emerald); margin-bottom:4px; display:block; }
+        .text-on-screen .text-display {
+            font-family:'JetBrains Mono', monospace; font-size:0.9rem; font-weight:600;
+            color:var(--text-white); padding:8px 12px; background:rgba(0,0,0,0.3);
+            border-radius:var(--radius-xs); margin-top:6px; display:inline-block;
+        }
+
+        .sound-box {
+            margin-top:10px; padding:14px 16px; border-radius:var(--radius-sm);
+            background:rgba(139,92,246,0.04); border:1px solid rgba(139,92,246,0.12);
+            font-size:0.85rem; color:var(--text-secondary);
+        }
+        .sound-box .label { font-weight:700; font-size:0.7rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent-purple); margin-bottom:4px; display:block; }
+
+        .canva-box {
+            margin-top:10px; padding:14px 16px; border-radius:var(--radius-sm);
+            background:rgba(236,72,153,0.04); border:1px solid rgba(236,72,153,0.12);
+            font-size:0.85rem; color:var(--text-secondary);
+        }
+        .canva-box .label { font-weight:700; font-size:0.7rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent-pink); margin-bottom:4px; display:block; }
+
+        /* THUMBNAIL */
+        .thumb-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:18px; }
+        .thumb-card { padding:24px; }
+        .thumb-title { font-size:1rem; font-weight:700; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+        .thumb-desc { font-size:0.85rem; color:var(--text-secondary); margin-bottom:12px; }
+        .prompt-box {
+            padding:14px 16px; border-radius:var(--radius-sm);
+            background:rgba(0,0,0,0.3); border:1px solid var(--border);
+            font-family:'JetBrains Mono', monospace; font-size:0.78rem;
+            color:var(--accent-gold-light); line-height:1.6;
+        }
+        .prompt-box .label { font-weight:700; font-size:0.68rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent-gold); margin-bottom:6px; display:block; font-family:'Inter',sans-serif; }
+
+        /* PSYCHOLOGY */
+        .psych-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:18px; }
+        .psych-card { padding:24px; }
+        .psych-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+        .psych-emoji { font-size:1.6rem; }
+        .psych-name { font-weight:700; font-size:0.95rem; }
+        .psych-body { font-size:0.85rem; color:var(--text-secondary); }
+
+        /* CHECKLIST */
+        .checklist { list-style:none; }
+        .checklist li {
+            padding:12px 16px; margin-bottom:8px;
+            background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm);
+            font-size:0.88rem; display:flex; align-items:flex-start; gap:10px;
+            transition:all 0.2s;
+        }
+        .checklist li:hover { background:var(--bg-card-alt); }
+        .checklist .check { flex-shrink:0; width:22px; height:22px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; }
+
+        /* CALLOUT */
+        .callout {
+            padding:22px 24px; border-radius:var(--radius); border:1px solid;
+            display:flex; gap:12px; align-items:flex-start; margin-top:24px;
+        }
+        .callout-icon { font-size:1.3rem; flex-shrink:0; }
+        .callout-title { font-weight:700; font-size:0.9rem; margin-bottom:3px; }
+        .callout-desc { font-size:0.83rem; color:var(--text-secondary); }
+        .callout-gold { background:rgba(212,168,65,0.05); border-color:rgba(212,168,65,0.18); }
+        .callout-blue { background:rgba(59,130,246,0.05); border-color:rgba(59,130,246,0.18); }
+        .callout-green { background:rgba(16,185,129,0.05); border-color:rgba(16,185,129,0.18); }
+        .callout-red { background:rgba(239,68,68,0.05); border-color:rgba(239,68,68,0.18); }
+
+        /* FOOTER */
+        .footer { text-align:center; padding:40px 0; border-top:1px solid var(--border); }
+        .footer p { color:var(--text-muted); font-size:0.78rem; }
+        .footer .brand { font-weight:800; background:var(--grad-gold); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+
+        /* ANIMATION */
+        .anim { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease, transform 0.6s ease; }
+        .anim.vis { opacity:1; transform:translateY(0); }
+        .stag > * { opacity:0; transform:translateY(16px); transition:opacity 0.4s ease, transform 0.4s ease; }
+        .stag.vis > *:nth-child(1){transition-delay:.05s} .stag.vis > *:nth-child(2){transition-delay:.1s}
+        .stag.vis > *:nth-child(3){transition-delay:.15s} .stag.vis > *:nth-child(4){transition-delay:.2s}
+        .stag.vis > *:nth-child(5){transition-delay:.25s} .stag.vis > *:nth-child(6){transition-delay:.3s}
+        .stag.vis > *:nth-child(7){transition-delay:.35s} .stag.vis > *:nth-child(8){transition-delay:.4s}
+        .stag.vis > *:nth-child(9){transition-delay:.45s} .stag.vis > *:nth-child(10){transition-delay:.5s}
+        .stag.vis > * { opacity:1; transform:translateY(0); }
+
+        /* RESPONSIVE */
+        @media(max-width:640px) {
+            .scene-timeline::before { left:16px; }
+            .scene { padding-left:50px; }
+            .scene-node { left:2px; width:26px; height:26px; font-size:0.68rem; }
+            .hero-stats { gap:10px; }
+            .hs { min-width:90px; padding:10px 14px; }
+        }
+
+        /* HIGHLIGHT */
+        mark { background:rgba(212,168,65,0.15); color:var(--accent-gold-light); padding:1px 4px; border-radius:3px; }
+        code.inline { font-family:'JetBrains Mono',monospace; font-size:0.82em; background:rgba(255,255,255,0.05); padding:2px 6px; border-radius:4px; }
+    </style>
+</head>
+<body>
+<div class="bg-fx"></div>
+
+<!-- NAV -->
+<nav class="topnav">
+    <div class="container">
+        <div class="nav-brand">⚖️ RAG LAW-FIRM VIDEO BLUEPRINT</div>
+        <div class="nav-links">
+            <a href="#platforms">📱 প্ল্যাটফর্ম</a>
+            <a href="#audience">🎯 অডিয়েন্স</a>
+            <a href="#storyboard">🎬 স্টোরিবোর্ড</a>
+            <a href="#thumbnail">🖼 থাম্বনেইল</a>
+            <a href="#canva">🎨 ক্যানভা</a>
+            <a href="#checklist">✅ চেকলিস্ট</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="container">
+        <div class="hero-badge"><span class="dot"></span>COMPLETE PRODUCTION BLUEPRINT</div>
+        <h1>
+            <span class="gold">Law-Firm RAG System</span><br>
+            <span class="blue">পোর্টফোলিও ভিডিও প্রোডাকশন গাইড</span>
+        </h1>
+        <p class="hero-sub">
+            Upwork · LinkedIn · পার্সোনাল ওয়েবসাইট — তিনটি প্ল্যাটফর্মের জন্য সেকেন্ড-বাই-সেকেন্ড স্ক্রিপ্ট,
+            ভিজুয়াল নির্দেশনা, ভয়েসওভার, সাউন্ড ডিজাইন, থাম্বনেইল ও ক্যানভা ওয়ার্কফ্লো।
+            <br>টার্গেট ক্লায়েন্ট: 🇺🇸 USA · 🇬🇧 UK · 🇪🇺 EU — Law Firms
+        </p>
+        <div class="hero-stats">
+            <div class="hs"><div class="hs-num" style="color:var(--accent-gold)">2:30</div><div class="hs-label">মাস্টার ভিডিও</div></div>
+            <div class="hs"><div class="hs-num" style="color:var(--accent-blue)">0:60</div><div class="hs-label">Upwork কাট</div></div>
+            <div class="hs"><div class="hs-num" style="color:var(--accent-emerald)">1:30</div><div class="hs-label">LinkedIn কাট</div></div>
+            <div class="hs"><div class="hs-num" style="color:var(--accent-purple)">2:30</div><div class="hs-label">ওয়েবসাইট ফুল</div></div>
+            <div class="hs"><div class="hs-num" style="color:var(--accent-orange)">7</div><div class="hs-label">সিন সংখ্যা</div></div>
+        </div>
+    </div>
+</header>
+
+<!-- ==================== SECTION 1: PLATFORM SPECS ==================== -->
+<section class="sec" id="platforms">
+    <div class="container">
+        <div class="sec-head anim">
+            <div class="sec-icon" style="background:rgba(212,168,65,0.1)">📱</div>
+            <div class="sec-tag" style="color:var(--accent-gold)">SECTION 01 — PLATFORM SPECIFICATIONS</div>
+            <h2 class="sec-title">তিন প্ল্যাটফর্মের জন্য ভিডিও স্পেসিফিকেশন</h2>
+            <p class="sec-desc">একটি "মাস্টার ভিডিও" (2:30) তৈরি করে তিনটি ভার্সনে কাট করুন।</p>
+        </div>
+
+        <div class="plat-grid stag anim">
+            <!-- Upwork -->
+            <div class="card plat-card" style="border-top:3px solid var(--accent-emerald);">
+                <div class="plat-header">
+                    <div class="plat-icon">💼</div>
+                    <div>
+                        <div class="plat-name" style="color:var(--accent-emerald)">Upwork Portfolio</div>
+                        <div class="plat-sub">Project Catalog Video</div>
+                    </div>
+                </div>
+                <table class="spec-table">
+                    <tr><td>ফরম্যাট</td><td>MP4 (H.264)</td></tr>
+                    <tr><td>সর্বোচ্চ দৈর্ঘ্য</td><td><mark>60 সেকেন্ড</mark> (হার্ড লিমিট)</td></tr>
+                    <tr><td>সর্বোচ্চ সাইজ</td><td>100 MB</td></tr>
+                    <tr><td>আদর্শ Ratio</td><td>16:9 (1920×1080)</td></tr>
+                    <tr><td>ফোকাস</td><td>Hook + Result + CTA (ঘনবদ্ধ)</td></tr>
+                    <tr><td>কৌশল</td><td>প্রথম 5-10s auto-play — শক্তিশালী hook দিন</td></tr>
+                </table>
+            </div>
+
+            <!-- LinkedIn -->
+            <div class="card plat-card" style="border-top:3px solid var(--accent-blue);">
+                <div class="plat-header">
+                    <div class="plat-icon">🔗</div>
+                    <div>
+                        <div class="plat-name" style="color:var(--accent-blue)">LinkedIn Portfolio</div>
+                        <div class="plat-sub">Native Video Post / Featured</div>
+                    </div>
+                </div>
+                <table class="spec-table">
+                    <tr><td>ফরম্যাট</td><td>MP4 (H.264, AAC 48kHz)</td></tr>
+                    <tr><td>আদর্শ দৈর্ঘ্য</td><td><mark>60-90 সেকেন্ড</mark></td></tr>
+                    <tr><td>সর্বোচ্চ সাইজ</td><td>5 GB</td></tr>
+                    <tr><td>আদর্শ Ratio</td><td>4:5 (1080×1350) মোবাইল-ফার্স্ট</td></tr>
+                    <tr><td>ক্যাপশন</td><td><mark>SRT সাবটাইটেল বাধ্যতামূলক</mark> (80%+ মিউটে দেখে)</td></tr>
+                    <tr><td>কৌশল</td><td>Native upload, কোনো external link নয়</td></tr>
+                </table>
+            </div>
+
+            <!-- Website -->
+            <div class="card plat-card" style="border-top:3px solid var(--accent-purple);">
+                <div class="plat-header">
+                    <div class="plat-icon">🌐</div>
+                    <div>
+                        <div class="plat-name" style="color:var(--accent-purple)">Personal Website</div>
+                        <div class="plat-sub">Portfolio Hero Video</div>
+                    </div>
+                </div>
+                <table class="spec-table">
+                    <tr><td>ফরম্যাট</td><td>MP4 (H.264)</td></tr>
+                    <tr><td>আদর্শ দৈর্ঘ্য</td><td><mark>2 min 30 sec (ফুল ভার্সন)</mark></td></tr>
+                    <tr><td>রেজোলিউশন</td><td>1080p (1920×1080)</td></tr>
+                    <tr><td>FPS</td><td>30 fps</td></tr>
+                    <tr><td>হোস্টিং</td><td>YouTube embed (SEO + speed)</td></tr>
+                    <tr><td>কৌশল</td><td>সবচেয়ে বিস্তারিত — architecture + metrics সহ</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="callout callout-gold anim">
+            <div class="callout-icon">💡</div>
+            <div>
+                <div class="callout-title">মাস্টার ভিডিও স্ট্র্যাটেজি</div>
+                <div class="callout-desc">
+                    প্রথমে 2:30 মিনিটের <strong>মাস্টার ভিডিও</strong> (Website version) তৈরি করুন। তারপর Canva-তে
+                    Magic Resize ব্যবহার করে LinkedIn (4:5, 90s) ও Upwork (16:9, 60s) ভার্সন কাট করুন।
+                    এতে একবার কাজ করে তিনটি আউটপুট পাবেন।
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== SECTION 2: TARGET AUDIENCE ==================== -->
+<section class="sec" id="audience">
+    <div class="container">
+        <div class="sec-head anim">
+            <div class="sec-icon" style="background:rgba(59,130,246,0.1)">🎯</div>
+            <div class="sec-tag" style="color:var(--accent-blue)">SECTION 02 — TARGET AUDIENCE PSYCHOLOGY</div>
+            <h2 class="sec-title">US / UK / EU Law Firm ক্লায়েন্ট সাইকোলজি</h2>
+            <p class="sec-desc">তারা কী খোঁজে, কী তাদের ভয়, কোন ভাষায় কথা বলতে হবে — বুঝে বুঝে ভিডিও তৈরি করুন।</p>
+        </div>
+
+        <div class="psych-grid stag anim">
+            <div class="card psych-card">
+                <div class="psych-head">
+                    <div class="psych-emoji">🛡️</div>
+                    <div class="psych-name">Risk-Averse Mindset (ঝুঁকি এড়ানো)</div>
+                </div>
+                <div class="psych-body">
+                    Law firms <strong>অত্যন্ত রক্ষণশীল</strong>। তারা "shiny object syndrome" থেকে সতর্ক।
+                    আপনার ভিডিওতে <mark>reliability, compliance, data security</mark> জোর দিন।
+                    "Cool tech" নয়, "Defensible AI" — এটাই তাদের ভাষা।
+                </div>
+            </div>
+            <div class="card psych-card">
+                <div class="psych-head">
+                    <div class="psych-emoji">🔒</div>
+                    <div class="psych-name">Data Privacy & Compliance ভয়</div>
+                </div>
+                <div class="psych-body">
+                    EU ক্লায়েন্টদের জন্য <mark>GDPR</mark>, UK-এর জন্য <mark>UK GDPR + Data Protection Act</mark>,
+                    US-এর জন্য <mark>ABA Ethics Rules + State Bar</mark> উল্লেখ করুন।
+                    ভিডিওতে "Your data never leaves your infrastructure" বাক্যটি trust signal হিসেবে কাজ করে।
+                </div>
+            </div>
+            <div class="card psych-card">
+                <div class="psych-head">
+                    <div class="psych-emoji">📊</div>
+                    <div class="psych-name">ROI-Driven Decision Making</div>
+                </div>
+                <div class="psych-body">
+                    Partners সময় ও টাকার হিসাব বোঝেন। আপনার ভিডিওতে <mark>concrete numbers</mark> দিন:
+                    "Research time reduced by 70%" বা "95% accuracy with cited sources" — 
+                    vague promises নয়, measurable outcomes দেখান।
+                </div>
+            </div>
+            <div class="card psych-card">
+                <div class="psych-head">
+                    <div class="psych-emoji">👔</div>
+                    <div class="psych-name">Professional Fluency চায়</div>
+                </div>
+                <div class="psych-body">
+                    তারা এমন developer চায় যে <mark>legal terminology ও workflow</mark> বোঝে।
+                    ভিডিওতে "case law", "statutes", "contract clauses", "legal research" — 
+                    এসব টার্ম ব্যবহার করলে তারা বুঝবে আপনি তাদের ডোমেইন বোঝেন।
+                </div>
+            </div>
+            <div class="card psych-card">
+                <div class="psych-head">
+                    <div class="psych-emoji">🤝</div>
+                    <div class="psych-name">Peer Validation / Social Proof</div>
+                </div>
+                <div class="psych-body">
+                    "Which other firms use this?" — এটা তাদের প্রথম প্রশ্ন। ভিডিওতে 
+                    <mark>metrics, document count, accuracy scores</mark> দেখান — 
+                    এগুলো indirect social proof হিসেবে কাজ করে।
+                </div>
+            </div>
+            <div class="card psych-card">
+                <div class="psych-head">
+                    <div class="psych-emoji">🧑‍⚖️</div>
+                    <div class="psych-name">Human-in-the-Loop বিশ্বাস</div>
+                </div>
+                <div class="psych-body">
+                    Law firms চায় AI সব কিছু "replace" না করুক, বরং <mark>lawyers-কে augment</mark> করুক।
+                    ভিডিওতে বলুন: "AI assists, lawyers decide" — এটা তাদের comfort zone।
+                    কখনও "AI replaces lawyers" বলবেন না।
+                </div>
+            </div>
+        </div>
+
+        <div class="callout callout-red anim">
+            <div class="callout-icon">⚠️</div>
+            <div>
+                <div class="callout-title">ভিডিওতে যা বলবেন না (Red Flags for Law Firms)</div>
+                <div class="callout-desc">
+                    ❌ "AI will replace lawyers" ❌ "Fully automated legal advice" 
+                    ❌ "No human oversight needed" ❌ "Works with any data without restrictions"
+                    <br>এগুলো বললে law firm ক্লায়েন্ট তাৎক্ষণিক আগ্রহ হারাবে।
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== SECTION 3: STORYBOARD ==================== -->
+<section class="sec" id="storyboard">
+    <div class="container">
+        <div class="sec-head anim">
+            <div class="sec-icon" style="background:rgba(16,185,129,0.1)">🎬</div>
+            <div class="sec-tag" style="color:var(--accent-emerald)">SECTION 03 — SCENE-BY-SCENE STORYBOARD</div>
+            <h2 class="sec-title">সেকেন্ড-বাই-সেকেন্ড সম্পূর্ণ স্টোরিবোর্ড</h2>
+            <p class="sec-desc">
+                প্রতিটি সিনে কী বলবেন (Script), কী দেখাবেন (Visual), স্ক্রিনে কী লেখা থাকবে (Text),
+                কী সাউন্ড হবে (Audio), এবং Canva-তে কিভাবে করবেন — সব দেওয়া হলো।
+            </p>
+        </div>
+
+        <div class="scene-timeline stag anim">
+
+            <!-- ============ SCENE 1 ============ -->
+            <div class="scene">
+                <div class="scene-node" style="background:var(--grad-warm);">1</div>
+                <div class="card scene-card">
+                    <div class="scene-time" style="background:rgba(239,68,68,0.1); color:var(--accent-red);">
+                        ⏱ 0:00 — 0:08 (8 সেকেন্ড)
+                    </div>
+                    <div class="scene-title">🎯 SCENE 1: The Pain Hook — সমস্যার ছবি</div>
+
+                    <div class="script-box">
+                        <span class="label">🎙 ভয়েসওভার স্ক্রিপ্ট (English)</span>
+                        "Your legal team spends <strong>hours</strong> searching through thousands of case files 
+                        — and still risks missing critical precedents. What if they could find 
+                        the exact answer, with cited sources, in <strong>under 10 seconds</strong>?"
+                    </div>
+
+                    <div class="visual-box">
+                        <span class="label">👁 ভিজুয়াল নির্দেশনা</span>
+                        <ul style="list-style:none; padding:0; margin:0;">
+                            <li style="padding:3px 0;">• প্রথম 3s: <strong>Dark screen</strong> — ধীরে ধীরে fade in হবে একটি ঘড়ির টিকটিক animation + ⏰ আইকন</li>
+                            <li style="padding:3px 0;">• 3-5s: <strong>Split screen</strong> — বাম পাশে: lawyer frustrated at desk (stock image), ডান পাশে: stack of documents পাইল আপ হচ্ছে animation</li>
+                            <li style="padding:3px 0;">• 5-8s: <strong>Quick transition</strong> — red ❌ marks → green ✅ marks (problem → solution tease)</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-on-screen">
+                        <span class="label">📝 স্ক্রিনে যা লেখা থাকবে</span>
+                        <div class="text-display">Hours of Manual Research → Seconds of AI-Powered Precision</div>
+                    </div>
+
+                    <div class="sound-box">
+                        <span class="label">🔊 সাউন্ড ডিজাইন</span>
+                        • ব্যাকগ্রাউন্ড: Subtle tension build (low drone) — Canva Audio Library: "Suspense" category<br>
+                        • SFX: Clock ticking (2-3s), then sharp "whoosh" transition sound<br>
+                        • Voice: Confident, slightly urgent tone — American/British accent
+                    </div>
+
+                    <div class="canva-box">
+                        <span class="label">🎨 ক্যানভা নির্দেশনা</span>
+                        • Template: "Presentation (16:9)" → New blank slide<br>
+                        • Background: Dark gradient (#0a0e1a → #1a1a2e)<br>
+                        • Text animation: "Typewriter" effect for the hook line<br>
+                        • Stock search: "lawyer frustrated office" + "document pile"<br>
+                        • Transition to next scene: "Dissolve" (0.5s)
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCENE 2 ============ -->
+            <div class="scene">
+                <div class="scene-node" style="background:var(--grad-blue);">2</div>
+                <div class="card scene-card">
+                    <div class="scene-time" style="background:rgba(59,130,246,0.1); color:var(--accent-blue);">
+                        ⏱ 0:08 — 0:22 (14 সেকেন্ড)
+                    </div>
+                    <div class="scene-title">⚡ SCENE 2: The Solution Reveal — সমাধান পরিচয়</div>
+
+                    <div class="script-box">
+                        <span class="label">🎙 ভয়েসওভার স্ক্রিপ্ট</span>
+                        "I built a custom <strong>RAG-powered legal research assistant</strong> 
+                        that retrieves answers directly from your firm's own case files, statutes, 
+                        and contracts — with <strong>every answer backed by verifiable citations</strong>.
+                        No hallucinations. No guesswork."
+                    </div>
+
+                    <div class="visual-box">
+                        <span class="label">👁 ভিজুয়াল নির্দেশনা</span>
+                        <ul style="list-style:none; padding:0; margin:0;">
+                            <li style="padding:3px 0;">• 8-12s: <strong>Your logo/brand</strong> fade in (center screen) + Tagline: "AI-Powered Legal Intelligence"</li>
+                            <li style="padding:3px 0;">• 12-18s: <strong>Product UI screenshot</strong> — clean chat interface with a legal query and cited response visible</li>
+                            <li style="padding:3px 0;">• 18-22s: <strong>3 floating badges</strong> animate in one by one: "✅ No Hallucinations" → "📎 Cited Sources" → "🔒 GDPR Compliant"</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-on-screen">
+                        <span class="label">📝 স্ক্রিনে যা লেখা থাকবে</span>
+                        <div class="text-display">RAG-Powered Legal Research Assistant</div>
+                        <div class="text-display" style="margin-top:6px; font-size:0.75rem; color:var(--accent-emerald);">Built for Law Firms · Secure · Accurate · Cited</div>
+                    </div>
+
+                    <div class="sound-box">
+                        <span class="label">🔊 সাউন্ড ডিজাইন</span>
+                        • Background music shift: Tension → <strong>Confident, uplifting corporate</strong><br>
+                        • Canva Audio: Search "Corporate Technology" or "Innovation" — minimalist, clean beat<br>
+                        • SFX: Subtle "pop" sound for each badge appearing<br>
+                        • Voice tone: Shift to confident, authoritative
+                    </div>
+
+                    <div class="canva-box">
+                        <span class="label">🎨 ক্যানভা নির্দেশনা</span>
+                        • Background: Deep navy gradient (#0f172a → #1e3a5f)<br>
+                        • Logo placement: Center, size ~15% of frame<br>
+                        • Use "Fade" animation for logo, "Rise" for badges<br>
+                        • UI Screenshot: Import as image, add subtle drop shadow + rounded corners<br>
+                        • Font: "Inter" Bold for title, Regular for subtitle
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCENE 3 ============ -->
+            <div class="scene">
+                <div class="scene-node" style="background:var(--grad-emerald);">3</div>
+                <div class="card scene-card">
+                    <div class="scene-time" style="background:rgba(16,185,129,0.1); color:var(--accent-emerald);">
+                        ⏱ 0:22 — 0:55 (33 সেকেন্ড) ⭐ সবচেয়ে গুরুত্বপূর্ণ সিন
+                    </div>
+                    <div class="scene-title">🖥 SCENE 3: Live Demo — লাইভ ডেমো</div>
+
+                    <div class="script-box">
+                        <span class="label">🎙 ভয়েসওভার স্ক্রিপ্ট</span>
+                        "Let me show you how it works. I'll ask: <strong>'What are the key precedents 
+                        for breach of fiduciary duty in Delaware corporate law?'</strong><br><br>
+                        Watch — the system searches through the firm's internal case database, 
+                        retrieves the most relevant passages, and generates a comprehensive answer — 
+                        <strong>with exact page citations from source documents</strong>.
+                        <br><br>
+                        The response time? <strong>Under 8 seconds</strong>. And every single claim 
+                        is backed by a verifiable reference."
+                    </div>
+
+                    <div class="visual-box">
+                        <span class="label">👁 ভিজুয়াল নির্দেশনা</span>
+                        <ul style="list-style:none; padding:0; margin:0;">
+                            <li style="padding:3px 0;">• 22-26s: <strong>Screen recording</strong> — আপনার RAG system-এর UI-তে query type হচ্ছে (typewriter effect বা real typing)</li>
+                            <li style="padding:3px 0;">• 26-30s: <strong>Loading animation</strong> → Response streaming in real-time</li>
+                            <li style="padding:3px 0;">• 30-40s: <strong>Response দেখাচ্ছে</strong> — camera slowly zooms into the citations/source references</li>
+                            <li style="padding:3px 0;">• 40-48s: <strong>Zoom to citation</strong> — হাইলাইট করুন source document name + page number</li>
+                            <li style="padding:3px 0;">• 48-55s: <strong>Quick second query</strong> (optional): "Summarize contract clause 4.2 from [doc name]" → instant response</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-on-screen">
+                        <span class="label">📝 স্ক্রিনে যা লেখা থাকবে</span>
+                        <div class="text-display">🔍 Query: "Key precedents for breach of fiduciary duty..."</div>
+                        <div class="text-display" style="margin-top:6px;">⚡ Response Time: 7.3 seconds | 📎 Sources: 4 cited</div>
+                    </div>
+
+                    <div class="sound-box">
+                        <span class="label">🔊 সাউন্ড ডিজাইন</span>
+                        • Background music: <strong>খুব low volume</strong> (15-20%) — ডেমোতে focus রাখতে<br>
+                        • SFX: Keyboard typing sound (subtle), "ding" on response complete<br>
+                        • Voice: Calm, explanatory, tutorial-style tone — rushing করবেন না
+                    </div>
+
+                    <div class="canva-box">
+                        <span class="label">🎨 ক্যানভা নির্দেশনা</span>
+                        • এই সিনের জন্য <strong>আপনার RAG system-এর actual screen recording</strong> ব্যবহার করুন<br>
+                        • Screen record করুন: Windows → Win+G (Game Bar) বা OBS Studio (free)<br>
+                        • Canva-তে recording import করুন → Add zoom animation (Canva "Zoom In" on key moments)<br>
+                        • Citation highlight করতে: Canva-তে recording-এর উপর রঙিন rectangle overlay দিন<br>
+                        • Lower-third text: "Response Time: 7.3s" — "Rise" animation<br>
+                        • ⭐ Upwork 60s ভার্সনে এই সিন 15-20s এ সংক্ষিপ্ত করুন (1টি query only)
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCENE 4 ============ -->
+            <div class="scene">
+                <div class="scene-node" style="background:linear-gradient(135deg, #d4a841, #f0d78c);">4</div>
+                <div class="card scene-card">
+                    <div class="scene-time" style="background:rgba(212,168,65,0.1); color:var(--accent-gold);">
+                        ⏱ 0:55 — 1:20 (25 সেকেন্ড)
+                    </div>
+                    <div class="scene-title">🏗 SCENE 4: Architecture — কিভাবে তৈরি করেছি</div>
+
+                    <div class="script-box">
+                        <span class="label">🎙 ভয়েসওভার স্ক্রিপ্ট</span>
+                        "Here's how the system works under the hood.<br><br>
+                        Documents are ingested and split into semantically meaningful chunks, 
+                        then transformed into vector embeddings stored in a high-performance database.
+                        <br><br>
+                        When a lawyer asks a question, the system performs <strong>hybrid search</strong> — 
+                        combining semantic understanding with keyword precision — 
+                        then uses a <strong>cross-encoder reranker</strong> to surface the most relevant passages.
+                        <br><br>
+                        The LLM generates the final answer, <strong>grounded entirely in your firm's data</strong>."
+                    </div>
+
+                    <div class="visual-box">
+                        <span class="label">👁 ভিজুয়াল নির্দেশনা</span>
+                        <ul style="list-style:none; padding:0; margin:0;">
+                            <li style="padding:3px 0;">• 55-60s: <strong>Architecture diagram</strong> fade in — horizontal pipeline flow</li>
+                            <li style="padding:3px 0;">• 60-75s: <strong>প্রতিটি component highlight</strong> হচ্ছে voice-এর সাথে sync-এ:
+                                📄 Documents → ✂️ Chunking → 🔢 Embedding → 🗄 Vector DB → 🔍 Hybrid Search → 🤖 LLM</li>
+                            <li style="padding:3px 0;">• 75-80s: <strong>Animated arrows</strong> — data flow দেখাচ্ছে left to right</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-on-screen">
+                        <span class="label">📝 স্ক্রিনে যা লেখা থাকবে</span>
+                        <div class="text-display">System Architecture — Production-Grade RAG Pipeline</div>
+                        <div style="margin-top:8px; font-size:0.82rem; color:var(--text-secondary);">
+                            প্রতিটি component-এর নিচে label: "Semantic Chunking" · "Vector Embeddings" · 
+                            "Hybrid Search (BM25 + Dense)" · "Cross-Encoder Reranking" · "Grounded Generation"
+                        </div>
+                    </div>
+
+                    <div class="canva-box">
+                        <span class="label">🎨 ক্যানভা নির্দেশনা</span>
+                        • Canva Elements → Search "flowchart" or "process" — সুন্দর horizontal flow template নিন<br>
+                        • অথবা manually তৈরি করুন: Rounded rectangles + arrows<br>
+                        • Color coding: প্রতিটি step আলাদা রং (infographic থেকে অনুসরণ করুন)<br>
+                        • Animation: প্রতিটি box "Rise" effect দিয়ে একটার পর একটা আসবে<br>
+                        • Background: Dark (#0d1117) with subtle grid lines<br>
+                        • ⭐ Upwork ভার্সনে এই সিন বাদ দিন — LinkedIn-এ 8-10s এ সংক্ষিপ্ত করুন
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCENE 5 ============ -->
+            <div class="scene">
+                <div class="scene-node" style="background:var(--grad-blue);">5</div>
+                <div class="card scene-card">
+                    <div class="scene-time" style="background:rgba(139,92,246,0.1); color:var(--accent-purple);">
+                        ⏱ 1:20 — 1:45 (25 সেকেন্ড)
+                    </div>
+                    <div class="scene-title">🔒 SCENE 5: Trust & Compliance — বিশ্বাস ও নিরাপত্তা</div>
+
+                    <div class="script-box">
+                        <span class="label">🎙 ভয়েসওভার স্ক্রিপ্ট</span>
+                        "Security and compliance are built into every layer.<br><br>
+                        The system is designed for <strong>on-premise or private cloud deployment</strong> — 
+                        your firm's data never leaves your infrastructure.<br><br>
+                        It's fully compliant with <strong>GDPR, SOC 2, and ABA ethical guidelines</strong>. 
+                        Every AI response includes a complete audit trail, 
+                        and a <strong>human-in-the-loop</strong> review layer ensures 
+                        no recommendation goes unchecked."
+                    </div>
+
+                    <div class="visual-box">
+                        <span class="label">👁 ভিজুয়াল নির্দেশনা</span>
+                        <ul style="list-style:none; padding:0; margin:0;">
+                            <li style="padding:3px 0;">• 80-88s: <strong>Shield icon</strong> center-এ animate in → চারপাশে compliance badges orbit করছে</li>
+                            <li style="padding:3px 0;">• 88-95s: <strong>3 trust pillars</strong> — তিনটি column card animate:
+                                🔒 "On-Premise Deploy" | 📋 "GDPR + SOC 2" | 👤 "Human-in-the-Loop"</li>
+                            <li style="padding:3px 0;">• 95-105s: <strong>"Data stays in your infrastructure"</strong> — text emphasis with lock icon animation</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-on-screen">
+                        <span class="label">📝 স্ক্রিনে যা লেখা থাকবে</span>
+                        <div class="text-display">🔒 Your Data. Your Infrastructure. Full Compliance.</div>
+                        <div class="text-display" style="margin-top:6px; font-size:0.75rem;">GDPR ✓ | SOC 2 ✓ | ABA Ethics ✓ | Audit Trail ✓ | Human-in-the-Loop ✓</div>
+                    </div>
+
+                    <div class="sound-box">
+                        <span class="label">🔊 সাউন্ড ডিজাইন</span>
+                        • Background: Same corporate track, slightly more "serious/secure" feel<br>
+                        • SFX: Subtle "lock click" sound when shield appears<br>
+                        • Voice tone: Reassuring, steady, authoritative — like a trusted advisor
+                    </div>
+
+                    <div class="canva-box">
+                        <span class="label">🎨 ক্যানভা নির্দেশনা</span>
+                        • Shield icon: Canva Elements → search "shield" or "security"<br>
+                        • Compliance badges: Rounded pill shapes with icons<br>
+                        • Color scheme: Deep blue + gold (trust + premium)<br>
+                        • Animation: Shield = "Breathe", Badges = "Pop"
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCENE 6 ============ -->
+            <div class="scene">
+                <div class="scene-node" style="background:var(--grad-emerald);">6</div>
+                <div class="card scene-card">
+                    <div class="scene-time" style="background:rgba(6,182,212,0.1); color:var(--accent-cyan);">
+                        ⏱ 1:45 — 2:10 (25 সেকেন্ড)
+                    </div>
+                    <div class="scene-title">📊 SCENE 6: Results & Metrics — ফলাফল ও পরিমাপ</div>
+
+                    <div class="script-box">
+                        <span class="label">🎙 ভয়েসওভার স্ক্রিপ্ট</span>
+                        "The results speak for themselves.<br><br>
+                        In testing with over <strong>10,000 legal documents</strong>, the system achieved 
+                        a <strong>95% faithfulness score</strong> — meaning 95% of generated answers are 
+                        factually grounded in retrieved sources.<br><br>
+                        Context precision hit <strong>92%</strong>, and average response time 
+                        is just <strong>6 seconds</strong>.
+                        <br><br>
+                        That's <strong>70% faster than manual research</strong> — 
+                        with higher accuracy and full citation support."
+                    </div>
+
+                    <div class="visual-box">
+                        <span class="label">👁 ভিজুয়াল নির্দেশনা</span>
+                        <ul style="list-style:none; padding:0; margin:0;">
+                            <li style="padding:3px 0;">• 105-115s: <strong>Animated counter</strong> — সংখ্যাগুলো 0 থেকে target value পর্যন্ত count up:
+                                "10,000+" documents, "95%" faithfulness, "6s" response time</li>
+                            <li style="padding:3px 0;">• 115-125s: <strong>Bar chart / circular progress</strong> — RAGAS metrics দেখাচ্ছে:
+                                Faithfulness 95% | Precision 92% | Recall 90%</li>
+                            <li style="padding:3px 0;">• 125-130s: <strong>Before/After comparison</strong> — "Manual: 45 min" vs "RAG: 6 seconds"</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-on-screen">
+                        <span class="label">📝 স্ক্রিনে যা লেখা থাকবে</span>
+                        <div class="text-display">📊 10,000+ Documents | 95% Faithfulness | 6s Response | 70% Faster</div>
+                    </div>
+
+                    <div class="sound-box">
+                        <span class="label">🔊 সাউন্ড ডিজাইন</span>
+                        • Music: Build-up moment — slightly crescendo<br>
+                        • SFX: Subtle "ding" or "chime" with each metric appearing<br>
+                        • Voice: Proud but not arrogant — letting numbers speak
+                    </div>
+
+                    <div class="canva-box">
+                        <span class="label">🎨 ক্যানভা নির্দেশনা</span>
+                        • Counter animation: Canva এ direct counter নেই → Alternative: প্রতিটি সংখ্যা আলাদা slide-এ "Pop" animation দিয়ে sequential-এ দেখান<br>
+                        • Circular progress: Canva Elements → "donut chart" or "progress circle"<br>
+                        • Before/After: Split screen — left red tint, right green tint<br>
+                        • Font size: Metrics numbers বড় (60-80pt), labels ছোট (18-24pt)
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SCENE 7 ============ -->
+            <div class="scene">
+                <div class="scene-node" style="background:var(--grad-gold);">7</div>
+                <div class="card scene-card">
+                    <div class="scene-time" style="background:rgba(212,168,65,0.1); color:var(--accent-gold);">
+                        ⏱ 2:10 — 2:30 (20 সেকেন্ড)
+                    </div>
+                    <div class="scene-title">🚀 SCENE 7: CTA — Call to Action</div>
+
+                    <div class="script-box">
+                        <span class="label">🎙 ভয়েসওভার স্ক্রিপ্ট</span>
+                        "Ready to transform your firm's legal research?<br><br>
+                        I specialize in building <strong>custom RAG systems for law firms</strong> — 
+                        from initial consultation to production deployment.<br><br>
+                        Let's discuss how I can help your team work smarter, not harder.
+                        <br><br>
+                        <strong>Book a free consultation today.</strong>"
+                    </div>
+
+                    <div class="visual-box">
+                        <span class="label">👁 ভিজুয়াল নির্দেশনা</span>
+                        <ul style="list-style:none; padding:0; margin:0;">
+                            <li style="padding:3px 0;">• 130-140s: <strong>Clean dark background</strong> — আপনার professional photo/avatar + name + title</li>
+                            <li style="padding:3px 0;">• 140-145s: <strong>CTA button animation</strong> — "Book Free Consultation" button pulse effect</li>
+                            <li style="padding:3px 0;">• 145-150s: <strong>Contact info</strong> fade in — website URL only (Upwork/LinkedIn version-এ platform-specific CTA)</li>
+                        </ul>
+                    </div>
+
+                    <div class="text-on-screen">
+                        <span class="label">📝 স্ক্রিনে যা লেখা থাকবে</span>
+                        <div class="text-display">🚀 Let's Build Your Legal AI Assistant</div>
+                        <div class="text-display" style="margin-top:6px; font-size:0.75rem;">
+                            Book a Free Consultation → yourwebsite.com
+                        </div>
+                        <div style="margin-top:8px; font-size:0.82rem; color:var(--text-secondary);">
+                            <strong>Upwork CTA:</strong> "Message me to discuss your project" (no external links)<br>
+                            <strong>LinkedIn CTA:</strong> "DM me or comment 'RAG' below for details"<br>
+                            <strong>Website CTA:</strong> "Book Free Consultation → [your URL]"
+                        </div>
+                    </div>
+
+                    <div class="sound-box">
+                        <span class="label">🔊 সাউন্ড ডিজাইন</span>
+                        • Music: Resolving chord — satisfying, positive ending<br>
+                        • SFX: Subtle "success" chime<br>
+                        • Voice: Warm, inviting, confident — like ending a conversation with a friend
+                    </div>
+
+                    <div class="canva-box">
+                        <span class="label">🎨 ক্যানভা নির্দেশনা</span>
+                        • Background: Premium dark (#06080f) with subtle gold accent glow<br>
+                        • Your photo: Circle crop, thin gold border<br>
+                        • CTA button: Rounded rectangle, gold gradient, "Breathe" animation<br>
+                        • Font: Name = 28pt Bold, Title = 16pt Medium, CTA = 22pt Bold<br>
+                        • End card stays on screen 3-4 extra seconds (so viewer can read/screenshot)<br>
+                        • ⭐ Canva → Duplicate this end card as last slide, set duration to 4s
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /scene-timeline -->
+
+        <!-- PLATFORM CUT GUIDE -->
+        <div class="callout callout-blue anim" style="margin-top:32px;">
+            <div class="callout-icon">✂️</div>
+            <div>
+                <div class="callout-title">প্ল্যাটফর্ম অনুযায়ী কাটিং গাইড</div>
+                <div class="callout-desc">
+                    <strong>Upwork (60s):</strong> Scene 1 (5s) + Scene 2 (8s) + Scene 3 সংক্ষিপ্ত (20s, 1 query) + Scene 6 সংক্ষিপ্ত (15s) + Scene 7 (12s)<br>
+                    <strong>LinkedIn (90s):</strong> Scene 1 (8s) + Scene 2 (12s) + Scene 3 (25s) + Scene 5 সংক্ষিপ্ত (12s) + Scene 6 সংক্ষিপ্ত (18s) + Scene 7 (15s)<br>
+                    <strong>Website (150s):</strong> সব Scene ফুল ভার্সন
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== SECTION 4: THUMBNAIL ==================== -->
+<section class="sec" id="thumbnail">
+    <div class="container">
+        <div class="sec-head anim">
+            <div class="sec-icon" style="background:rgba(249,115,22,0.1)">🖼</div>
+            <div class="sec-tag" style="color:var(--accent-orange)">SECTION 04 — THUMBNAIL DESIGN</div>
+            <h2 class="sec-title">থাম্বনেইল ডিজাইন ও AI প্রম্পট</h2>
+            <p class="sec-desc">প্রতিটি প্ল্যাটফর্মের জন্য আলাদা থাম্বনেইল দরকার।</p>
+        </div>
+
+        <div class="thumb-grid stag anim">
+            <!-- Thumbnail 1: Main -->
+            <div class="card thumb-card">
+                <div class="thumb-title">🌐 <span style="color:var(--accent-purple)">ওয়েবসাইট / YouTube থাম্বনেইল</span></div>
+                <div class="thumb-desc">
+                    <strong>ডিজাইন:</strong> ডার্ক ব্যাকগ্রাউন্ড, বাম পাশে আপনার প্রোফেশনাল ছবি (waist up, formal), 
+                    ডান পাশে RAG system UI-এর একটি blurred screenshot, উপরে বড় টেক্সট।<br>
+                    <strong>রং:</strong> Navy + Gold accent<br>
+                    <strong>টেক্সট:</strong> "I Built an AI Legal Research Assistant" (2 lines max)
+                </div>
+                <div class="prompt-box">
+                    <span class="label">🤖 AI Image Generation প্রম্পট</span>
+                    Professional YouTube thumbnail, dark navy background (#0f172a), futuristic tech aesthetic, 
+                    left side: space for person photo overlay, right side: glowing holographic legal document interface 
+                    with citation highlights, golden accent lines, subtle particle effects, 
+                    text area at top reading "AI Legal Research Assistant", 
+                    law firm professional feel, clean modern design, 16:9 aspect ratio, high contrast, 
+                    no text generated by AI (will add text in Canva)
+                </div>
+            </div>
+
+            <!-- Thumbnail 2: Upwork -->
+            <div class="card thumb-card">
+                <div class="thumb-title">💼 <span style="color:var(--accent-emerald)">Upwork Project Catalog থাম্বনেইল</span></div>
+                <div class="thumb-desc">
+                    <strong>ডিজাইন:</strong> সিম্পল, পরিষ্কার — UI screenshot prominent, 
+                    ছোট করে "RAG System for Law Firms" টেক্সট, সাথে 2-3 result icons।<br>
+                    <strong>রং:</strong> Dark + Emerald green (Upwork's brand feel)<br>
+                    <strong>সাইজ:</strong> 1280×720 (16:9)
+                </div>
+                <div class="prompt-box">
+                    <span class="label">🤖 AI Image Generation প্রম্পট</span>
+                    Clean professional tech portfolio cover image, dark background, 
+                    centered mockup of a modern AI chat interface showing a legal research query 
+                    with cited sources highlighted in green, minimalist design, 
+                    small badge "RAG System" in top corner, subtle grid pattern background, 
+                    emerald green and white accent colors, 16:9 aspect ratio, 
+                    looks like a premium SaaS product screenshot
+                </div>
+            </div>
+
+            <!-- Thumbnail 3: LinkedIn -->
+            <div class="card thumb-card">
+                <div class="thumb-title">🔗 <span style="color:var(--accent-blue)">LinkedIn ভিডিও থাম্বনেইল</span></div>
+                <div class="thumb-desc">
+                    <strong>ডিজাইন:</strong> আপনার ছবি prominent (professional headshot), 
+                    সাথে bold text overlay, minimal graphics।<br>
+                    <strong>রং:</strong> Dark blue + White text (LinkedIn's ecosystem)<br>
+                    <strong>সাইজ:</strong> 1080×1350 (4:5) বা 1080×1080 (1:1)
+                </div>
+                <div class="prompt-box">
+                    <span class="label">🤖 AI Image Generation প্রম্পট</span>
+                    Professional LinkedIn post thumbnail, portrait orientation (4:5), 
+                    dark blue gradient background (#1e3a5f to #0f172a), 
+                    space for headshot on left, right side shows abstract AI neural network visualization 
+                    connected to legal document icons (scales of justice, gavel), 
+                    clean professional aesthetic, subtle light streaks, 
+                    blue and white color scheme, no text (will add in Canva)
+                </div>
+            </div>
+        </div>
+
+        <div class="callout callout-gold anim">
+            <div class="callout-icon">💡</div>
+            <div>
+                <div class="callout-title">Canva-তে থাম্বনেইল তৈরি করবেন যেভাবে</div>
+                <div class="callout-desc">
+                    1. Canva → Create → Custom Size (YouTube: 1280×720, LinkedIn: 1080×1350)<br>
+                    2. AI generated background image import করুন<br>
+                    3. আপনার photo add করুন (Background Remover দিয়ে BG remove)<br>
+                    4. Text add করুন: Title = Bold 40-52pt, Subtitle = Regular 18-24pt<br>
+                    5. "Effects" → Text-এ "Shadow" বা "Splice" effect দিন readability-র জন্য<br>
+                    6. Export: PNG (high quality)
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== SECTION 5: CANVA WORKFLOW ==================== -->
+<section class="sec" id="canva">
+    <div class="container">
+        <div class="sec-head anim">
+            <div class="sec-icon" style="background:rgba(236,72,153,0.1)">🎨</div>
+            <div class="sec-tag" style="color:var(--accent-pink)">SECTION 05 — CANVA PRODUCTION WORKFLOW</div>
+            <h2 class="sec-title">ক্যানভা-তে ভিডিও তৈরির ধাপে ধাপে গাইড</h2>
+        </div>
+
+        <div class="stag anim">
+            <!-- Step-by-step Canva Guide -->
+            <div class="card" style="margin-bottom:18px;">
+                <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:16px; color:var(--accent-pink);">📋 Step 1: প্রজেক্ট সেটআপ</h3>
+                <div class="scene-block" style="border-color:var(--accent-pink);">
+                    <ul style="list-style:none; padding:0;">
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> Canva.com → "Create a design" → "Video" (1920×1080, 16:9)</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> 7টি scene = 7টি page/slide তৈরি করুন</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> প্রতিটি slide-এর duration সেট করুন (timeline-এ click → duration change)</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> Brand Kit সেট করুন: Primary=#0f172a, Accent=#d4a841, Text=#ffffff</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:18px;">
+                <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:16px; color:var(--accent-pink);">🎵 Step 2: অডিও লেয়ার</h3>
+                <div class="scene-block" style="border-color:var(--accent-purple);">
+                    <p><strong>ব্যাকগ্রাউন্ড মিউজিক:</strong></p>
+                    <ul style="list-style:none; padding:0;">
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> Canva Audio tab → Search: <code class="inline">"Corporate Technology"</code> বা <code class="inline">"Innovation"</code></li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> Track mood: Minimalist, clean, confident — lyrics-বিহীন</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> Volume: 15-25% (voiceover-এর নিচে)</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> Alternative free sources: Mixkit.co → "Technology Corporate" category</li>
+                    </ul>
+                    <p style="margin-top:10px;"><strong>ভয়েসওভার:</strong></p>
+                    <ul style="list-style:none; padding:0;">
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> নিজে রেকর্ড করুন (শান্ত ঘরে, ফোনের কাছে মুখ 6-8 inch) বা —</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> AI voice: <mark>ElevenLabs</mark> (free tier) — Voice: "Adam" বা "Rachel" (American) / "Daniel" (British)</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> ElevenLabs-এ script paste → Generate → Download MP3 → Canva-তে upload</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> Speed: 0.95x — 1.0x (rushing না করে slightly slow, authoritative pace)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:18px;">
+                <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:16px; color:var(--accent-pink);">🎬 Step 3: ভিজুয়াল রিসোর্স তৈরি</h3>
+                <div class="scene-block" style="border-color:var(--accent-emerald);">
+                    <ul style="list-style:none; padding:0;">
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> <strong>Screen Recording:</strong> RAG system-এর UI-তে 2-3টি query চালান → OBS/Game Bar দিয়ে record → Canva-তে import</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> <strong>Architecture Diagram:</strong> Canva-তেই তৈরি করুন (Elements → Lines + Shapes + Icons) বা draw.io/Excalidraw-এ তৈরি করে export</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> <strong>Stock images:</strong> Canva-র library: "lawyer office", "legal documents", "law firm"</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> <strong>Your photo:</strong> Professional headshot, formal/semi-formal, neutral background, good lighting</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:18px;">
+                <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:16px; color:var(--accent-pink);">✏️ Step 4: টেক্সট ও অ্যানিমেশন</h3>
+                <div class="scene-block" style="border-color:var(--accent-blue);">
+                    <ul style="list-style:none; padding:0;">
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> <strong>Font:</strong> Inter বা Poppins (clean, modern — Google Fonts available in Canva)</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> <strong>Max words per screen:</strong> 6-8 words (2-3 seconds reading time)</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> <strong>Text animations:</strong> "Rise" (default for most), "Typewriter" (for hook), "Pop" (for metrics)</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> <strong>Transitions between scenes:</strong> "Dissolve" (0.5s) — avoid flashy transitions</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> <strong>Lower-thirds:</strong> Canva Elements → search "lower third" → customize with your colors</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom:18px;">
+                <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:16px; color:var(--accent-pink);">📤 Step 5: Export ও ক্যাপশন</h3>
+                <div class="scene-block" style="border-color:var(--accent-orange);">
+                    <ul style="list-style:none; padding:0;">
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> <strong>Export:</strong> Share → Download → MP4 Video → Quality: 1080p</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> <strong>ক্যাপশন/Subtitle:</strong> Canva Pro-তে auto-caption আছে — অথবা free: kapwing.com বা veed.io-তে upload → auto-generate SRT</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> <strong>LinkedIn-এ upload:</strong> Video + SRT file আলাদাভাবে upload করুন</li>
+                        <li style="padding:4px 0; display:flex; gap:8px;"><span>▸</span> <strong>Platform cuts:</strong> Canva → "Resize" → LinkedIn (1080×1350) → re-arrange elements → new export</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== SECTION 6: VOICE & SOUND GUIDE ==================== -->
+<section class="sec" id="voice">
+    <div class="container">
+        <div class="sec-head anim">
+            <div class="sec-icon" style="background:rgba(139,92,246,0.1)">🎙</div>
+            <div class="sec-tag" style="color:var(--accent-purple)">SECTION 06 — VOICE & SOUND COMPLETE GUIDE</div>
+            <h2 class="sec-title">ভয়েস, সাউন্ড ও মিউজিক কমপ্লিট গাইড</h2>
+        </div>
+
+        <div class="plat-grid stag anim">
+            <div class="card">
+                <h3 style="font-size:1rem; font-weight:700; margin-bottom:12px;">🎙 ভয়েসওভার গাইড</h3>
+                <table class="spec-table">
+                    <tr><td>Accent</td><td><mark>American (neutral) বা British RP</mark> — US/UK/EU সবার কাছে গ্রহণযোগ্য</td></tr>
+                    <tr><td>Tone</td><td>Confident, authoritative, warm — "trusted consultant" feel</td></tr>
+                    <tr><td>Speed</td><td>140-160 WPM (words per minute) — rushing না করে</td></tr>
+                    <tr><td>AI Voice Tool</td><td>ElevenLabs (free) → Voice: "Adam" / "Rachel" / "Daniel"</td></tr>
+                    <tr><td>Recording</td><td>প্রতিটি scene আলাদাভাবে record → পরে assemble</td></tr>
+                    <tr><td>যা করবেন না</td><td>❌ Overly excited/salesy tone ❌ Monotone ❌ Fast talking</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3 style="font-size:1rem; font-weight:700; margin-bottom:12px;">🎵 Background Music গাইড</h3>
+                <table class="spec-table">
+                    <tr><td>Genre</td><td><mark>Corporate Technology / Minimalist Electronic</mark></td></tr>
+                    <tr><td>Mood</td><td>Confident, clean, innovative — lyrics-বিহীন</td></tr>
+                    <tr><td>Volume</td><td>Voiceover-এর 15-25% — background-এই থাকবে</td></tr>
+                    <tr><td>Free Sources</td><td>Mixkit.co · Bensound.com · Uppbeat.io · Joystock.org</td></tr>
+                    <tr><td>Canva Built-in</td><td>Audio tab → "Corporate" বা "Technology" category</td></tr>
+                    <tr><td>Tempo</td><td>90-120 BPM (moderate, steady pace)</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3 style="font-size:1rem; font-weight:700; margin-bottom:12px;">🔊 Sound Effects (SFX)</h3>
+                <table class="spec-table">
+                    <tr><td>Scene 1</td><td>Clock ticking (2s) → Whoosh transition</td></tr>
+                    <tr><td>Scene 2</td><td>Subtle "pop" for each badge</td></tr>
+                    <tr><td>Scene 3</td><td>Keyboard typing → "Ding" on response</td></tr>
+                    <tr><td>Scene 5</td><td>"Lock click" for security shield</td></tr>
+                    <tr><td>Scene 6</td><td>"Chime" for each metric</td></tr>
+                    <tr><td>Scene 7</td><td>"Success" resolution tone</td></tr>
+                    <tr><td>Source</td><td>Canva SFX library বা Mixkit.co (free)</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== SECTION 7: HIGHLIGHTS ==================== -->
+<section class="sec" id="highlights">
+    <div class="container">
+        <div class="sec-head anim">
+            <div class="sec-icon" style="background:rgba(212,168,65,0.1)">⭐</div>
+            <div class="sec-tag" style="color:var(--accent-gold)">SECTION 07 — KEY HIGHLIGHTS TO EMPHASIZE</div>
+            <h2 class="sec-title">ভিডিওতে যে বিষয়গুলো অবশ্যই হাইলাইট করবেন</h2>
+        </div>
+
+        <div class="psych-grid stag anim">
+            <div class="card" style="border-left:3px solid var(--accent-gold);">
+                <h4 style="color:var(--accent-gold); font-size:0.95rem; margin-bottom:8px;">🏆 #1 Citation / Source Referencing</h4>
+                <p style="font-size:0.85rem; color:var(--text-secondary);">
+                    এটি #1 selling point। Law firms-এর জন্য প্রতিটি AI response-এ verifiable source citation থাকা 
+                    <strong>non-negotiable</strong>। ডেমোতে citation গুলো zoom করে হাইলাইট করুন।
+                </p>
+            </div>
+            <div class="card" style="border-left:3px solid var(--accent-blue);">
+                <h4 style="color:var(--accent-blue); font-size:0.95rem; margin-bottom:8px;">🔒 #2 Data Security / On-Premise</h4>
+                <p style="font-size:0.85rem; color:var(--text-secondary);">
+                    "Your data never leaves your infrastructure" — এই বাক্যটি ভিডিওতে ও স্ক্রিনে দুবার বলুন/দেখান। 
+                    EU GDPR compliance একটি deal-maker।
+                </p>
+            </div>
+            <div class="card" style="border-left:3px solid var(--accent-emerald);">
+                <h4 style="color:var(--accent-emerald); font-size:0.95rem; margin-bottom:8px;">⚡ #3 Speed Comparison</h4>
+                <p style="font-size:0.85rem; color:var(--text-secondary);">
+                    "Manual: 45 minutes → RAG: 6 seconds" — এই Before/After comparison চোখে পড়বেই।
+                    সংখ্যা দিয়ে impact দেখান, vague বলবেন না।
+                </p>
+            </div>
+            <div class="card" style="border-left:3px solid var(--accent-purple);">
+                <h4 style="color:var(--accent-purple); font-size:0.95rem; margin-bottom:8px;">👤 #4 Human-in-the-Loop</h4>
+                <p style="font-size:0.85rem; color:var(--text-secondary);">
+                    "AI assists, lawyers decide" — এটি law firms-এর comfort language। 
+                    AI replace করবে না, augment করবে — এই message স্পষ্ট রাখুন।
+                </p>
+            </div>
+            <div class="card" style="border-left:3px solid var(--accent-orange);">
+                <h4 style="color:var(--accent-orange); font-size:0.95rem; margin-bottom:8px;">📊 #5 Measurable Metrics</h4>
+                <p style="font-size:0.85rem; color:var(--text-secondary);">
+                    Faithfulness 95%, Precision 92% — concrete numbers trust তৈরি করে।
+                    "It works great" বলার চেয়ে "95% factual accuracy" অনেক বেশি powerful।
+                </p>
+            </div>
+            <div class="card" style="border-left:3px solid var(--accent-cyan);">
+                <h4 style="color:var(--accent-cyan); font-size:0.95rem; margin-bottom:8px;">⚖️ #6 Legal Domain Knowledge</h4>
+                <p style="font-size:0.85rem; color:var(--text-secondary);">
+                    "case law", "statutes", "fiduciary duty", "contract clauses" — legal terms ব্যবহার করুন। 
+                    এটি প্রমাণ করে আপনি শুধু developer নন, আপনি legal domain বোঝেন।
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================== SECTION 8: CHECKLIST ==================== -->
+<section class="sec" id="checklist">
+    <div class="container">
+        <div class="sec-head anim">
+            <div class="sec-icon" style="background:rgba(16,185,129,0.1)">✅</div>
+            <div class="sec-tag" style="color:var(--accent-emerald)">SECTION 08 — FINAL PRODUCTION CHECKLIST</div>
+            <h2 class="sec-title">ভিডিও পাবলিশের আগে ফাইনাল চেকলিস্ট</h2>
+        </div>
+
+        <ul class="checklist stag anim">
+            <li><div class="check" style="background:rgba(16,185,129,0.12); color:var(--accent-emerald);">☐</div>
+                <div><strong>Screen recording তৈরি:</strong> RAG system-এ 2-3টি legal query চালিয়ে high-quality (1080p) screen record করেছি</div></li>
+            <li><div class="check" style="background:rgba(59,130,246,0.12); color:var(--accent-blue);">☐</div>
+                <div><strong>Architecture diagram তৈরি:</strong> Pipeline diagram (Ingestion→Chunking→Embedding→VectorDB→Retriever→LLM) তৈরি করেছি</div></li>
+            <li><div class="check" style="background:rgba(139,92,246,0.12); color:var(--accent-purple);">☐</div>
+                <div><strong>ভয়েসওভার রেকর্ড:</strong> প্রতিটি scene-এর script রেকর্ড/AI generate করেছি — timing ঠিক আছে</div></li>
+            <li><div class="check" style="background:rgba(212,168,65,0.12); color:var(--accent-gold);">☐</div>
+                <div><strong>Background music সংগ্রহ:</strong> Corporate/Tech track পেয়েছি — license চেক করেছি</div></li>
+            <li><div class="check" style="background:rgba(236,72,153,0.12); color:var(--accent-pink);">☐</div>
+                <div><strong>ক্যানভায় 7 scene সাজানো:</strong> প্রতিটি slide-এ visual + text + animation সেট করেছি</div></li>
+            <li><div class="check" style="background:rgba(249,115,22,0.12); color:var(--accent-orange);">☐</div>
+                <div><strong>ক্যাপশন/Subtitle যোগ:</strong> English subtitle (SRT) তৈরি করেছি — LinkedIn-এর জন্য বাধ্যতামূলক</div></li>
+            <li><div class="check" style="background:rgba(16,185,129,0.12); color:var(--accent-emerald);">☐</div>
+                <div><strong>Master video export (2:30):</strong> 1080p MP4, H.264 — Website/YouTube version</div></li>
+            <li><div class="check" style="background:rgba(59,130,246,0.12); color:var(--accent-blue);">☐</div>
+                <div><strong>LinkedIn cut (90s):</strong> 4:5 ratio-তে resize, Scene 4 বাদ, বাকিগুলো সংক্ষিপ্ত</div></li>
+            <li><div class="check" style="background:rgba(139,92,246,0.12); color:var(--accent-purple);">☐</div>
+                <div><strong>Upwork cut (60s):</strong> 16:9, Scene 1+2+3 (short)+6 (short)+7 only</div></li>
+            <li><div class="check" style="background:rgba(212,168,65,0.12); color:var(--accent-gold);">☐</div>
+                <div><strong>থাম্বনেইল 3টি তৈরি:</strong> YouTube (16:9), LinkedIn (4:5), Upwork (16:9)</div></li>
+            <li><div class="check" style="background:rgba(236,72,153,0.12); color:var(--accent-pink);">☐</div>
+                <div><strong>Legal terms চেক:</strong> "case law", "statutes", "cited sources" — ব্যবহৃত হয়েছে</div></li>
+            <li><div class="check" style="background:rgba(249,115,22,0.12); color:var(--accent-orange);">☐</div>
+                <div><strong>Compliance mentions:</strong> GDPR, SOC 2, ABA Ethics, Human-in-the-Loop — উল্লেখ আছে</div></li>
+            <li><div class="check" style="background:rgba(16,185,129,0.12); color:var(--accent-emerald);">☐</div>
+                <div><strong>CTA platform-specific:</strong> প্রতিটি version-এ সঠিক CTA আছে (Upwork=Message, LinkedIn=DM, Website=URL)</div></li>
+            <li><div class="check" style="background:rgba(59,130,246,0.12); color:var(--accent-blue);">☐</div>
+                <div><strong>Quality check:</strong> মিউটে দেখেছি (subtitle readable?), সাউন্ড-অন দেখেছি (voice clear?), মোবাইলে দেখেছি (text পড়া যাচ্ছে?)</div></li>
+        </ul>
+
+        <div class="callout callout-green anim">
+            <div class="callout-icon">🎯</div>
+            <div>
+                <div class="callout-title">পাবলিশের পর করণীয়</div>
+                <div class="callout-desc">
+                    <strong>LinkedIn:</strong> ভিডিও post-এ 3-5টি relevant hashtag দিন: #LegalTech #RAG #AIforLaw #LegalAI #MachineLearning<br>
+                    <strong>Upwork:</strong> Project Catalog-এ ভিডিও add করার সাথে detailed description দিন — ভিডিওর key points text-এ repeat করুন<br>
+                    <strong>Website:</strong> YouTube-এ upload → embed code → আপনার portfolio page-এ embed করুন (SEO + fast loading)
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <p>
+            তৈরি করেছে <span class="brand">Antigravity AI</span> · জুলাই ২০২৬<br>
+            Data Sources: Wistia, RAGAS.io, Medium, DataExpert.io, AutoDemo, DangerWorks.tv, Canva, ElevenLabs, Mixkit
+        </p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.anim').forEach(el => obs.observe(el));
+
+    document.querySelectorAll('.topnav a').forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const t = document.querySelector(link.getAttribute('href'));
+            if(t) t.scrollIntoView({ behavior:'smooth', block:'start' });
+        });
+    });
+});
+</script>
+</body>
+</html>
