@@ -232,9 +232,8 @@ Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 ## 👨‍💻 Author & Contact
 
 **Akash Chandra Das**  
-*AI & Automation Systems Engineer*
+*Building AI agents, automation & RAG System | Founder @ GrowthFlow*
 
-- 🌐 **Live Project:** [https://lawfirm-rag.vercel.app](https://lawfirm-rag.vercel.app)
 - 💼 **LinkedIn:** [linkedin.com/in/akash-chandradas](https://www.linkedin.com/in/akash-chandradas/)
 - 🐦 **X / Twitter:** [@akashcdas](https://x.com/akashcdas)
 - 📧 **Email:** [akashcdasbd@gmail.com](mailto:akashcdasbd@gmail.com)
