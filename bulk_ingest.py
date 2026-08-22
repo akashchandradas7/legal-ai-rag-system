@@ -82,24 +82,24 @@ def main():
 
     print("Loading Embeddings API...")
     embeddings = PineconeEmbeddings(model="multilingual-e5-large")
-    
+
     text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
 
     # Process file by file to save memory and handle crashes
     for pdf_file in pending_files:
         filename = os.path.basename(pdf_file)
         print(f"\nProcessing: {filename}")
-        
+
         text = extract_text_from_pdf(pdf_file)
         if not text.strip():
             print(f"Skipping empty or unreadable file: {filename}")
             save_processed_file(filename)
             continue
-            
+
         doc = Document(page_content=text, metadata={"source": filename})
         chunks = text_splitter.split_documents([doc])
         print(f"Created {len(chunks)} chunks for {filename}.")
-        
+
         # Batch upload to avoid rate limits
         batch_size = 50
         for i in range(0, len(chunks), batch_size):
@@ -116,7 +116,7 @@ def main():
                 print(f"Failed to upload batch. Error: {e}")
                 print("Exiting to prevent data corruption. Restart the script to resume.")
                 return
-                
+
         # Mark as completed
         save_processed_file(filename)
         print(f"Successfully completed and tracked: {filename}")

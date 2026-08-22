@@ -3,8 +3,8 @@ import subprocess
 def run():
     print("Running npm install...")
     proc = subprocess.Popen(
-        "npm install --no-fund --no-audit --legacy-peer-deps", 
-        shell=True, 
+        "npm install --no-fund --no-audit --legacy-peer-deps",
+        shell=True,
         cwd="frontend",
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
@@ -18,8 +18,8 @@ def run():
     if proc.returncode == 0:
         print("Running npm run build...")
         proc2 = subprocess.Popen(
-            "npm run build", 
-            shell=True, 
+            "npm run build",
+            shell=True,
             cwd="frontend",
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,

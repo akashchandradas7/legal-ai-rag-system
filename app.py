@@ -1,7 +1,7 @@
 import os
 import shutil
-from fastapi import FastAPI, Request, File, UploadFile
-from fastapi.responses import JSONResponse, FileResponse
+from fastapi import FastAPI, File, UploadFile
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from rag import answer_question
@@ -38,7 +38,7 @@ async def chat_endpoint(req: ChatRequest):
         }
     except Exception as e:
         return JSONResponse(
-            status_code=500, 
+            status_code=500,
             content={"answer": f"Error processing legal query: {str(e)}", "sources": []}
         )
 
@@ -47,17 +47,17 @@ async def upload_document(file: UploadFile = File(...)):
     try:
         os.makedirs(DATA_DIR, exist_ok=True)
         file_location = os.path.join(DATA_DIR, file.filename)
-        
+
         with open(file_location, "wb+") as file_object:
             shutil.copyfileobj(file.file, file_object)
-        
+
         # Process and ingest the PDF into Pinecone Vector DB
         process_pdf(file_location)
-        
+
         return {"message": f"{file.filename} uploaded and ingested successfully.", "success": True}
     except Exception as e:
         return JSONResponse(
-            status_code=500, 
+            status_code=500,
             content={"error": f"Upload failed: {str(e)}", "success": False}
         )
 
@@ -82,7 +82,7 @@ async def list_documents():
                             "size": size_str,
                             "mod_time": int(stat.st_mtime * 1000)
                         })
-                        
+
         files.sort(key=lambda x: x["mod_time"], reverse=True)
         return {"documents": files}
     except Exception as e:
@@ -97,7 +97,7 @@ async def delete_document(filename: str):
             if os.path.exists(filepath):
                 os.remove(filepath)
                 deleted = True
-                
+
         if deleted:
             return {"success": True, "message": f"{filename} deleted successfully"}
         return JSONResponse(status_code=404, content={"success": False, "error": "File not found"})

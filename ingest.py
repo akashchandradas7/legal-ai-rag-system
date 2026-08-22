@@ -28,15 +28,15 @@ def process_pdf(pdf_path):
 
     print(f"Processing single PDF: {pdf_path}")
     text = extract_text_from_pdf(pdf_path)
-    
+
     from langchain_core.documents import Document
     doc = Document(page_content=text, metadata={"source": os.path.basename(pdf_path)})
-    
+
     text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
     chunks = text_splitter.split_documents([doc])
-    
+
     embeddings = PineconeEmbeddings(model="multilingual-e5-large")
-    
+
     # Push to Pinecone directly
     PineconeVectorStore.from_documents(
         documents=chunks,
@@ -67,7 +67,7 @@ def main():
         if idx % 20 == 0 or idx == len(pdf_files):
             print(f"Parsing [{idx}/{len(pdf_files)}]: {os.path.basename(pdf_file)}")
         text = extract_text_from_pdf(pdf_file)
-        
+
         from langchain_core.documents import Document
         doc = Document(page_content=text, metadata={"source": os.path.basename(pdf_file)})
         documents.append(doc)
@@ -84,7 +84,7 @@ def main():
 
     print("Connecting to Pinecone...")
     pc = Pinecone(api_key=PINECONE_API_KEY)
-    
+
     existing_indexes = [index_info["name"] for index_info in pc.list_indexes()]
     if PINECONE_INDEX_NAME not in existing_indexes:
         print(f"Creating Pinecone index '{PINECONE_INDEX_NAME}' with dim 1024...")

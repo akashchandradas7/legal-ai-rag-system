@@ -29,16 +29,16 @@ def get_retriever():
     # Setup Pinecone Cloud API Embeddings
     embeddings = PineconeEmbeddings(model="multilingual-e5-large")
     vectorstore = PineconeVectorStore(
-        index_name=PINECONE_INDEX_NAME, 
+        index_name=PINECONE_INDEX_NAME,
         embedding=embeddings
     )
-    
+
     # Retrieve top 5 most relevant chunks
     return vectorstore, vectorstore.as_retriever(search_kwargs={"k": 5})
 
 def extract_case_keywords(query):
     query_lower = query.lower()
-    
+
     # Check case ref numbers (e.g. HC-2024-INT-001 or 001)
     case_ref_match = re.search(r'hc-2024-int-(\d{3})', query_lower)
     case_num = None
@@ -48,7 +48,7 @@ def extract_case_keywords(query):
         num_match = re.search(r'\b(0[0-9]{2}|100)\b', query_lower)
         if num_match:
             case_num = num_match.group(0)
-            
+
     # Check client names
     clients = [
         "apex pharma", "global techcorp", "nexus financial", "bluesky shipping",
@@ -62,7 +62,7 @@ def extract_case_keywords(query):
         if c in query_lower:
             target_client = c
             break
-            
+
     return case_num, target_client
 
 def get_rag_chain():
@@ -71,8 +71,8 @@ def get_rag_chain():
 
     # Setup Groq LLM (llama-3.3-70b-versatile)
     llm = ChatGroq(
-        temperature=0, 
-        model_name="llama-3.3-70b-versatile", 
+        temperature=0,
+        model_name="llama-3.3-70b-versatile",
         groq_api_key=GROQ_API_KEY
     )
 
@@ -150,10 +150,10 @@ def answer_question(query):
             }
 
         vectorstore, _ = get_retriever()
-        
+
         # Search vectorstore
         docs_and_scores = vectorstore.similarity_search_with_score(query, k=10)
-        
+
         # Exact Case Keyword & Ref Reranking (Hybrid Match Boosting)
         case_num, target_client = extract_case_keywords(query)
         if case_num or target_client:
@@ -161,18 +161,18 @@ def answer_question(query):
             for doc, score in docs_and_scores:
                 content_lower = doc.page_content.lower()
                 source_lower = doc.metadata.get("source", "").lower()
-                
+
                 # Strict exact match for case_num (e.g. casefile_001_ or int-001)
                 num_match = bool(case_num and (f"int-{case_num}" in content_lower or f"casefile_{case_num}_" in source_lower))
                 client_match = bool(target_client and (target_client in content_lower or target_client.replace(" ", "_") in source_lower))
-                
+
                 # If case_num is specified, require num_match!
                 if case_num:
                     if num_match:
                         exact_docs.append((doc, 0.98))
                 elif client_match:
                     exact_docs.append((doc, 0.98))
-            
+
             if exact_docs:
                 docs_and_scores = exact_docs
 
@@ -183,14 +183,14 @@ def answer_question(query):
         for doc, score in docs_and_scores:
             source_name = doc.metadata.get("source", "Unknown Document")
             relevance_pct = min(int(score * 100), 100)
-            
+
             if relevance_pct >= 75:
                 valid_docs.append(doc)
                 if relevance_pct > max_score:
                     max_score = relevance_pct
                 if source_name not in sources_dict or relevance_pct > sources_dict[source_name]:
                     sources_dict[source_name] = relevance_pct
-                
+
         # Format for frontend: [{"name": "doc1.pdf", "score": 98}, ...]
         sources_list = [{"name": name, "score": score} for name, score in sources_dict.items()]
         sources_list = sorted(sources_list, key=lambda x: x["score"], reverse=True)
@@ -234,7 +234,7 @@ def answer_question(query):
         # Run LLM with complete parent document context
         llm = ChatGroq(temperature=0, model_name="llama-3.3-70b-versatile", groq_api_key=GROQ_API_KEY)
         context_str = format_docs(valid_docs)
-        
+
         system_prompt = (
             "You are an expert AI Legal Research Assistant for Harrison & Cole Attorneys at Law.\n"
             "Answer the question strictly using the provided legal context below.\n\n"
@@ -248,9 +248,9 @@ def answer_question(query):
         )
         prompt = PromptTemplate.from_template(system_prompt)
         chain = prompt | llm | StrOutputParser()
-        
+
         answer = chain.invoke({"context": context_str, "question": query})
-        
+
         # Append Confidence Level Badge
         if "Confidence Level" not in answer:
             if max_score >= 85:
