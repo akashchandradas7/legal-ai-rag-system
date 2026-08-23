@@ -29,12 +29,16 @@
 
 ---
 
-## 🎬 Video Demonstration
+## 📺 Project Demo
 
-[![Watch Legal AI RAG Walkthrough](https://img.shields.io/badge/YouTube-Watch%20Full%20System%20Walkthrough-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/mNjyTaKX80g)
+Watch the complete walkthrough and live demonstration of the Enterprise Legal AI RAG System in action:
 
-> 🎥 **Video Walkthrough:** [https://youtu.be/mNjyTaKX80g](https://youtu.be/mNjyTaKX80g)  
-> *Demonstrates real-time legal research, strict anti-hallucination guardrails, parent document loading, and citation provenance verification.*
+<div align="center">
+  <a href="https://youtu.be/mNjyTaKX80g" target="_blank">
+    <img src="https://img.youtube.com/vi/mNjyTaKX80g/maxresdefault.jpg" alt="Enterprise Legal AI RAG System Demo" width="100%">
+  </a>
+  <p><em>Click the image above to watch the full project demo on YouTube</em></p>
+</div>
 
 ---
 
