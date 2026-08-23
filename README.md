@@ -35,7 +35,7 @@ Watch the complete walkthrough and live demonstration of the Enterprise Legal AI
 
 <div align="center">
   <a href="https://youtu.be/mNjyTaKX80g" target="_blank">
-    <img src="https://img.youtube.com/vi/mNjyTaKX80g/maxresdefault.jpg" alt="Enterprise Legal AI RAG System Demo" width="100%">
+    <img src="https://img.youtube.com/vi/mNjyTaKX80g/maxresdefault.jpg" alt="Enterprise Legal AI RAG System Demo" width="720" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);" />
   </a>
   <p><em>Click the image above to watch the full project demo on YouTube</em></p>
 </div>
